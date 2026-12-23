@@ -29,13 +29,16 @@
       "sprichwort": "Bu ne perhiz bu ne lahana turşusu",
       "quellenstufe": "C",
       "datei": "sa02.mp4",
-      "fertig": false,
-      "fehlt": "Sprecherstimme",
+      "fertig": true,
       "gepostet": {
-        "instagram": null,
+        "instagram": "2026-12-23",
         "tiktok": null,
         "youtube": null
-      }
+      },
+      "laenge_s": 79.41,
+      "texte": "folgen/f02/",
+      "instagram_media_id": "17921518479500380",
+      "anmerkung": "Zwei bekannte Schwaechen, noch nicht behoben: die Schlusskarte mit dem Kommentar-Aufruf steht 5,8 s still, und die Kamerafahrt der ersten Szene beginnt zu weit draussen, dadurch ist das erste Bild als Titelbild duenn."
     },
     {
       "nr": 3,
