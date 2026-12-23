@@ -1,0 +1,69 @@
+{
+  "_zweck": "Merkliste der Reihe Soezuen Asli. Eine geplante Sitzung startet leer und erfaehrt nur hieraus, was fertig ist und was schon wo steht. Nach jeder Veroeffentlichung wird diese Datei fortgeschrieben und zurueckgepusht, sonst wird dieselbe Folge zweimal gepostet.",
+  "kanal": "SkoocyVids",
+  "reihe": "Sözün Aslı",
+  "rohurl": "https://raw.githubusercontent.com/skocer01-byte/alte-regeln-media/main/sozun-asli/",
+  "folgen": [
+    {
+      "nr": 1,
+      "sprichwort": "Atı alan Üsküdar'ı geçti",
+      "quellenstufe": "A",
+      "datei": "sa01.mp4",
+      "thumb": "sa01_thumb.jpg",
+      "texte": "folgen/f01/",
+      "fertig": true,
+      "laenge_s": 72.97,
+      "gepostet": {
+        "instagram": "2026-12-23",
+        "tiktok": null,
+        "youtube": null
+      },
+      "anmerkung": "Die Instagram-Fassung vom 23.12. ist der ALTE Stand. sa01.mp4 wurde danach neu gebaut: neues Pferd, zwei reparierte Szenen, Worthervorhebung, korrigierte Raender und Lautheit. Fuer Instagram waere ein Neupost noetig, das entscheidet Selim."
+    },
+    {
+      "nr": 2,
+      "sprichwort": "Bu ne perhiz bu ne lahana turşusu",
+      "quellenstufe": "C",
+      "datei": "sa02.mp4",
+      "fertig": false,
+      "fehlt": "Sprecherstimme",
+      "gepostet": {"instagram": null, "tiktok": null, "youtube": null}
+    },
+    {
+      "nr": 3,
+      "sprichwort": "Kırk yıllık Yani olur mu Kani",
+      "quellenstufe": "A",
+      "datei": "sa03.mp4",
+      "fertig": false,
+      "fehlt": "Sprecherstimme",
+      "gepostet": {"instagram": null, "tiktok": null, "youtube": null}
+    },
+    {
+      "nr": 4,
+      "sprichwort": "Ne şiş yansın ne kebap",
+      "quellenstufe": "C",
+      "datei": "sa04.mp4",
+      "fertig": false,
+      "fehlt": "Sprecherstimme",
+      "gepostet": {"instagram": null, "tiktok": null, "youtube": null}
+    },
+    {
+      "nr": 5,
+      "sprichwort": "Ayağını yorganına göre uzat",
+      "quellenstufe": "C",
+      "datei": "sa05.mp4",
+      "fertig": false,
+      "fehlt": "Sprecherstimme",
+      "gepostet": {"instagram": null, "tiktok": null, "youtube": null}
+    },
+    {
+      "nr": 6,
+      "sprichwort": "Parayı veren düdüğü çalar",
+      "quellenstufe": "A",
+      "datei": "sa06.mp4",
+      "fertig": false,
+      "fehlt": "Sprecherstimme",
+      "gepostet": {"instagram": null, "tiktok": null, "youtube": null}
+    }
+  ]
+}

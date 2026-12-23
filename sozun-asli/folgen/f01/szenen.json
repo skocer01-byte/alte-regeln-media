@@ -1,0 +1,201 @@
+{
+  "titel": "Atı alan Üsküdar'ı geçti",
+  "reihe": "Sözün Aslı",
+  "folge": 1,
+  "aufloesung": [
+    1080,
+    1920
+  ],
+  "fps": 30,
+  "blende_sekunden": 0.6,
+  "untertitel": {
+    "schrift": "DejaVu Serif",
+    "groesse": 76,
+    "farbe": "&H00FFFFFF",
+    "kontur_farbe": "&H00000000",
+    "kontur": 5,
+    "schatten": 2,
+    "rand_unten": 490,
+    "woerter_pro_karte": 3,
+    "rand_seite": 230
+  },
+  "szenen": [
+    {
+      "nr": 1,
+      "dauer": 1.83,
+      "visual": 1,
+      "bild": "szene_01",
+      "text": "Atı alan Üsküdar'ı geçti.",
+      "motiv": "Reiter-Silhouette auf einem Boot bei Daemmerung, Stadtsilhouette mit Kuppeln und Minaretten dahinter"
+    },
+    {
+      "nr": 2,
+      "dauer": 2.16,
+      "visual": 2,
+      "bild": "szene_02",
+      "text": "Peki bu söz nereden geliyor?",
+      "motiv": "Alte Karte einer Meerenge, Kuestenlinien mit Buchten, gestrichelte Route, Markierung am Ostufer"
+    },
+    {
+      "nr": 3,
+      "dauer": 3.48,
+      "visual": 3,
+      "bild": "szene_03",
+      "text": "Anlamı şu: fırsat kaçtı. İş işten geçti, artık yapacak bir şey yok.",
+      "motiv": "Eine leere ausgestreckte Hand, dahinter ein kleines Boot, das sich entfernt"
+    },
+    {
+      "nr": 4,
+      "dauer": 3.23,
+      "visual": 4,
+      "bild": "szene_04",
+      "text": "Ama neden Üsküdar? Neden başka bir yer değil?",
+      "motiv": "Zwei Ufer von oben, dazwischen Wasser, auf dem Ostufer ein einzelner Lichtpunkt"
+    },
+    {
+      "nr": 5,
+      "dauer": 4.13,
+      "visual": 5,
+      "bild": "szene_05",
+      "text": "Çünkü Üsküdar sıradan bir semt değildi.",
+      "motiv": "Ostufer mit Karawanenlager, Zelte und beladene Tiere als Silhouetten, Strasse fuehrt in Huegel"
+    },
+    {
+      "nr": 6,
+      "dauer": 3.76,
+      "visual": 5,
+      "bild": "szene_05",
+      "text": "İstanbul'dan Anadolu'ya giden bütün yollar oradan başlardı.",
+      "motiv": "Ostufer mit Karawanenlager, Zelte und beladene Tiere als Silhouetten, Strasse fuehrt in Huegel"
+    },
+    {
+      "nr": 7,
+      "dauer": 3.7,
+      "visual": 6,
+      "bild": "szene_06",
+      "text": "Kervanlar orada toplanır, yolcular orada vedalaşırdı.",
+      "motiv": "Abschied am Kai, zwei Silhouetten von hinten, eine steigt ins Boot"
+    },
+    {
+      "nr": 8,
+      "dauer": 4.4,
+      "visual": 7,
+      "bild": "szene_07",
+      "text": "Boğazı geçip Üsküdar'a ayak basan biri, artık şehrin elinden çıkmıştı.",
+      "motiv": "Blick vom Ostufer zurueck auf die Stadt, klein und fern"
+    },
+    {
+      "nr": 9,
+      "dauer": 3.04,
+      "visual": 8,
+      "bild": "szene_08",
+      "text": "Rivayete göre bu söz bir hırsızlıktan kalmış.",
+      "motiv": "Leerer Stall, Tuer offen, ein Strick am Boden"
+    },
+    {
+      "nr": 10,
+      "dauer": 3.5,
+      "visual": 8,
+      "bild": "szene_08",
+      "text": "Bolu Beyi'ne başkaldıran Köroğlu'nun atı bir gün çalınmış.",
+      "motiv": "Leerer Stall, Tuer offen, ein Strick am Boden"
+    },
+    {
+      "nr": 11,
+      "dauer": 3.31,
+      "visual": 9,
+      "bild": "szene_09",
+      "text": "Köroğlu kılık değiştirmiş. Tanınmadan şehri aramış.",
+      "motiv": "Reiterfigur im Umhang, allein vor Stadtmauern, Rueckenansicht"
+    },
+    {
+      "nr": 12,
+      "dauer": 2.99,
+      "visual": 10,
+      "bild": "szene_10",
+      "text": "Sonunda atını bir pazarda bulmuş. Satılıyormuş.",
+      "motiv": "Marktplatz, Silhouetten, ein Pferd an einem Pfosten, im Vordergrund eine beobachtende Gestalt"
+    },
+    {
+      "nr": 13,
+      "dauer": 2.96,
+      "visual": 11,
+      "bild": "szene_11",
+      "text": "Yaklaşmış. Bir kere denemek istediğini söylemiş.",
+      "motiv": "Naehere Ansicht des Pferdes am Markt, eine Hand streckt sich zum Zaum"
+    },
+    {
+      "nr": 14,
+      "dauer": 3.14,
+      "visual": 12,
+      "bild": "szene_12",
+      "text": "Satıcı izin vermiş. Köroğlu eyere oturmuş.",
+      "motiv": "Gestalt sitzt auf, der Verkaeufer steht daneben, alles noch ruhig"
+    },
+    {
+      "nr": 15,
+      "dauer": 4.24,
+      "visual": 13,
+      "bild": "szene_13",
+      "text": "Bir mahmuz. Bir toz bulutu. At ve adam gözden kaybolmuş.",
+      "motiv": "Pferd steigt auf, Staubwolke, verwischte Silhouetten ringsum"
+    },
+    {
+      "nr": 16,
+      "dauer": 3.67,
+      "visual": 14,
+      "bild": "szene_14",
+      "text": "Kıyıya varmış. Salcıya fazla para verip karşıya geçirtmiş.",
+      "motiv": "Floss auf dunklem Wasser, stehende Gestalt, zweite am Ruder, Muenzen wechseln"
+    },
+    {
+      "nr": 17,
+      "dauer": 3.79,
+      "visual": 15,
+      "bild": "szene_15",
+      "text": "Satıcı arkasından bakakalmış. Kalabalıktan biri seslenmiş:",
+      "motiv": "Menschenmenge am Ufer von hinten, eine Gestalt zeigt aufs Wasser, weit draussen ein Punkt"
+    },
+    {
+      "nr": 18,
+      "dauer": 3.1,
+      "visual": 15,
+      "bild": "szene_15",
+      "text": "Boşuna uğraşma. Atı alan Üsküdar'ı geçti.",
+      "motiv": "Menschenmenge am Ufer von hinten, eine Gestalt zeigt aufs Wasser, weit draussen ein Punkt"
+    },
+    {
+      "nr": 19,
+      "dauer": 1.58,
+      "visual": 16,
+      "bild": "szene_16",
+      "text": "Bugün de öyle kullanılır.",
+      "motiv": "Eine einzelne Laterne auf dunklem Grund, ruhig atmendes Licht"
+    },
+    {
+      "nr": 20,
+      "dauer": 3.7,
+      "visual": 16,
+      "bild": "szene_16",
+      "text": "Sınav bitmiştir. Karar verilmiştir. Tren kalkmıştır.",
+      "motiv": "Eine einzelne Laterne auf dunklem Grund, ruhig atmendes Licht"
+    },
+    {
+      "nr": 21,
+      "dauer": 1.99,
+      "visual": 16,
+      "bild": "szene_16",
+      "text": "Atı alan Üsküdar'ı geçti.",
+      "motiv": "Eine einzelne Laterne auf dunklem Grund, ruhig atmendes Licht"
+    },
+    {
+      "nr": 22,
+      "dauer": 5.26,
+      "visual": 16,
+      "bild": "szene_16",
+      "text": "Sıradaki söz hangisi olsun? Yorumlara yaz, en çok beğeni alan bir sonraki bölüm olacak.",
+      "motiv": "Eine einzelne Laterne auf dunklem Grund, ruhig atmendes Licht"
+    }
+  ],
+  "stimme_sekunden": 72.96
+}
