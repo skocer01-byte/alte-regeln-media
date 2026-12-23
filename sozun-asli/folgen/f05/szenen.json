@@ -1,0 +1,201 @@
+{
+  "titel": "Ayağını yorganına göre uzat",
+  "reihe": "Sözün Aslı",
+  "folge": 5,
+  "aufloesung": [
+    1080,
+    1920
+  ],
+  "fps": 30,
+  "blende_sekunden": 0.6,
+  "untertitel": {
+    "schrift": "DejaVu Serif",
+    "groesse": 76,
+    "farbe": "&H00FFFFFF",
+    "kontur_farbe": "&H00000000",
+    "kontur": 5,
+    "schatten": 2,
+    "rand_unten": 490,
+    "woerter_pro_karte": 3,
+    "rand_seite": 230
+  },
+  "szenen": [
+    {
+      "nr": 1,
+      "dauer": 1.82,
+      "visual": 1,
+      "bild": "szene_01",
+      "text": "Ayağını yorganına göre uzat.",
+      "motiv": "Eine gesteppte Decke von oben, unten zwei Fuesse als Silhouette, die knapp darueber hinausragen."
+    },
+    {
+      "nr": 2,
+      "dauer": 1.45,
+      "visual": 2,
+      "bild": "szene_02",
+      "text": "Peki bu söz ne anlatıyor?",
+      "motiv": "Ein leeres Bettlager auf dem Boden, Decke ordentlich gefaltet, daneben ein Kissen."
+    },
+    {
+      "nr": 3,
+      "dauer": 3.74,
+      "visual": 3,
+      "bild": "szene_03",
+      "text": "Anlamı şu: gelirini gideriyle ölç, elindekine göre harca.",
+      "motiv": "Eine einfache Balkenwaage: links Muenzen als Kreise, rechts ein gefaltetes Tuch."
+    },
+    {
+      "nr": 4,
+      "dauer": 2.19,
+      "visual": 3,
+      "bild": "szene_03",
+      "text": "Elinde ne varsa ona göre yaşa.",
+      "motiv": "Eine einfache Balkenwaage: links Muenzen als Kreise, rechts ein gefaltetes Tuch."
+    },
+    {
+      "nr": 5,
+      "dauer": 3.61,
+      "visual": 4,
+      "bild": "szene_04",
+      "text": "Bu sözün bilinen bir hikâyesi yok. Ama bu söz yalnız bizim değil.",
+      "motiv": "Ein Bilderrahmen, darin nur eine Steppdecke, der Rahmen zu klein, der Stoff haengt ueber den Rand."
+    },
+    {
+      "nr": 6,
+      "dauer": 2.45,
+      "visual": 5,
+      "bild": "szene_05",
+      "text": "Önce kelimeye bakalım. Yorgan çok eskidir.",
+      "motiv": "Eine dicke Steppdecke im Querschnitt, mehrere Schichten, Naehte als parallele Linien."
+    },
+    {
+      "nr": 7,
+      "dauer": 2.78,
+      "visual": 5,
+      "bild": "szene_05",
+      "text": "Eski Türkçede yoğurkan. Kalın yatak örtüsü demek.",
+      "motiv": "Eine dicke Steppdecke im Querschnitt, mehrere Schichten, Naehte als parallele Linien."
+    },
+    {
+      "nr": 8,
+      "dauer": 2.97,
+      "visual": 6,
+      "bild": "szene_06",
+      "text": "Kâşgarlı'nın sözlüğünde geçiyor. 1073'te.",
+      "motiv": "Ein aufgeschlagenes zweispaltiges Woerterbuchblatt, beide Spalten nur als Bloecke, am Rand eine kleine Deckenform."
+    },
+    {
+      "nr": 9,
+      "dauer": 2.88,
+      "visual": 7,
+      "bild": "szene_07",
+      "text": "Kelime bin yıldır Türkçede. Ama sözün yaşı bilinmiyor.",
+      "motiv": "Eine lange waagerechte Zeitlinie, links ein markierter Punkt, rechts ein offenes Ende, darunter eine Decke."
+    },
+    {
+      "nr": 10,
+      "dauer": 3.78,
+      "visual": 8,
+      "bild": "szene_08",
+      "text": "Bilinen şu: aynı söz başka dillerde de var. Hep aynı resimle.",
+      "motiv": "Eine stark vereinfachte Weltkarte als Flaechen, darueber eine Steppdecke gelegt, die nicht alles bedeckt."
+    },
+    {
+      "nr": 11,
+      "dauer": 3.36,
+      "visual": 9,
+      "bild": "szene_09",
+      "text": "Gürcücede: yorgan nereye yetişirse ayağını oraya uzat.",
+      "motiv": "Eine Decke mit kaukasischem Zickzackmuster, darunter zwei herausragende Fuesse als Silhouette."
+    },
+    {
+      "nr": 12,
+      "dauer": 3.49,
+      "visual": 10,
+      "bild": "szene_10",
+      "text": "Arapçada: örtünün ölçüsünce ayağını uzat.",
+      "motiv": "Eine Decke mit arabischem Rautenmuster, darunter zwei herausragende Fuesse als Silhouette."
+    },
+    {
+      "nr": 13,
+      "dauer": 1.54,
+      "visual": 11,
+      "bild": "szene_11",
+      "text": "Rusçada: yorgana göre ayak uzatılır.",
+      "motiv": "Eine Decke mit breitem Streifenmuster und kleinen Rauten, darunter zwei herausragende Fuesse."
+    },
+    {
+      "nr": 14,
+      "dauer": 4.37,
+      "visual": 12,
+      "bild": "szene_12",
+      "text": "Almancada: insan kendini yorgana göre uzatmalı.",
+      "motiv": "Geteiltes Bild: links eine Karodecke richtig gezogen und die Fuesse bedeckt, rechts dieselbe Decke zu kurz und die Fuesse frei mit kleinen Kaeltestrichen."
+    },
+    {
+      "nr": 15,
+      "dauer": 3.73,
+      "visual": 12,
+      "bild": "szene_12",
+      "text": "Almanlar şunu da söyler: yorgana göre uzanmayanın ayakları açıkta kalır.",
+      "motiv": "Geteiltes Bild: links eine Karodecke richtig gezogen und die Fuesse bedeckt, rechts dieselbe Decke zu kurz und die Fuesse frei mit kleinen Kaeltestrichen."
+    },
+    {
+      "nr": 16,
+      "dauer": 6.23,
+      "visual": 13,
+      "bild": "szene_13",
+      "text": "İngilizcede: ayağını yorganına göre uzat. Bir de şöyle derler: paltonu kumaşına göre kes.",
+      "motiv": "Eine Decke mit feinem Rautenkaro, darunter zwei herausragende Fuesse, daneben ein zu kurzer Mantel an einem Haken."
+    },
+    {
+      "nr": 17,
+      "dauer": 2.86,
+      "visual": 14,
+      "bild": "szene_14",
+      "text": "Kimin kimden aldığı bilinmiyor. Ama resim her yerde aynı.",
+      "motiv": "Sechs Decken als kleines Raster, jede mit anderem Muster, alle am unteren Rand gleich kurz abgeschnitten."
+    },
+    {
+      "nr": 18,
+      "dauer": 2.51,
+      "visual": 15,
+      "bild": "szene_15",
+      "text": "Yorgan elindekidir. Ayak istediğindir.",
+      "motiv": "Links ein gefaltetes Tuch als Stapel, rechts ein ausgestrecktes Bein als Silhouette, dazwischen deutlicher Abstand."
+    },
+    {
+      "nr": 19,
+      "dauer": 1.88,
+      "visual": 15,
+      "bild": "szene_15",
+      "text": "Bugün de öyle kullanılır.",
+      "motiv": "Links ein gefaltetes Tuch als Stapel, rechts ein ausgestrecktes Bein als Silhouette, dazwischen deutlicher Abstand."
+    },
+    {
+      "nr": 20,
+      "dauer": 5.0,
+      "visual": 16,
+      "bild": "szene_16",
+      "text": "Ay sonunda cüzdan incelir, istekler uzar. Kira artar. Taksit birikir. Liste uzar, para kısalır.",
+      "motiv": "Ein duenner Geldbeutel und daneben eine lange Einkaufsliste als Papierrolle bis zum Bildrand, dahinter eine einzelne ruhige Laterne."
+    },
+    {
+      "nr": 21,
+      "dauer": 1.96,
+      "visual": 16,
+      "bild": "szene_16",
+      "text": "Ayağını yorganına göre uzat.",
+      "motiv": "Ein duenner Geldbeutel und daneben eine lange Einkaufsliste als Papierrolle bis zum Bildrand, dahinter eine einzelne ruhige Laterne."
+    },
+    {
+      "nr": 22,
+      "dauer": 5.94,
+      "visual": 16,
+      "bild": "szene_16",
+      "text": "Sıradaki söz hangisi olsun? Yorumlara yaz, en çok beğeni alan bir sonraki bölüm olacak.",
+      "motiv": "Ein duenner Geldbeutel und daneben eine lange Einkaufsliste als Papierrolle bis zum Bildrand, dahinter eine einzelne ruhige Laterne."
+    }
+  ],
+  "stimme_sekunden": 70.54
+}

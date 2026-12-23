@@ -38,46 +38,49 @@
       "laenge_s": 79.41,
       "texte": "folgen/f02/",
       "instagram_media_id": "17921518479500380",
-      "anmerkung": "Zwei bekannte Schwaechen, noch nicht behoben: die Schlusskarte mit dem Kommentar-Aufruf steht 5,8 s still, und die Kamerafahrt der ersten Szene beginnt zu weit draussen, dadurch ist das erste Bild als Titelbild duenn."
+      "anmerkung": "Am 23.12. abends neu gebaut: eingefrorene Schlusskarte behoben, Titelbild naeher, Clips auf die gemessenen Dauern gerendert. Die Instagram-Fassung vom Nachmittag ist noch die alte."
     },
     {
       "nr": 3,
       "sprichwort": "Kırk yıllık Yani olur mu Kani",
       "quellenstufe": "A",
       "datei": "sa03.mp4",
-      "fertig": false,
-      "fehlt": "Sprecherstimme",
+      "fertig": true,
       "gepostet": {
         "instagram": null,
         "tiktok": null,
         "youtube": null
-      }
+      },
+      "laenge_s": 80.9,
+      "texte": "folgen/f03/"
     },
     {
       "nr": 4,
       "sprichwort": "Ne şiş yansın ne kebap",
       "quellenstufe": "C",
       "datei": "sa04.mp4",
-      "fertig": false,
-      "fehlt": "Sprecherstimme",
+      "fertig": true,
       "gepostet": {
         "instagram": null,
         "tiktok": null,
         "youtube": null
-      }
+      },
+      "laenge_s": 81.04,
+      "texte": "folgen/f04/"
     },
     {
       "nr": 5,
       "sprichwort": "Ayağını yorganına göre uzat",
       "quellenstufe": "C",
       "datei": "sa05.mp4",
-      "fertig": false,
-      "fehlt": "Sprecherstimme",
+      "fertig": true,
       "gepostet": {
         "instagram": null,
         "tiktok": null,
         "youtube": null
-      }
+      },
+      "laenge_s": 70.54,
+      "texte": "folgen/f05/"
     },
     {
       "nr": 6,

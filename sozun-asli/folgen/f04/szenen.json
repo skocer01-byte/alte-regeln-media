@@ -1,0 +1,201 @@
+{
+  "titel": "Ne şiş yansın ne kebap",
+  "reihe": "Sözün Aslı",
+  "folge": 4,
+  "aufloesung": [
+    1080,
+    1920
+  ],
+  "fps": 30,
+  "blende_sekunden": 0.6,
+  "untertitel": {
+    "schrift": "DejaVu Serif",
+    "groesse": 76,
+    "farbe": "&H00FFFFFF",
+    "kontur_farbe": "&H00000000",
+    "kontur": 5,
+    "schatten": 2,
+    "rand_unten": 490,
+    "woerter_pro_karte": 3,
+    "rand_seite": 230
+  },
+  "szenen": [
+    {
+      "nr": 1,
+      "dauer": 1.86,
+      "visual": 1,
+      "bild": "szene_01",
+      "text": "Ne şiş yansın ne kebap.",
+      "motiv": "Ein Spiess mit drei Fleischstuecken ueber einem schmalen Glutbett, streng von der Seite, viel Luft darueber."
+    },
+    {
+      "nr": 2,
+      "dauer": 1.86,
+      "visual": 2,
+      "bild": "szene_02",
+      "text": "Peki bu söz ne anlatıyor?",
+      "motiv": "Ein erkaltetes Mangal von oben, Asche als feine Punkte, kein Feuer."
+    },
+    {
+      "nr": 3,
+      "dauer": 4.04,
+      "visual": 3,
+      "bild": "szene_03",
+      "text": "Anlamı şu: iki taraf da zarar görmesin, kimse gücenmesin.",
+      "motiv": "Zwei gleich grosse Kreise, die sich leicht ueberschneiden, in der Schnittflaeche ein kleiner Spiess."
+    },
+    {
+      "nr": 4,
+      "dauer": 2.27,
+      "visual": 3,
+      "bild": "szene_03",
+      "text": "İkisini de kırmayacak bir yol bulunsun.",
+      "motiv": "Zwei gleich grosse Kreise, die sich leicht ueberschneiden, in der Schnittflaeche ein kleiner Spiess."
+    },
+    {
+      "nr": 5,
+      "dauer": 4.68,
+      "visual": 4,
+      "bild": "szene_04",
+      "text": "Bu sözün bilinen bir hikâyesi yok. Ama resmin kendisi her şeyi anlatır.",
+      "motiv": "Ein Bilderrahmen aus Holz, darin nur der Spiess ueber Glut, sonst leere Flaeche."
+    },
+    {
+      "nr": 6,
+      "dauer": 3.16,
+      "visual": 5,
+      "bild": "szene_05",
+      "text": "Ateşin üstünde bir şiş. Şişin üstünde et.",
+      "motiv": "Nahaufnahme flach: Glutstuecke als abgerundete Rechtecke, darueber der Spiess waagerecht."
+    },
+    {
+      "nr": 7,
+      "dauer": 4.2,
+      "visual": 6,
+      "bild": "szene_06",
+      "text": "Şiş çok eski bir kelimedir. Eski Türkçede sış.",
+      "motiv": "Ein einzelner angespitzter Holzstab schraeg im Bild, daneben ein Steinwerkzeug mit Schneide."
+    },
+    {
+      "nr": 8,
+      "dauer": 3.06,
+      "visual": 6,
+      "bild": "szene_06",
+      "text": "Sivri çubuk demek. Yani kelime, işin aletinden geliyor.",
+      "motiv": "Ein einzelner angespitzter Holzstab schraeg im Bild, daneben ein Steinwerkzeug mit Schneide."
+    },
+    {
+      "nr": 9,
+      "dauer": 2.22,
+      "visual": 7,
+      "bild": "szene_07",
+      "text": "Kesmek anlamındaki sı- kökünden gelir.",
+      "motiv": "Ein Stab, der an einer Kante geteilt wird, die beiden Haelften leicht auseinander, Schnittflaeche hell."
+    },
+    {
+      "nr": 10,
+      "dauer": 4.85,
+      "visual": 8,
+      "bild": "szene_08",
+      "text": "Bin yılından önceki bir Uygurca metinde geçiyor.",
+      "motiv": "Eine Wandflaeche im Stil sehr alter Malerei, darauf ein Spiess und eine Feuerstelle in einfachsten Linien."
+    },
+    {
+      "nr": 11,
+      "dauer": 3.34,
+      "visual": 9,
+      "bild": "szene_09",
+      "text": "Kâşgarlı'nın sözlüğünde de var. 1073'te.",
+      "motiv": "Ein aufgeschlagenes zweispaltiges Woerterbuchblatt, beide Spalten nur als Bloecke, am Rand eine kleine Spiessform."
+    },
+    {
+      "nr": 12,
+      "dauer": 0.6,
+      "visual": 10,
+      "bild": "szene_10",
+      "text": "Kebap ise Arapçadan. Kabâb.",
+      "motiv": "Eine flache Schale mit gewuerztem Fleisch, daneben ein Tonkrug mit Rautenmuster."
+    },
+    {
+      "nr": 13,
+      "dauer": 4.42,
+      "visual": 10,
+      "bild": "szene_10",
+      "text": "Kızartmak, kızarmış et demek. Arapçada bir fiilden türemiş.",
+      "motiv": "Eine flache Schale mit gewuerztem Fleisch, daneben ein Tonkrug mit Rautenmuster."
+    },
+    {
+      "nr": 14,
+      "dauer": 8.3,
+      "visual": 11,
+      "bild": "szene_11",
+      "text": "Arapçaya da Süryaniceden geçmiş. Daha eskisi Akatçada duruyor: yakmak, kavurmak anlamında bir fiil.",
+      "motiv": "Drei ineinanderliegende Rahmen wie Zeitschichten, im innersten eine winzige Feuerstelle."
+    },
+    {
+      "nr": 15,
+      "dauer": 3.49,
+      "visual": 12,
+      "bild": "szene_12",
+      "text": "Türkçede ilk kez 1377'den önce yazılmış.",
+      "motiv": "Eine Karawanenstrasse als geschwungene Linie zwischen zwei Stadtsilhouetten, auf halbem Weg eine Feuerstelle."
+    },
+    {
+      "nr": 16,
+      "dauer": 2.34,
+      "visual": 13,
+      "bild": "szene_13",
+      "text": "Yani şiş bizim, kebap komşunun. Söz ikisini aynı ateşin üstüne koymuş.",
+      "motiv": "Ein Spiess, dessen eine Haelfte heller und dessen andere Haelfte dunkler gezeichnet ist, ueber gemeinsamer Glut."
+    },
+    {
+      "nr": 17,
+      "dauer": 4.51,
+      "visual": 14,
+      "bild": "szene_14",
+      "text": "Ateş azsa et pişmez. Beklersin, beklersin, olmaz.",
+      "motiv": "Geteiltes Bild: links fast erloschene Glut mit blassem Fleisch, rechts hohe spitze Flammen mit dunklem Spiess."
+    },
+    {
+      "nr": 18,
+      "dauer": 6.74,
+      "visual": 14,
+      "bild": "szene_14",
+      "text": "Ateş çoksa şiş de yanar, kebap da. Ustalık, ikisinin arasını bulmaktır.",
+      "motiv": "Geteiltes Bild: links fast erloschene Glut mit blassem Fleisch, rechts hohe spitze Flammen mit dunklem Spiess."
+    },
+    {
+      "nr": 19,
+      "dauer": 1.85,
+      "visual": 15,
+      "bild": "szene_15",
+      "text": "Bugün de öyle kullanılır.",
+      "motiv": "Zwei Haeuser nebeneinander mit abgewandten Fenstern, dazwischen eine Silhouette mit zwei Teeglaesern auf einem Tablett."
+    },
+    {
+      "nr": 20,
+      "dauer": 5.92,
+      "visual": 15,
+      "bild": "szene_15",
+      "text": "İki komşu küsmüştür. İki arkadaş arasında kalırsın. Patronla ekip arasında durursun.",
+      "motiv": "Zwei Haeuser nebeneinander mit abgewandten Fenstern, dazwischen eine Silhouette mit zwei Teeglaesern auf einem Tablett."
+    },
+    {
+      "nr": 21,
+      "dauer": 1.72,
+      "visual": 16,
+      "bild": "szene_16",
+      "text": "Ne şiş yansın ne kebap.",
+      "motiv": "Der Spiess ueber ruhiger gleichmaessiger Glut wie in Szene 1, daneben eine einzelne ruhige Laterne."
+    },
+    {
+      "nr": 22,
+      "dauer": 5.61,
+      "visual": 16,
+      "bild": "szene_16",
+      "text": "Sıradaki söz hangisi olsun? Yorumlara yaz, en çok beğeni alan bir sonraki bölüm olacak.",
+      "motiv": "Der Spiess ueber ruhiger gleichmaessiger Glut wie in Szene 1, daneben eine einzelne ruhige Laterne."
+    }
+  ],
+  "stimme_sekunden": 81.04
+}

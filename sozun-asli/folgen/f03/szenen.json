@@ -1,0 +1,201 @@
+{
+  "titel": "Kırk yıllık Yani olur mu Kani?",
+  "reihe": "Sözün Aslı",
+  "folge": 3,
+  "aufloesung": [
+    1080,
+    1920
+  ],
+  "fps": 30,
+  "blende_sekunden": 0.6,
+  "untertitel": {
+    "schrift": "DejaVu Serif",
+    "groesse": 76,
+    "farbe": "&H00FFFFFF",
+    "kontur_farbe": "&H00000000",
+    "kontur": 5,
+    "schatten": 2,
+    "rand_unten": 490,
+    "woerter_pro_karte": 3,
+    "rand_seite": 230
+  },
+  "szenen": [
+    {
+      "nr": 1,
+      "dauer": 2.37,
+      "visual": 1,
+      "bild": "szene_01",
+      "text": "Kırk yıllık Yani olur mu Kani?",
+      "motiv": "Zwei Namensschilder aus Holz nebeneinander an einer Lehmwand, beide ohne lesbare Schrift, nur zwei Schriftbloecke."
+    },
+    {
+      "nr": 2,
+      "dauer": 1.82,
+      "visual": 2,
+      "bild": "szene_02",
+      "text": "Peki bu söz nereden geliyor?",
+      "motiv": "Ein schmaler Gang zwischen zwei hohen Mauern, am Ende ein heller Ausschnitt."
+    },
+    {
+      "nr": 3,
+      "dauer": 4.06,
+      "visual": 3,
+      "bild": "szene_03",
+      "text": "Anlamı şu: insan kırk yıllık özünü bir adla değiştiremez.",
+      "motiv": "Ein Baumstamm im Querschnitt mit vielen Ringen, aussen ein frisch angemaltes Stueck Rinde in anderer Farbe."
+    },
+    {
+      "nr": 4,
+      "dauer": 1.96,
+      "visual": 3,
+      "bild": "szene_03",
+      "text": "Ad değişir. İç değişmez.",
+      "motiv": "Ein Baumstamm im Querschnitt mit vielen Ringen, aussen ein frisch angemaltes Stueck Rinde in anderer Farbe."
+    },
+    {
+      "nr": 5,
+      "dauer": 3.43,
+      "visual": 4,
+      "bild": "szene_04",
+      "text": "Bu sözün sahibi belli. Adı Ebubekir Kânî.",
+      "motiv": "Ein Schreibpult mit Rohrfeder und Tintenfass, dahinter eine sitzende Silhouette von der Seite."
+    },
+    {
+      "nr": 6,
+      "dauer": 1.23,
+      "visual": 5,
+      "bild": "szene_05",
+      "text": "Tokatlı bir şair. 1712'de orada doğmuş.",
+      "motiv": "Eine Stadtsilhouette mit Minarett und Huegeln, davor ein schmaler Fluss. Tokat als flache Skyline."
+    },
+    {
+      "nr": 7,
+      "dauer": 6.61,
+      "visual": 6,
+      "bild": "szene_06",
+      "text": "Mevlevî olmuş. Kırk yaşına kadar Tokat Mevlevîhânesi'nde kalmış.",
+      "motiv": "Ein hoher kegelfoermiger Mevlevi-Hut in einer Wandnische, daneben eine Rohrfloete."
+    },
+    {
+      "nr": 8,
+      "dauer": 1.84,
+      "visual": 7,
+      "bild": "szene_07",
+      "text": "1755'te Hekimoğlu Ali Paşa onu İstanbul'a getirtmiş.",
+      "motiv": "Eine Reihe von Amtssiegeln an Baendern, eines davon abgeloest und nach unten haengend."
+    },
+    {
+      "nr": 9,
+      "dauer": 4.96,
+      "visual": 7,
+      "bild": "szene_07",
+      "text": "Dîvân-ı Hümâyun Kalemi'ne girmiş. Paşa görevden düşünce o da ayrılmış.",
+      "motiv": "Eine Reihe von Amtssiegeln an Baendern, eines davon abgeloest und nach unten haengend."
+    },
+    {
+      "nr": 10,
+      "dauer": 2.16,
+      "visual": 8,
+      "bild": "szene_08",
+      "text": "Uzun yıllar Silistre'de kâtiplik yapmış.",
+      "motiv": "Eine Festung am Flussufer als flache Silhouette, davor gestapelte Aktenrollen."
+    },
+    {
+      "nr": 11,
+      "dauer": 5.68,
+      "visual": 9,
+      "bild": "szene_09",
+      "text": "Sonra Eflak beylerinin özel kâtibi olmuş.",
+      "motiv": "Eine Donauschleife als breites Band, links ein Siegelstempel, rechts ein Fuerstenzelt."
+    },
+    {
+      "nr": 12,
+      "dauer": 3.89,
+      "visual": 10,
+      "bild": "szene_10",
+      "text": "Sinaya Müzesi'nde bir resmi durur. Voyvoda Aleksandr'ın yanında.",
+      "motiv": "Ein Bilderrahmen an einer Museumswand, darin zwei stehende Silhouetten nebeneinander, davor eine Absperrkordel."
+    },
+    {
+      "nr": 13,
+      "dauer": 3.13,
+      "visual": 11,
+      "bild": "szene_11",
+      "text": "Nüktesiyle tanınırmış. Ünü mektuplarından gelir.",
+      "motiv": "Ein gefalteter Brief mit Siegel, daneben eine kleine Katze im Profil als Silhouette."
+    },
+    {
+      "nr": 14,
+      "dauer": 2.49,
+      "visual": 12,
+      "bild": "szene_12",
+      "text": "Münşeât'ında yüz yirmi kadar mektup var.",
+      "motiv": "Ein hoher Stapel gefalteter Briefe, obenauf eine kleine Katzenpfote als einfache Form."
+    },
+    {
+      "nr": 15,
+      "dauer": 3.61,
+      "visual": 12,
+      "bild": "szene_12",
+      "text": "Birini kedi ağzından yazmış. Adı Hirrenâme.",
+      "motiv": "Ein hoher Stapel gefalteter Briefe, obenauf eine kleine Katzenpfote als einfache Form."
+    },
+    {
+      "nr": 16,
+      "dauer": 4.67,
+      "visual": 13,
+      "bild": "szene_13",
+      "text": "İşte Bükreş'te sevdiği bir kız ondan Hristiyan olmasını istemiş.",
+      "motiv": "Zwei Silhouetten mit Abstand voreinander auf einem Marktplatz, dazwischen ein Korb."
+    },
+    {
+      "nr": 17,
+      "dauer": 4.57,
+      "visual": 14,
+      "bild": "szene_14",
+      "text": "Verdiği cevap kaynaklara şöyle geçmiş: kırk yıllık Kânî olur mu Yani.",
+      "motiv": "Eine Kirchenkuppel mit Kreuz und daneben eine Moscheekuppel mit Halbmond, gleich gross, gleicher Abstand."
+    },
+    {
+      "nr": 18,
+      "dauer": 3.02,
+      "visual": 14,
+      "bild": "szene_14",
+      "text": "O günden sonra bu cevap darbımesel olmuş. Kânî 1792'de ölmüş, Eyüp'e gömülmüş.",
+      "motiv": "Eine Kirchenkuppel mit Kreuz und daneben eine Moscheekuppel mit Halbmond, gleich gross, gleicher Abstand."
+    },
+    {
+      "nr": 19,
+      "dauer": 4.01,
+      "visual": 15,
+      "bild": "szene_15",
+      "text": "Bugün de öyle kullanılır.",
+      "motiv": "Eine Silhouette von hinten vor zwei gleichen Tueren, eine davon halb offen."
+    },
+    {
+      "nr": 20,
+      "dauer": 8.55,
+      "visual": 15,
+      "bild": "szene_15",
+      "text": "Yıllardır bildiğin biri birden başkası gibi davranınca. Ya da senden kendinden vazgeçmen istenince.",
+      "motiv": "Eine Silhouette von hinten vor zwei gleichen Tueren, eine davon halb offen."
+    },
+    {
+      "nr": 21,
+      "dauer": 1.48,
+      "visual": 16,
+      "bild": "szene_16",
+      "text": "Kırk yıllık Yani olur mu Kani?",
+      "motiv": "Die zwei Namensschilder wie in Szene 1, eines leicht nach vorn gedreht, daneben eine einzelne ruhige Laterne."
+    },
+    {
+      "nr": 22,
+      "dauer": 5.36,
+      "visual": 16,
+      "bild": "szene_16",
+      "text": "Sıradaki söz hangisi olsun? Yorumlara yaz, en çok beğeni alan bir sonraki bölüm olacak.",
+      "motiv": "Die zwei Namensschilder wie in Szene 1, eines leicht nach vorn gedreht, daneben eine einzelne ruhige Laterne."
+    }
+  ],
+  "stimme_sekunden": 80.9
+}
