@@ -52,7 +52,8 @@
         "youtube": null
       },
       "laenge_s": 80.9,
-      "texte": "folgen/f03/"
+      "texte": "folgen/f03/",
+      "anmerkung": "Oeffnet mit einem Erzaehlergesicht aus der alten Reihe, Schnitt nach 0,4 bis 0,5 s. Gemessen an acht alten erfolgreichen Reels: 1 bis 2 Schnitte in den ersten 3 s, staerkste Bildaenderung 33 bis 61, erster Schnitt bei 0,5 bis 0,6 s. Der alte Anfang liegt als bilder_vektor/szene_01_ohne_erzaehler.mp4 daneben."
     },
     {
       "nr": 4,
@@ -66,7 +67,8 @@
         "youtube": null
       },
       "laenge_s": 81.04,
-      "texte": "folgen/f04/"
+      "texte": "folgen/f04/",
+      "anmerkung": "Oeffnet mit einem Erzaehlergesicht aus der alten Reihe, Schnitt nach 0,4 bis 0,5 s. Gemessen an acht alten erfolgreichen Reels: 1 bis 2 Schnitte in den ersten 3 s, staerkste Bildaenderung 33 bis 61, erster Schnitt bei 0,5 bis 0,6 s. Der alte Anfang liegt als bilder_vektor/szene_01_ohne_erzaehler.mp4 daneben."
     },
     {
       "nr": 5,
@@ -80,7 +82,8 @@
         "youtube": null
       },
       "laenge_s": 70.54,
-      "texte": "folgen/f05/"
+      "texte": "folgen/f05/",
+      "anmerkung": "Oeffnet mit einem Erzaehlergesicht aus der alten Reihe, Schnitt nach 0,4 bis 0,5 s. Gemessen an acht alten erfolgreichen Reels: 1 bis 2 Schnitte in den ersten 3 s, staerkste Bildaenderung 33 bis 61, erster Schnitt bei 0,5 bis 0,6 s. Der alte Anfang liegt als bilder_vektor/szene_01_ohne_erzaehler.mp4 daneben."
     },
     {
       "nr": 6,
@@ -93,7 +96,8 @@
         "instagram": null,
         "tiktok": null,
         "youtube": null
-      }
+      },
+      "anmerkung": "Erzaehleranfang ist vorbereitet, es fehlt nur die Sprachaufnahme."
     }
   ]
 }
