@@ -22,7 +22,7 @@
   "szenen": [
     {
       "nr": 1,
-      "dauer": 1.83,
+      "dauer": 1.82,
       "visual": 1,
       "bild": "szene_01",
       "text": "Atı alan Üsküdar'ı geçti.",
@@ -30,7 +30,7 @@
     },
     {
       "nr": 2,
-      "dauer": 2.16,
+      "dauer": 2.14,
       "visual": 2,
       "bild": "szene_02",
       "text": "Peki bu söz nereden geliyor?",
@@ -38,7 +38,7 @@
     },
     {
       "nr": 3,
-      "dauer": 3.48,
+      "dauer": 3.52,
       "visual": 3,
       "bild": "szene_03",
       "text": "Anlamı şu: fırsat kaçtı. İş işten geçti, artık yapacak bir şey yok.",
@@ -46,7 +46,7 @@
     },
     {
       "nr": 4,
-      "dauer": 3.23,
+      "dauer": 3.21,
       "visual": 4,
       "bild": "szene_04",
       "text": "Ama neden Üsküdar? Neden başka bir yer değil?",
@@ -70,7 +70,7 @@
     },
     {
       "nr": 7,
-      "dauer": 3.7,
+      "dauer": 3.69,
       "visual": 6,
       "bild": "szene_06",
       "text": "Kervanlar orada toplanır, yolcular orada vedalaşırdı.",
@@ -78,7 +78,7 @@
     },
     {
       "nr": 8,
-      "dauer": 4.4,
+      "dauer": 4.41,
       "visual": 7,
       "bild": "szene_07",
       "text": "Boğazı geçip Üsküdar'a ayak basan biri, artık şehrin elinden çıkmıştı.",
@@ -86,7 +86,7 @@
     },
     {
       "nr": 9,
-      "dauer": 3.04,
+      "dauer": 3.03,
       "visual": 8,
       "bild": "szene_08",
       "text": "Rivayete göre bu söz bir hırsızlıktan kalmış.",
@@ -94,7 +94,7 @@
     },
     {
       "nr": 10,
-      "dauer": 3.5,
+      "dauer": 3.52,
       "visual": 8,
       "bild": "szene_08",
       "text": "Bolu Beyi'ne başkaldıran Köroğlu'nun atı bir gün çalınmış.",
@@ -102,7 +102,7 @@
     },
     {
       "nr": 11,
-      "dauer": 3.31,
+      "dauer": 3.3,
       "visual": 9,
       "bild": "szene_09",
       "text": "Köroğlu kılık değiştirmiş. Tanınmadan şehri aramış.",
@@ -110,7 +110,7 @@
     },
     {
       "nr": 12,
-      "dauer": 2.99,
+      "dauer": 2.97,
       "visual": 10,
       "bild": "szene_10",
       "text": "Sonunda atını bir pazarda bulmuş. Satılıyormuş.",
@@ -118,7 +118,7 @@
     },
     {
       "nr": 13,
-      "dauer": 2.96,
+      "dauer": 2.98,
       "visual": 11,
       "bild": "szene_11",
       "text": "Yaklaşmış. Bir kere denemek istediğini söylemiş.",
@@ -126,7 +126,7 @@
     },
     {
       "nr": 14,
-      "dauer": 3.14,
+      "dauer": 3.13,
       "visual": 12,
       "bild": "szene_12",
       "text": "Satıcı izin vermiş. Köroğlu eyere oturmuş.",
@@ -158,7 +158,7 @@
     },
     {
       "nr": 18,
-      "dauer": 3.1,
+      "dauer": 3.11,
       "visual": 15,
       "bild": "szene_15",
       "text": "Boşuna uğraşma. Atı alan Üsküdar'ı geçti.",
@@ -166,7 +166,7 @@
     },
     {
       "nr": 19,
-      "dauer": 1.58,
+      "dauer": 1.56,
       "visual": 16,
       "bild": "szene_16",
       "text": "Bugün de öyle kullanılır.",
@@ -174,7 +174,7 @@
     },
     {
       "nr": 20,
-      "dauer": 3.7,
+      "dauer": 3.71,
       "visual": 16,
       "bild": "szene_16",
       "text": "Sınav bitmiştir. Karar verilmiştir. Tren kalkmıştır.",
@@ -190,7 +190,7 @@
     },
     {
       "nr": 22,
-      "dauer": 5.26,
+      "dauer": 5.28,
       "visual": 16,
       "bild": "szene_16",
       "text": "Sıradaki söz hangisi olsun? Yorumlara yaz, en çok beğeni alan bir sonraki bölüm olacak.",
