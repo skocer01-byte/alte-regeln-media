@@ -1,0 +1,201 @@
+{
+  "titel": "Bu ne perhiz, bu ne lahana turşusu",
+  "reihe": "Sözün Aslı",
+  "folge": 2,
+  "aufloesung": [
+    1080,
+    1920
+  ],
+  "fps": 30,
+  "blende_sekunden": 0.6,
+  "untertitel": {
+    "schrift": "DejaVu Serif",
+    "groesse": 76,
+    "farbe": "&H00FFFFFF",
+    "kontur_farbe": "&H00000000",
+    "kontur": 5,
+    "schatten": 2,
+    "rand_unten": 490,
+    "woerter_pro_karte": 3,
+    "rand_seite": 230
+  },
+  "szenen": [
+    {
+      "nr": 1,
+      "dauer": 2.79,
+      "visual": 1,
+      "bild": "szene_01",
+      "text": "Bu ne perhiz, bu ne lahana turşusu.",
+      "motiv": "Ein tiefer Tonteller, leer, daneben ein Einmachglas mit geschichteten Kohlblaettern. Zwei Gegenstaende, viel leerer Raum."
+    },
+    {
+      "nr": 2,
+      "dauer": 1.62,
+      "visual": 2,
+      "bild": "szene_02",
+      "text": "Peki bu söz ne anlatıyor?",
+      "motiv": "Ein leeres Holzregal an einer Lehmwand, ein einzelnes Glas darauf, Lichtkegel von links."
+    },
+    {
+      "nr": 3,
+      "dauer": 4.01,
+      "visual": 3,
+      "bild": "szene_03",
+      "text": "Anlamı şu: bir ilkeyi savunup tersini yapana söylenir.",
+      "motiv": "Eine Holzwaage, die eine Schale hoch und leer, die andere tief. In der tiefen Schale ein Kohlkopf."
+    },
+    {
+      "nr": 4,
+      "dauer": 2.66,
+      "visual": 3,
+      "bild": "szene_03",
+      "text": "Söylediğiyle yaptığı tutmayan kişiye.",
+      "motiv": "Eine Holzwaage, die eine Schale hoch und leer, die andere tief. In der tiefen Schale ein Kohlkopf."
+    },
+    {
+      "nr": 5,
+      "dauer": 3.9,
+      "visual": 4,
+      "bild": "szene_04",
+      "text": "Bu sözün bilinen bir hikâyesi yok. Ama kelimelerinin var.",
+      "motiv": "Ein leerer Bilderrahmen an einer Lehmwand, daneben drei aufgeschlagene Buchseiten ohne lesbare Schrift, nur dicke Wortbloecke."
+    },
+    {
+      "nr": 6,
+      "dauer": 1.72,
+      "visual": 5,
+      "bild": "szene_05",
+      "text": "Perhiz Farsçadan gelir. Parhiz.",
+      "motiv": "Eine persische Kachelborte als schmaler Streifen, darunter eine mit einem Tuch abgedeckte Schuessel."
+    },
+    {
+      "nr": 7,
+      "dauer": 3.53,
+      "visual": 5,
+      "bild": "szene_05",
+      "text": "Yemekten ve zevkten uzak durmak demek. Yani kendini tutmak.",
+      "motiv": "Eine persische Kachelborte als schmaler Streifen, darunter eine mit einem Tuch abgedeckte Schuessel."
+    },
+    {
+      "nr": 8,
+      "dauer": 3.56,
+      "visual": 6,
+      "bild": "szene_06",
+      "text": "Daha eskisi Orta Farsça pahrez'dir.",
+      "motiv": "Drei ineinanderliegende Rahmen wie Zeitschichten, im innersten eine kleine abgedeckte Schale."
+    },
+    {
+      "nr": 9,
+      "dauer": 3.98,
+      "visual": 7,
+      "bild": "szene_07",
+      "text": "Türkçede ilk kez 1330'da yazılmış. Âşık Paşa'nın Garib-nâme'sinde.",
+      "motiv": "Ein niedriges Schreibpult mit Rohrfeder und Tintenfass, darauf ein Blatt mit zwei Wortbloecken ohne lesbare Schrift."
+    },
+    {
+      "nr": 10,
+      "dauer": 2.53,
+      "visual": 8,
+      "bild": "szene_08",
+      "text": "Yani bu kelime bizde yedi yüz yıldır duruyor.",
+      "motiv": "Sieben schmale senkrechte Balken wie Jahrhundertmarken, der linke mit einem Punkt markiert, ganz rechts eine Schuessel."
+    },
+    {
+      "nr": 11,
+      "dauer": 2.69,
+      "visual": 9,
+      "bild": "szene_09",
+      "text": "Turşu da Farsça. Ekşi demek olan turş'tan.",
+      "motiv": "Eine halbierte Zitrone neben einem Einmachglas, ein paar Tropfen als einfache Kreise."
+    },
+    {
+      "nr": 12,
+      "dauer": 5.41,
+      "visual": 10,
+      "bild": "szene_10",
+      "text": "Onun ilk yazılı izi 1400'den önce. Hızır Paşa'nın şifa kitabında.",
+      "motiv": "Ein liegendes gebundenes Buch, daneben Moerser und Stoessel und ein Glas mit Eingelegtem."
+    },
+    {
+      "nr": 13,
+      "dauer": 1.98,
+      "visual": 11,
+      "bild": "szene_11",
+      "text": "Lahana ise Rumcadan. Lahano.",
+      "motiv": "Ein flacher Korb mit verschiedenem Gemuese in einfachen Formen, daneben ein griechisches Maeandermuster als schmaler Streifen."
+    },
+    {
+      "nr": 14,
+      "dauer": 4.68,
+      "visual": 11,
+      "bild": "szene_11",
+      "text": "Eski Yunancada her türlü sebze demekmiş. Kökü de toprağı kazmak anlamındaki bir fiile dayanır.",
+      "motiv": "Ein flacher Korb mit verschiedenem Gemuese in einfachen Formen, daneben ein griechisches Maeandermuster als schmaler Streifen."
+    },
+    {
+      "nr": 15,
+      "dauer": 3.22,
+      "visual": 12,
+      "bild": "szene_12",
+      "text": "Türkçede ilk kez 1303'te görünüyor. Codex Cumanicus'ta.",
+      "motiv": "Ein zweispaltiges Handschriftenblatt, beide Spalten nur als Bloecke, dazwischen ein feiner Trennstrich."
+    },
+    {
+      "nr": 16,
+      "dauer": 6.95,
+      "visual": 13,
+      "bild": "szene_13",
+      "text": "Üç kelime, üç ayrı yoldan gelmiş. Üçü de bu sofrada buluşmuş.",
+      "motiv": "Drei Wege laufen aus verschiedenen Richtungen auf einen Kochtopf zu, von oben gesehen."
+    },
+    {
+      "nr": 17,
+      "dauer": 2.39,
+      "visual": 14,
+      "bild": "szene_14",
+      "text": "Söz, perhiz tutanla turşu yiyeni yan yana koyar.",
+      "motiv": "Zwei Haende als Silhouette: die eine zur Faust geschlossen, die andere greifend ausgestreckt."
+    },
+    {
+      "nr": 18,
+      "dauer": 2.75,
+      "visual": 14,
+      "bild": "szene_14",
+      "text": "Biri kendini tutmaktır. Öbürü dayanamamaktır.",
+      "motiv": "Zwei Haende als Silhouette: die eine zur Faust geschlossen, die andere greifend ausgestreckt."
+    },
+    {
+      "nr": 19,
+      "dauer": 1.55,
+      "visual": 15,
+      "bild": "szene_15",
+      "text": "Bugün de öyle kullanılır.",
+      "motiv": "Eine Sofra von oben, ein Tablett mit Rautenmuster, eine Silhouette beugt sich darueber, andere Silhouetten sitzen reglos."
+    },
+    {
+      "nr": 20,
+      "dauer": 2.68,
+      "visual": 15,
+      "bild": "szene_15",
+      "text": "Şeker yemem diyen baklavaya uzanınca. Tasarruf diyen yeni telefonu alınca. Erken yatacağım diyen gece yarısı telefona bakınca.",
+      "motiv": "Eine Sofra von oben, ein Tablett mit Rautenmuster, eine Silhouette beugt sich darueber, andere Silhouetten sitzen reglos."
+    },
+    {
+      "nr": 21,
+      "dauer": 2.41,
+      "visual": 16,
+      "bild": "szene_16",
+      "text": "Bu ne perhiz, bu ne lahana turşusu.",
+      "motiv": "Teller und Einmachglas nebeneinander wie in Szene 1, dahinter eine einzelne ruhige Laterne."
+    },
+    {
+      "nr": 22,
+      "dauer": 12.4,
+      "visual": 16,
+      "bild": "szene_16",
+      "text": "Sıradaki söz hangisi olsun? Yorumlara yaz, en çok beğeni alan bir sonraki bölüm olacak.",
+      "motiv": "Teller und Einmachglas nebeneinander wie in Szene 1, dahinter eine einzelne ruhige Laterne."
+    }
+  ],
+  "stimme_sekunden": 79.41
+}
