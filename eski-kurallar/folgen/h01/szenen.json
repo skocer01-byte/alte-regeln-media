@@ -1,0 +1,202 @@
+{
+  "titel": "Gece biri adını seslenirse",
+  "reihe": "Eski Kurallar",
+  "folge": 1,
+  "sprache": "tr",
+  "aufloesung": [
+    1080,
+    1920
+  ],
+  "fps": 30,
+  "blende_sekunden": 0.6,
+  "_hinweis": "Dauern sind Schaetzungen aus der Schreibphase. zeiten_messen.py schreibt sie aus der Aufnahme neu, danach die Szenen NEU rendern, sonst friert bauen.py Clips ein.",
+  "untertitel": {
+    "schrift": "DejaVu Serif",
+    "groesse": 76,
+    "farbe": "&H00FFFFFF",
+    "kontur_farbe": "&H00000000",
+    "kontur": 5,
+    "schatten": 2,
+    "rand_unten": 490,
+    "rand_seite": 230,
+    "woerter_pro_karte": 3
+  },
+  "szenen": [
+    {
+      "nr": 1,
+      "visual": 1,
+      "dauer": 2.48,
+      "text": "Gece biri adını seslenirse, dönme.",
+      "motiv": "Erzaehlerin am Herd, Blick in die Kamera, Lampe ueber ihr. Erstes Bild der Folge, muss das Gesicht gross zeigen."
+    },
+    {
+      "nr": 2,
+      "visual": 1,
+      "dauer": 2.14,
+      "text": "Bir kere seslenirse hiç dönme.",
+      "motiv": "dasselbe Bild, Fahrt etwas naeher"
+    },
+    {
+      "nr": 3,
+      "visual": 2,
+      "dauer": 3.49,
+      "text": "Bunu bana anneannem öğretti. Köyde, ocağın başında.",
+      "motiv": "Innenraum von hinten gesehen, Glut im Herd, eine sitzende Gestalt davor, Licht nur vom Feuer"
+    },
+    {
+      "nr": 4,
+      "visual": 3,
+      "dauer": 4.18,
+      "text": "İnsan iki kere seslenir, derdi. Bir kere seslenen insan değildir.",
+      "motiv": "zwei Haende im Schoss, Nahaufnahme, Kette oder Tesbih dazwischen, alles andere im Dunkeln"
+    },
+    {
+      "nr": 5,
+      "visual": 4,
+      "dauer": 1.81,
+      "text": "O kış kar erken yağmış.",
+      "motiv": "Dorf von aussen bei Nacht, Schnee auf den Daechern, ein einziges beleuchtetes Fenster"
+    },
+    {
+      "nr": 6,
+      "visual": 5,
+      "dauer": 3.39,
+      "text": "Dayım on yedi yaşındaymış. Ahırdan eve dönüyormuş.",
+      "motiv": "junge Gestalt tritt aus einer Stalltuer, warmes Licht hinter ihr, Schnee davor"
+    },
+    {
+      "nr": 7,
+      "visual": 6,
+      "dauer": 2.59,
+      "text": "Yol kısa. Yüz adım ya var ya yok.",
+      "motiv": "der Weg zwischen Stall und Haus, Schnee, zwei Lichter in der Ferne, viel leere Flaeche"
+    },
+    {
+      "nr": 8,
+      "visual": 7,
+      "dauer": 2.5,
+      "text": "Arkasından adını duymuş. Kendi adını.",
+      "motiv": "Gestalt von hinten, mitten auf dem Weg, Kopf leicht geneigt, nichts hinter ihr"
+    },
+    {
+      "nr": 9,
+      "visual": 8,
+      "dauer": 1.56,
+      "text": "Anneannemin sesiymiş.",
+      "motiv": "dasselbe, naeher, die Dunkelheit hinter ihr nimmt mehr Bild ein"
+    },
+    {
+      "nr": 10,
+      "visual": 9,
+      "dauer": 1.5,
+      "text": "Durmuş. Dönmemiş.",
+      "motiv": "Fuesse im Schnee, stehend, die Spur endet an ihnen"
+    },
+    {
+      "nr": 11,
+      "visual": 9,
+      "dauer": 1.93,
+      "text": "İkinci kere gelmesini beklemiş.",
+      "motiv": "dasselbe Bild, nur der Atem als Wolke"
+    },
+    {
+      "nr": 12,
+      "visual": 10,
+      "dauer": 0.84,
+      "text": "Gelmemiş.",
+      "motiv": "ganz dunkles Bild, nur der Horizont als Linie"
+    },
+    {
+      "nr": 13,
+      "visual": 11,
+      "dauer": 2.74,
+      "text": "Yürümüş. Ses yine gelmiş. Yine bir kere.",
+      "motiv": "Gestalt geht weiter, Spur hinter ihr im Schnee"
+    },
+    {
+      "nr": 14,
+      "visual": 12,
+      "dauer": 1.47,
+      "text": "Bu sefer daha yakından.",
+      "motiv": "dieselbe Spur, aber neben ihr beginnt eine zweite. Nicht erklaeren, nur zeigen."
+    },
+    {
+      "nr": 15,
+      "visual": 13,
+      "dauer": 3.75,
+      "text": "Koşmamış. Koşarsan arkandan gelir, derdi anneannem.",
+      "motiv": "Erzaehlerin kurz wieder am Herd, Einschub, warm gegen die Kaelte"
+    },
+    {
+      "nr": 16,
+      "visual": 14,
+      "dauer": 3.49,
+      "text": "Yürümeye devam etmiş. Karda kendi ayak sesini duymuş.",
+      "motiv": "Fuesse im Schnee von oben, im Gehen"
+    },
+    {
+      "nr": 17,
+      "visual": 15,
+      "dauer": 2.43,
+      "text": "Bir de ikincisini. Hemen ardından gelen.",
+      "motiv": "zwei Spuren nebeneinander, die zweite groesser und nicht von einem Fuss"
+    },
+    {
+      "nr": 18,
+      "visual": 16,
+      "dauer": 1.94,
+      "text": "Kapıya varmış. İçeri girmiş.",
+      "motiv": "Haustuer von aussen, einen Spalt offen, warmes Licht faellt auf den Schnee"
+    },
+    {
+      "nr": 19,
+      "visual": 17,
+      "dauer": 3.4,
+      "text": "Anneannem ocağın başındaymış. Elinde çayı duruyormuş.",
+      "motiv": "Erzaehlerin am Herd, Teeglas in der Hand, ruhig, sie sieht auf"
+    },
+    {
+      "nr": 20,
+      "visual": 18,
+      "dauer": 2.81,
+      "text": "Dışarı çıkmadım, demiş. Akşamdan beri buradayım.",
+      "motiv": "Nahaufnahme des Teeglases, Dampf steigt, dahinter unscharf der Raum"
+    },
+    {
+      "nr": 21,
+      "visual": 19,
+      "dauer": 1.52,
+      "text": "O gece kimse uyumamış.",
+      "motiv": "Fenster von innen, Schnee draussen, zwei Gestalten sitzen davor"
+    },
+    {
+      "nr": 22,
+      "visual": 20,
+      "dauer": 1.88,
+      "text": "Sabah kapının önüne bakmışlar.",
+      "motiv": "Tuer von innen, geht auf, Morgenlicht faellt herein"
+    },
+    {
+      "nr": 23,
+      "visual": 21,
+      "dauer": 2.07,
+      "text": "Kar düzgünmüş. Hiç iz yokmuş.",
+      "motiv": "glatte Schneeflaeche vor der Tuer, voellig unberuehrt, viel leere Flaeche"
+    },
+    {
+      "nr": 24,
+      "visual": 22,
+      "dauer": 1.88,
+      "text": "Dayımın kendi izleri de yokmuş.",
+      "motiv": "dieselbe Flaeche, Kamera faehrt sehr langsam darauf zu. Die Pointe liegt im Fehlen, nicht in etwas Sichtbarem."
+    },
+    {
+      "nr": 25,
+      "visual": 23,
+      "dauer": 5.37,
+      "text": "Gece biri adını seslenirse, dönme.",
+      "motiv": "Erzaehlerin, letztes Bild, Lampe. Muss bis zum letzten Bild in Bewegung bleiben, hier steht der Aufruf."
+    }
+  ],
+  "stimme_sekunden": 60.37
+}
