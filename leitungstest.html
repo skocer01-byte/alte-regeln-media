@@ -8,30 +8,36 @@
 </script><script>
 const NV=3,BAU='test',DELAY=2,VORAUS=12;
 /* ================= umweg.js: zweiter Weg zum Gegner =================
-   Finden sich die Handys nicht direkt (mobile Daten, strenges WLAN), laufen die Tasten über öffentliche Verteiler (MQTT über WebSocket).
+   Finden sich die Handys nicht direkt (mobile Daten, strenges WLAN), laufen die Tasten über öffentliche Verteiler:
+   itty.ws (offener Kanal, für so etwas gedacht) und MQTT über WebSocket. Die ersten beiden gehen über den normalen Webanschluss 443,
+   der auch in strengen Netzen offen ist.
    Beide hängen an mehreren zugleich und nehmen den schnellsten, den beide erreichen. Alles ist verschlüsselt, der Schlüssel kommt aus
    Raumcode und Salz. Geschickt werden nur Tasten und Figuren, nie Namen oder Bilder.
    cb: da() mindestens ein Verteiler steht, hallo(k,v,b) ein Gast klopft (gibt 1 zurück, wenn er rein darf, sonst die Absage), data(Paket) */
-const UMWEGE=window.UMWEGE||['wss://broker.hivemq.com:8884/mqtt','wss://broker.emqx.io:8084/mqtt','wss://test.mosquitto.org:8081/mqtt'],UMWEG_SALZ='nur-zum-testen';
+const UMWEGE=window.UMWEGE||['wss://itty.ws/c/','wss://mqtt.eclipseprojects.io:443/mqtt','wss://broker.hivemq.com:8884/mqtt'],UMWEG_SALZ='nur-zum-testen';
 function umweg(role,code,ich,cb){
   const S=window.crypto&&crypto.subtle,TE=new TextEncoder(),TD=new TextDecoder(),jetzt=()=>performance.now(),geht=!!(S&&window.WebSocket&&UMWEGE.length);
   let aus=!geht,key=null,raum='',ziel='',drin=false,uhr=0,steht=false;
-  const L=UMWEGE.map(u=>({u,w:null,ok:false,n:0,ein:0,hoert:0,rtt:0,ht:0,ha:0,uhr:0,puf:null}));
+  const mein=role?ich:'0',L=UMWEGE.map(u=>({u,itty:/\/c\/$/.test(u),w:null,ok:false,n:0,ein:0,hoert:0,rtt:0,ht:0,ha:0,uhr:0,puf:null}));
   // Winziges MQTT 3.1.1: anmelden, abonnieren, schicken ohne Quittung, Lebenszeichen
   const kette=(...a)=>{const r=new Uint8Array(a.reduce((s,x)=>s+x.length,0));let i=0;for(const x of a){r.set(x,i);i+=x.length}return r},
     wort=s=>{const b=TE.encode(s);return kette([b.length>>8,b.length&255],b)},
     paket=(art,...a)=>{const k=kette(...a),n=[];let l=k.length;do{let b=l%128;l=l/128|0;if(l)b|=128;n.push(b)}while(l);return kette([art],n,k)};
   function auf(l){if(aus||!key)return;clearTimeout(l.uhr);const alt=l.w;l.w=null;l.ok=false;if(alt)try{alt.close()}catch(e){}
-    let w;try{w=new WebSocket(l.u,'mqtt')}catch(e){return}l.w=w;l.puf=null;l.ein=jetzt();w.binaryType='arraybuffer';
-    w.onopen=()=>{if(l.w===w)w.send(paket(0x10,wort('MQTT'),[4,2,0,60],wort('lolli'+Math.random().toString(36).slice(2,14))))};
-    w.onmessage=e=>{if(l.w!==w||aus)return;l.ein=jetzt();let d=new Uint8Array(e.data);if(l.puf)d=kette(l.puf,d);l.puf=null;
+    let w;try{w=l.itty?new WebSocket(l.u+raum.replace('/','-')):new WebSocket(l.u,'mqtt')}catch(e){return}l.w=w;l.puf=null;l.ein=jetzt();w.binaryType='arraybuffer';
+    w.onopen=()=>{if(l.w!==w)return;if(l.itty)return bereit9(l);w.send(paket(0x10,wort('MQTT'),[4,2,0,60],wort('lolli'+Math.random().toString(36).slice(2,14))))};
+    w.onmessage=e=>{if(l.w!==w||aus)return;l.ein=jetzt();
+      if(l.itty){try{const m=JSON.parse(e.data).message;if(Array.isArray(m)&&m[0]===mein)auspacken(l,Uint8Array.from(atob(m[1]),c=>c.charCodeAt(0)))}catch(e){}return}
+      let d=new Uint8Array(e.data);if(l.puf)d=kette(l.puf,d);l.puf=null;
       while(d.length>1){let n=0,m=1,i=1,b;do{b=d[i++];if(b===undefined){l.puf=d;return}n+=(b&127)*m;m*=128}while(b&128);if(d.length<i+n){l.puf=d;return}
         lies(l,d[0]>>4,d.subarray(i,i+n));d=d.slice(i+n)}if(d.length)l.puf=d};
     w.onclose=w.onerror=()=>{if(l.w!==w)return;l.w=null;l.ok=false;if(!aus)l.uhr=setTimeout(()=>auf(l),Math.min(8000,400*2**l.n++))}}
+  const bereit9=l=>{l.ok=true;l.n=0;l.hoert=0;if(!steht){steht=true;cb.da()}puls(true)},
+    auspacken=(l,p)=>S.decrypt({name:'AES-GCM',iv:p.slice(0,12)},key,p.slice(12)).then(x=>{if(!aus)nimm9(l,JSON.parse(TD.decode(x)))}).catch(()=>{});
   function lies(l,art,p){
-    if(art===2){if(p[1])return l.w.close();l.w.send(paket(0x82,[0,1],wort(raum+'/'+(role?ich:'0')),[0]))}
-    else if(art===9){l.ok=true;l.n=0;if(!steht){steht=true;cb.da()}puls(true)}
-    else if(art===3){const t=(p[0]<<8|p[1])+2;S.decrypt({name:'AES-GCM',iv:p.slice(t,t+12)},key,p.slice(t+12)).then(x=>{if(!aus)nimm9(l,JSON.parse(TD.decode(x)))}).catch(()=>{})}}
+    if(art===2){if(p[1])return l.w.close();l.w.send(paket(0x82,[0,1],wort(raum+'/'+mein),[0]))}
+    else if(art===9)bereit9(l);
+    else if(art===3)auspacken(l,p.slice((p[0]<<8|p[1])+2))}
   function nimm9(l,m){const t=jetzt();if(!m||typeof m!=='object')return;
     if(!role){if(typeof m.k!=='string'||m.k.length>40)return;
       if(m.h&&!(drin&&ziel===raum+'/'+m.k)){const r=cb.hallo(m.k,m.v,m.b);if(r!==1){if(r)raus([l],{d:r},raum+'/'+m.k);return}ziel=raum+'/'+m.k;drin=true}
@@ -39,13 +45,14 @@ function umweg(role,code,ich,cb){
     l.hoert=t;if(m.h){l.ht=m.h;l.ha=t;if(m.e){const r=t-m.e;if(r>=0&&r<5000)l.rtt=l.rtt?l.rtt*.7+r*.3:r}}
     if(m.d)cb.data(m.d)}
   function raus(liste,m,an){if(aus||!key||!(an=an||ziel))return;if(role)m.k=ich;const iv=crypto.getRandomValues(new Uint8Array(12));
-    S.encrypt({name:'AES-GCM',iv},key,TE.encode(JSON.stringify(m))).then(x=>{const p=paket(0x30,wort(an),iv,new Uint8Array(x));for(const l of liste)if(l.ok&&l.w&&l.w.readyState===1&&l.w.bufferedAmount<20000)l.w.send(p)}).catch(()=>{})}
+    S.encrypt({name:'AES-GCM',iv},key,TE.encode(JSON.stringify(m))).then(x=>{const y=kette(iv,new Uint8Array(x));let p,q;for(const l of liste)if(l.ok&&l.w&&l.w.readyState===1&&l.w.bufferedAmount<20000)l.w.send(
+      l.itty?q=q||JSON.stringify([an.slice(raum.length+1),btoa(Array.from(y,c=>String.fromCharCode(c)).join(''))]):p=p||paket(0x30,wort(an),y))}).catch(()=>{})}
   // Der schnellste Verteiler, über den gerade etwas vom Gegner ankam. Weiß man es nicht, dann alle
   const beste=()=>{const t=jetzt();let b=null;for(const l of L)if(l.ok&&t-l.hoert<5000&&(!b||(l.rtt||900)<(b.rtt||900)))b=l;return b};
   let dran=0;
   function puls(sofort){if(aus)return;const t=jetzt();
-    for(const l of L){if(!l.w){continue}if(t-l.ein>9000){auf(l);continue}
-      if(l.ok){l.w.readyState===1&&l.w.send(new Uint8Array([0xC0,0]));if(ziel&&(!drin||sofort||dran%2===0)){const m={h:Math.round(t)||1};if(l.ht)m.e=Math.round(l.ht+t-l.ha);if(role&&!drin||role&&dran%4===0){m.v=NV;m.b=BAU}raus([l],m)}}}
+    for(const l of L){if(!l.w){continue}if(t-l.ein>(l.itty&&!drin?45000:9000)){auf(l);continue} // itty.ws antwortet auf kein Lebenszeichen, da zählt nur der Gegner
+      if(l.ok){if(!l.itty&&l.w.readyState===1)l.w.send(new Uint8Array([0xC0,0]));if(ziel&&(!drin||sofort||dran%2===0)){const m={h:Math.round(t)||1};if(l.ht)m.e=Math.round(l.ht+t-l.ha);if(role&&!drin||role&&dran%4===0){m.v=NV;m.b=BAU}raus([l],m)}}}
     dran++}
   async function los(){const d=await S.digest('SHA-256',TE.encode(UMWEG_SALZ+code)),h=new Uint8Array(d);raum='lollis/'+Array.from(h.slice(0,10),x=>x.toString(16).padStart(2,'0')).join('');
     key=await S.importKey('raw',await S.digest('SHA-256',TE.encode(code+UMWEG_SALZ)),'AES-GCM',false,['encrypt','decrypt']);if(aus)return;if(role)ziel=raum+'/0';L.forEach(auf);uhr=setInterval(puls,1000)}
@@ -107,7 +114,6 @@ function leitung(role,code,cb){
     // Zurück aus einer anderen App: die alte Leitung zum Server ist dann oft tot, ohne dass es jemand merkt
     wach(){if(aus)return;U.neu(1);if(!P)return;taub=fehl=mal=0;if(!P.destroyed&&!P.disconnected)P.disconnect();else if(P.destroyed)bau()},
     close(){aus=true;U.close();clearTimeout(uhr9);clearTimeout(uhr8);const p=P;setTimeout(()=>{if(p&&!p.destroyed)p.destroy()},300)}}}
-
 
 const log=[],t0=performance.now(),sag=x=>{log.push(((performance.now()-t0)/1000).toFixed(1)+' s  '+x);zeig()};let fuss='';const zeig=()=>{p.textContent=log.join('\n')+'\n\n'+fuss};
 // 1. jeder Verteiler einzeln, 25 Pakete in der Sekunde, 20 Sekunden lang
