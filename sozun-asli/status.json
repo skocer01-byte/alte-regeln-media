@@ -50,13 +50,17 @@
       "datei": "sa03.mp4",
       "fertig": true,
       "gepostet": {
-        "instagram": null,
-        "tiktok": null,
+        "instagram": "2026-12-30",
+        "tiktok": "2026-12-30",
         "youtube": null
       },
       "laenge_s": 80.9,
       "texte": "folgen/f03/",
-      "anmerkung": "Oeffnet mit einem Erzaehlergesicht aus der alten Reihe, Schnitt nach 0,4 bis 0,5 s. Gemessen an acht alten erfolgreichen Reels: 1 bis 2 Schnitte in den ersten 3 s, staerkste Bildaenderung 33 bis 61, erster Schnitt bei 0,5 bis 0,6 s. Der alte Anfang liegt als bilder_vektor/szene_01_ohne_erzaehler.mp4 daneben."
+      "anmerkung": "Am 30.12. BEWUSST OHNE Beitrags-KI-Kennzeichnung veroeffentlicht, als Test. Alle Beitraege mit Kennzeichnung (Folge 2 am 23.12., Horrorfolge am 24.12.) blieben bei 134 bis 139 Aufrufen, alle ohne Kennzeichnung davor bei 1300 bis 2700. YouTube fehlt: Buffer laesst automatisches Veroeffentlichen dort im kostenlosen Tarif nicht mehr zu.",
+      "instagram_media_id": "18126297028991945",
+      "buffer_beitraege": {
+        "tiktok": "6b356e0cbb0f54f22d80e503"
+      }
     },
     {
       "nr": 4,
@@ -71,7 +75,7 @@
       },
       "laenge_s": 81.04,
       "texte": "folgen/f04/",
-      "anmerkung": "Oeffnet mit einem Erzaehlergesicht aus der alten Reihe, Schnitt nach 0,4 bis 0,5 s. Gemessen an acht alten erfolgreichen Reels: 1 bis 2 Schnitte in den ersten 3 s, staerkste Bildaenderung 33 bis 61, erster Schnitt bei 0,5 bis 0,6 s. Der alte Anfang liegt als bilder_vektor/szene_01_ohne_erzaehler.mp4 daneben."
+      "anmerkung": "Zurueckhalten, bis der Kennzeichnungstest mit Folge 3 ausgewertet ist. Sonst werden zwei Folgen fuer eine Frage verbraucht."
     },
     {
       "nr": 5,
@@ -86,7 +90,7 @@
       },
       "laenge_s": 70.54,
       "texte": "folgen/f05/",
-      "anmerkung": "Oeffnet mit einem Erzaehlergesicht aus der alten Reihe, Schnitt nach 0,4 bis 0,5 s. Gemessen an acht alten erfolgreichen Reels: 1 bis 2 Schnitte in den ersten 3 s, staerkste Bildaenderung 33 bis 61, erster Schnitt bei 0,5 bis 0,6 s. Der alte Anfang liegt als bilder_vektor/szene_01_ohne_erzaehler.mp4 daneben."
+      "anmerkung": "Zurueckhalten, bis der Kennzeichnungstest mit Folge 3 ausgewertet ist. Sonst werden zwei Folgen fuer eine Frage verbraucht."
     },
     {
       "nr": 6,
