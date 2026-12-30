@@ -52,15 +52,16 @@
       "gepostet": {
         "instagram": "2026-12-30",
         "tiktok": "2026-12-30",
-        "youtube": null
+        "youtube": "2026-12-30"
       },
       "laenge_s": 80.9,
       "texte": "folgen/f03/",
-      "anmerkung": "Am 30.12. BEWUSST OHNE Beitrags-KI-Kennzeichnung veroeffentlicht, als Test. Alle Beitraege mit Kennzeichnung (Folge 2 am 23.12., Horrorfolge am 24.12.) blieben bei 134 bis 139 Aufrufen, alle ohne Kennzeichnung davor bei 1300 bis 2700. YouTube fehlt: Buffer laesst automatisches Veroeffentlichen dort im kostenlosen Tarif nicht mehr zu.",
+      "anmerkung": "Am 30.12. BEWUSST OHNE Beitrags-KI-Kennzeichnung veroeffentlicht, als Test. YouTube lief nicht ueber Buffer (kostenloser Tarif verweigert automatisches Veroeffentlichen), sondern ueber den neu verbundenen Windsor-Zugang auf Kanal SkoocyVids (UCQtt1UYSLAKi5V_qzQt-wDg). Windsors upload_video hat kein Feld fuer die KI-Kennzeichnung, die kann nur Selim in YouTube Studio setzen.",
       "instagram_media_id": "18126297028991945",
       "buffer_beitraege": {
         "tiktok": "6b356e0cbb0f54f22d80e503"
-      }
+      },
+      "youtube_video_id": "R-NovGAGubg"
     },
     {
       "nr": 4,
@@ -106,5 +107,6 @@
       },
       "anmerkung": "Erzaehleranfang ist vorbereitet, es fehlt nur die Sprachaufnahme."
     }
-  ]
+  ],
+  "_youtube_zugang": "Seit 30.12. ueber Windsor, Konto 302019, Kanal SkoocyVids. Buffer nicht mehr nutzbar fuer YouTube im kostenlosen Tarif."
 }
