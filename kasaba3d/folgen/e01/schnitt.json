@@ -35,7 +35,7 @@
   {"ab": "She has never", "set": "gasse", "kamera": {"ziel": "schwester", "groesse": "halbtotal"}},
   {"ab": "What does this", "set": "schatten", "marke": {"name": "schalter", "wort": "Click"}, "kameras": [
     {"ziel": "schwester", "groesse": "nah", "fahrt": "rein"},
-    {"ziel": "schwester", "groesse": "totale", "winkel": 6, "fahrt": "still", "tief": 0.0}]},
+    {"weite": 0.8, "fahrt": "still"}]},
   {"ab": "Her shadow stood", "set": "schatten", "marke": {"name": "aufstehen", "wort": "stood up"}, "kameras": [
     {"weite": 0.8, "fahrt": "rein"},
     {"ziel": "schatten", "groesse": "halbtotal", "winkel": 32, "folgen": true, "fahrt": "still"},
@@ -47,7 +47,7 @@
   {"ab": "He has been", "set": "schlafzimmer", "optionen": {"bewohner": "beide"}, "kamera": {"ziel": "schwester", "groesse": "halbnah"}},
   {"ab": "We're out of", "set": "schlafzimmer", "optionen": {"bewohner": "schatten"}, "kamera": {"ziel": "schatten", "groesse": "nah", "fahrt": "rein"}},
   {"ab": "Here is what", "set": "stadt", "takt": 2.4, "kamera": {"fahrt": "rein"}},
-  {"ab": "Shadows are just", "set": "schatten", "szene_ab": 2.4, "tempo": 0.3, "kamera": {"ziel": "schatten", "groesse": "halbtotal", "winkel": 30}, "stoss": ["unemployed"]},
+  {"ab": "Shadows are just", "set": "schatten", "szene_ab": 2.4, "tempo": 0.3, "kamera": {"ziel": "schatten", "groesse": "halbtotal", "winkel": 14, "folgen": true}, "stoss": ["unemployed"]},
   {"ab": "One second", "set": "gusfenster", "kamera": {"fahrt": "rein"}, "stoss": ["Forever"]},
   {"ab": "But there is", "set": "alltag", "optionen": {"aktion": "schatten"}, "kamera": {"fahrt": "rein"}, "stoss": ["argue", "drama"]},
   {"ab": "My sister's room", "set": "laden", "optionen": {"leer": true}, "kamera": {"fahrt": "rechts"},
