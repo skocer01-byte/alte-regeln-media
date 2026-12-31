@@ -47,13 +47,36 @@ def suche(woerter, text, ab=0):
                      "Reihenfolge) im Ton" % text)
 
 
+def schaetzen(ordner):
+    """Zeitmarken aus der Silbenzahl, solange es noch keine Stimme gibt."""
+    woerter, t = [], 0.1
+    with open(os.path.join(ordner, "script.txt"), encoding="utf-8") as f:
+        zeilen = [z for z in f.read().splitlines() if z.strip()]
+    for n, z in enumerate(zeilen):
+        for w in z.split():
+            d = 0.10 + 0.17 * max(1, len(re.findall(r"[aeiouy]+", w.lower())))
+            woerter.append(dict(text=w, start=round(t, 3), ende=round(t + d, 3), zeile=n))
+            t += d + (0.28 if w[-1] in ".!?" else 0.12 if w[-1] == "," else 0.0)
+    return dict(woerter=woerter, dauer=round(t + 0.6, 3))
+
+
 def plan(folge):
     ordner = os.path.join(HIER, "folgen", folge)
     with open(os.path.join(ordner, "schnitt.json"), encoding="utf-8") as f:
         schnitt = json.load(f)
-    with open(os.path.join(ordner, "ton", "zeiten.json"), encoding="utf-8") as f:
-        ton = json.load(f)
+    if os.environ.get("SCHAETZEN"):
+        ton = schaetzen(ordner)
+    else:
+        with open(os.path.join(ordner, "ton", "zeiten.json"), encoding="utf-8") as f:
+            ton = json.load(f)
     woerter, dauer = ton["woerter"], ton["dauer"]
+    p = os.path.join(ordner, "ton.json")
+    sprecher = {}
+    if os.path.exists(p):
+        with open(p, encoding="utf-8") as f:
+            sprecher = json.load(f).get("sprecher", {})     # Zeilen ab 1
+    for w in woerter:
+        w["wer"] = sprecher.get(str(w["zeile"] + 1), "")
     liste, i = [], 0
     for n, e in enumerate(schnitt["einstellungen"]):
         i = suche(woerter, e["ab"], i)
@@ -64,6 +87,12 @@ def plan(folge):
         e["ende"] = liste[n + 1]["start"] if n + 1 < len(liste) else dauer
         if e.get("marke"):
             e["marke_bei"] = woerter[suche(woerter, e["marke"]["wort"], e["wort"])]["start"]
+        e["takt"] = takt(e, woerter, schnitt.get("takt", 1.3))
+        e["stoss_bei"] = [woerter[suche(woerter, t, e["wort"])]["start"]
+                          for t in e.get("stoss", [])]
+    klaenge = [dict(k, bei=woerter[suche(woerter, k["wort"])]["start"] + k.get("versatz", 0))
+               for k in schnitt.get("klaenge", [])]
+    schnitt["klaenge"] = klaenge
     einbl = []
     for b in schnitt.get("einblendungen", []):
         k = suche(woerter, b["ab"])
@@ -73,6 +102,47 @@ def plan(folge):
             else ab + b.get("dauer", 3))
         einbl.append(dict(text=b["text"], stil=b.get("stil", "regel"), ab=ab, bis=bis))
     return ordner, schnitt, liste, woerter, dauer, einbl
+
+
+# Bildwechsel innerhalb einer Einstellung, wenn nichts angegeben ist: Faktor
+# auf die Bildhoehe, Grad um das Ziel herum, Fahrt.
+WECHSEL = ((1.0, 0, None), (0.66, 16, "rein"), (0.86, -18, "rechts"), (0.56, 0, "raus"))
+
+
+def takt(e, woerter, ziel):
+    """Zerlegt eine Einstellung in Schnitte von rund ziel Sekunden, immer auf
+    einem Wortanfang. Die Vorlage schneidet im Schnitt alle 1,2 Sekunden.
+
+    "kameras": [...] gibt die Bilder selbst vor, sonst entstehen sie aus
+    "kamera" durch WECHSEL. "takt": 0 in der Einstellung schaltet das ab."""
+    kameras = e.get("kameras")
+    laenge = e["ende"] - e["start"]
+    ziel = e.get("takt", ziel)
+    n = len(kameras) if kameras else (max(1, round(laenge / ziel)) if ziel else 1)
+    anfaenge = [w["start"] - 0.07 for w in woerter
+                if e["start"] + 0.5 < w["start"] < e["ende"] - 0.6]
+    grenzen = [e["start"]]
+    for i in range(1, n):
+        soll = e["start"] + laenge * i / n
+        frei = [a for a in anfaenge if a > grenzen[-1] + 0.5]
+        if frei:
+            grenzen.append(min(frei, key=lambda a: abs(a - soll)))
+    grund = e.get("kamera", {})
+    teile = []
+    for i, g in enumerate(grenzen):
+        if kameras:
+            k = kameras[i]
+        else:
+            f, w, fahrt = WECHSEL[i % len(WECHSEL)]
+            k = dict(grund, naeher=grund.get("naeher", 1.0) * f)
+            if grund.get("ziel") is not None:
+                k["winkel"] = grund.get("winkel", 0) + w
+            if fahrt:
+                k["fahrt"] = fahrt
+        teile.append(dict(start=g, kamera=k))
+    for i, t in enumerate(teile):
+        t["ende"] = teile[i + 1]["start"] if i + 1 < len(teile) else e["ende"]
+    return teile
 
 
 def bildnummern(e, fps):
@@ -91,22 +161,27 @@ def fingerabdruck(e, profil, ordner):
 # ----------------------------------------------------- Eine Einstellung rendern
 def rendern(folge, nr, profil, ziel, proben):
     """Laeuft in einem eigenen Prozess, Blender haelt nur eine Szene."""
-    ordner, schnitt, liste, *_ = plan(folge)
+    ordner, schnitt, liste, woerter, *_ = plan(folge)
     e = liste[nr - 1]
     sys.path.insert(0, ordner)
-    import bpy, sets, rendern as R, kamera, licht, schnellbau
-    schnellbau.einschalten()
+    import bpy, sets, rendern as R, kamera, licht
     from zusammenfassen import zusammenfassen
     t0 = time.time()
     name, opt = e["set"], e.get("optionen", {})
-    if name not in sets.SETS:
+    try:
+        s = sets.SETS[name](**opt)
+    except (KeyError, TypeError) as f:      # Szene oder Variante gibt es noch nicht
         if "ersatz" not in e:
-            raise SystemExit("Set %r fehlt in sets.py" % name)
+            raise
+        print("ERSATZGRUND", repr(f))
         name, opt = e["ersatz"]["set"], e["ersatz"].get("optionen", {})
-        e = dict(e, **{k: v for k, v in e["ersatz"].items() if k == "kamera"})
+        e = dict(e, kamera=e["ersatz"].get("kamera", {}))
         e.pop("marke", None)
+        e.pop("kameras", None)
+        e["takt"] = schnitt.get("takt", 1.3)
+        e["takt"] = takt(e, woerter, e["takt"])
         print("ERSATZ", nr, e["set"], "->", name, flush=True)
-    s = sets.SETS[name](**opt)
+        s = sets.SETS[name](**opt)
     kam, lens, rot = s
     posieren = getattr(s, "posieren", None)
     marken = getattr(s, "marken", {}) or {}
@@ -126,10 +201,12 @@ def rendern(folge, nr, profil, ziel, proben):
     bilder = list(range(a, z))
     if posieren:
         posieren(szenenzeit(a))
-    k = kamera.Kamera(sc, (kam, lens, rot), e.get("kamera"))
+    kameras = [kamera.Kamera(sc, (kam, lens, rot), t["kamera"],
+                             [x for x in e["stoss_bei"] if t["start"] - 0.1 <= x < t["ende"]])
+               for t in e["takt"]]
     if profil == "final" or e.get("_eevee") or os.environ.get("EEVEE"):
         R.final(sc, b, h, samples=int(os.environ.get("SAMPLES", schnitt.get("samples", 32))))
-        licht.setzen(sc, hinter_kamera=k.o, **dict(schnitt.get("licht", {}), **e.get("licht", {})))
+        licht.setzen(sc, hinter_kamera=kameras[0].o, **dict(schnitt.get("licht", {}), **e.get("licht", {})))
     else:
         R.vorschau(sc, b, h, schatten=profil == "blatt", aa='5')
     if proben:
@@ -146,7 +223,11 @@ def rendern(folge, nr, profil, ziel, proben):
             continue
         if posieren:
             posieren(szenenzeit(i))
-        k.stellen((i - a) / max(1, z - a - 1))
+        sek = i / fps
+        nr_t = max(0, sum(sek >= t["start"] - 0.5 / fps for t in e["takt"]) - 1)
+        t, k = e["takt"][nr_t], kameras[nr_t]
+        k.aktivieren()
+        k.stellen((sek - t["start"]) / max(0.1, t["ende"] - t["start"]), sek)
         sc.render.filepath = pfad + ".neu"
         bpy.ops.render.render(write_still=True)
         os.replace(pfad + ".neu", pfad)      # halbe Bilder gibt es so nie
@@ -193,8 +274,15 @@ def einstellungen_rendern(folge, profil, liste, ordner, basis, prozesse, proben)
             with open(log.name, encoding="utf-8", errors="replace") as f:
                 text = f.read()
             for zeile in text.splitlines():
-                if zeile.startswith(("BAU", "BILDER", "ERSATZ")):
+                if zeile.startswith(("BAU", "BILDER", "ERSATZ", "ZIEL")):
                     print("  " + zeile, flush=True)
+            if p.returncode and e.get("versuch", 0) < 2 and "Traceback" not in text \
+                    and "BAU" in text:
+                # Blender selbst abgestuerzt. Fertige Bilder bleiben, also weiter.
+                e["versuch"] = e.get("versuch", 0) + 1
+                print("  Absturz in %d, neuer Versuch" % e["nr"], flush=True)
+                offen.insert(0, e)
+                continue
             if p.returncode:
                 fehler.append(e["nr"])
                 print("FEHLER in Einstellung %d:\n%s" % (e["nr"], text[-1500:]))
@@ -204,7 +292,38 @@ def einstellungen_rendern(folge, profil, liste, ordner, basis, prozesse, proben)
         raise SystemExit("Abbruch, fehlerhafte Einstellungen: %s" % fehler)
 
 
-def zusammenbauen(folge, profil, liste, ordner, basis, woerter, dauer, einbl):
+def klangspur(ordner, basis, schnitt, dauer):
+    """Mischt Soundeffekte auf den fertigen Ton. Gesucht werden sie im
+    Ordner der Folge und in ton/klaenge/. Ohne Effekte bleibt der Ton gleich."""
+    if os.environ.get("SCHAETZEN"):
+        still = os.path.join(basis, "stille.wav")
+        subprocess.run([ffmpeg(), "-y", "-loglevel", "error", "-f", "lavfi", "-i", "anullsrc=r=48000:cl=stereo", "-t", "%.3f" % dauer, still], check=True)
+        return still
+    ton = glob.glob(os.path.join(ordner, "ton", "mix.*"))[0]
+    ein, filt, namen = ["-i", ton], [], ["[0:a]"]
+    for k in schnitt["klaenge"]:
+        pfade = [p for d in (os.path.join(ordner, "ton", "klaenge"), os.path.join(HIER, "ton", "klaenge"))
+                 for p in glob.glob(os.path.join(d, k["klang"] + ".*")) if p.endswith((".mp3", ".wav", ".ogg"))]
+        if not pfade:
+            print("Klang fehlt noch, uebersprungen:", k["klang"])
+            continue
+        n = len(namen)
+        ein += ["-i", pfade[0]]
+        filt.append("[%d:a]aresample=48000,volume=%sdB,adelay=%d:all=1[k%d]"
+                    % (n, k.get("db", -4), max(0, round(k["bei"] * 1000)), n))
+        namen.append("[k%d]" % n)
+    if len(namen) == 1:
+        return ton
+    aus = os.path.join(basis, "ton.wav")
+    filt.append("%samix=inputs=%d:normalize=0:duration=first,alimiter=limit=0.89:level=0[a]"
+                % ("".join(namen), len(namen)))
+    subprocess.run([ffmpeg(), "-y", "-loglevel", "error"] + ein
+                   + ["-filter_complex", ";".join(filt), "-map", "[a]", "-t", "%.3f" % dauer,
+                      "-ar", "48000", aus], check=True)
+    return aus
+
+
+def zusammenbauen(folge, profil, liste, ordner, basis, woerter, dauer, einbl, schnitt):
     import untertitel
     b, h, fps, crf = PROFILE[profil]
     untertitel.schreiben(os.path.join(basis, "text.ass"), woerter, dauer, einbl)
@@ -217,7 +336,7 @@ def zusammenbauen(folge, profil, liste, ordner, basis, woerter, dauer, einbl):
     p = subprocess.Popen(
         [ffmpeg(), "-y", "-loglevel", "error", "-f", "image2pipe", "-c:v", "mjpeg",
          "-framerate", str(fps), "-i", "-",
-         "-i", glob.glob(os.path.join(ordner, "ton", "mix.*"))[0],
+         "-i", klangspur(ordner, basis, schnitt, dauer),
          "-vf", "scale=1080:1920:flags=lanczos:in_range=pc:out_range=tv,format=yuv420p,fps=30,"
                 "ass=text.ass:fontsdir=" + schrift,
          "-map", "0:v", "-map", "1:a", "-c:v", "libx264", "-preset", "medium",
@@ -290,6 +409,8 @@ def main():
     p.add_argument("--blatt", action="store_true")
     p.add_argument("--nur", help="Nummern, z.B. 3,7")
     p.add_argument("--prozesse", type=int, default=3)   # auf der RX 9070 XT gemessen: 1,6-mal so schnell wie einer
+    p.add_argument("--schaetzen", action="store_true",
+                   help="ohne Ton arbeiten, Zeiten aus script.txt schaetzen")
     p.add_argument("--profil", choices=PROFILE)
     p.add_argument("--einzeln", type=int)
     p.add_argument("--ziel")
@@ -297,6 +418,10 @@ def main():
     a = p.parse_args()
     profil = a.profil or ("final" if a.final else "blatt" if a.blatt else "vorschau")
     proben = [float(x) for x in a.proben.split(",") if x]
+    if a.schaetzen:
+        os.environ["SCHAETZEN"] = "1"
+        if profil == "final":
+            raise SystemExit("Der Endrender braucht den echten Ton")
     if a.einzeln:
         return rendern(a.folge, a.einzeln, profil, a.ziel, proben)
     if profil == "blatt":
@@ -315,7 +440,7 @@ def main():
     if a.nur:
         print("Nur Teile gerendert, kein Zusammenbau.")
         return
-    video = zusammenbauen(a.folge, profil, liste, ordner, basis, woerter, dauer, einbl)
+    video = zusammenbauen(a.folge, profil, liste, ordner, basis, woerter, dauer, einbl, schnitt)
     maengel = pruefen(video, dauer, woerter)
     print("Dauer insgesamt: %.1f Minuten" % ((time.time() - t0) / 60))
     print("Video:", video)

@@ -55,7 +55,13 @@ Stimme verschiebt also alle Schnitte von selbst. Weitere Felder:
 - `marke`: `{"name": "schalter", "wort": "flipped"}` legt einen Moment der
   Szene genau auf ein gesprochenes Wort
 - `licht`: `{"fuell": 0.5}` überschreibt Werte aus `kit/licht.py`
+- `takt`: Sekunden je Bild, die Kamera wechselt dann von selbst (1,3 ist
+  Standard, 0 schaltet ab). `kameras` gibt die Bilder stattdessen einzeln vor
+- `stoss`: Textstellen, auf denen das Bild heranspringt und wackelt
 - `ersatz`: Set, das einspringt, solange das eigentliche noch fehlt
+
+Oben in der Datei stehen `einblendungen` und `klaenge` (Soundeffekte aus
+`ton/klaenge/`, auf ein Wort gelegt). Ohne Stimme geht es mit `--schaetzen`.
 
 Abgebrochene Renders laufen beim nächsten Start dort weiter, wo sie waren.
 Am Ende prüft das Qualitätstor Länge, Format, Größe, Lautheit und

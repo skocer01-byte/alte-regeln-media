@@ -76,7 +76,7 @@ def final(sc, x=1080, y=1920, samples=48):
     sc.render.film_transparent = False
     # Die Namen der Looks wechseln zwischen Blender-Versionen, ein falscher
     # bricht den Render ab. Also der Reihe nach probieren.
-    for look in (os.environ.get('LOOK', 'AgX - Medium High Contrast'), 'AgX - Punchy', 'None'):
+    for look in (os.environ.get('LOOK', 'AgX - Punchy'), 'AgX - Medium High Contrast', 'None'):
         try:
             sc.view_settings.look = look
             break
