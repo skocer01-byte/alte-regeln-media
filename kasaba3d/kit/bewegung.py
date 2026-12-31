@@ -141,6 +141,94 @@ def weg(f, von, nach, a):
     f.wurzel.rotation_euler.z = math.atan2(nach[0] - von[0], -(nach[1] - von[1]))
 
 
+# ------------------------------------------------------------- Uebertrieben
+def glotzen(f, w=1.0, raus=0.16):
+    """Augen springen aus dem Kopf, Pupillen werden winzig."""
+    for o in f.augen:
+        klein = o in f.pupillen
+        k = misch(1.0, 0.55 if klein else 1.38, w)
+        o.scale.x *= k
+        o.scale.z *= k
+        o.scale.y *= misch(1.0, 1.0 + raus * 50, w)
+        o.location.y -= raus * w * (2.05 if klein else 1.0)
+
+
+def schielen(f, w=1.0):
+    """Beide Pupillen zur Nase."""
+    for o in f.pupillen:
+        o.location.x -= math.copysign(0.07 * w, o.location.x)
+
+
+def bruellen(f, t, w=1.0):
+    """Mund riesig, Kopf zittert. Geht mit jeder Mundform."""
+    z = 1.0 + 0.18 * welle(t, 9.0)
+    for o in f.mund:
+        halb = max(v.co.z for v in o.data.vertices)
+        o.scale.z *= misch(1.0, 0.17 / halb * z, w)
+        o.scale.x *= misch(1.0, 1.35, w)
+    f.kopf.rotation_euler.y += 0.05 * w * welle(t, 8.3)
+    f.kopf.location.z += 0.03 * w * welle(t, 11.0)
+
+
+def huepfen(f, t, hz=1.6, hoch=0.6, w=1.0):
+    """Huepfen mit Stauchen und Strecken wie im Comic."""
+    a = (t * hz) % 1.0
+    luft = 4 * a * (1 - a)
+    f.wurzel.location.z += hoch * luft * w
+    s = 1.0 + w * (0.14 * luft - 0.16 * max(0.0, 1 - 7 * min(a, 1 - a)))
+    f.wurzel.scale.z *= s
+    f.wurzel.scale.x *= 1 / math.sqrt(s)
+    f.wurzel.scale.y *= 1 / math.sqrt(s)
+
+
+def zappeln(f, t, w=1.0, hz=3.2):
+    """Panik: Arme hoch und wedeln, Beine strampeln."""
+    for i in (0, 1):
+        s = welle(t, hz, i * 1.9)
+        arm(f, i, (0.75, -0.1, 0.55 + 0.45 * s), (0.35 - 0.55 * s, -0.2, 1.0), w)
+        f.hueften[i].rotation_euler.x += (-1, 1)[i] * 0.55 * w * welle(t, hz)
+    f.wurzel.rotation_euler.y += 0.07 * w * welle(t, hz * 0.5)
+
+
+def tanzen(f, t, hz=1.9, w=1.0):
+    """Alberner Tanz im Takt. hz sind Schlaege je Sekunde, 1.9 passt auf
+    114 bpm. Eigene Schrittfolge, kein Emote aus einem Spiel."""
+    ph = t * hz
+    seite = math.sin(ph * math.pi)
+    f.wurzel.rotation_euler.y += 0.16 * seite * w
+    f.wurzel.location.x += 0.16 * seite * w
+    f.wurzel.location.z += 0.16 * abs(math.cos(ph * math.pi)) * w
+    f.kopf.rotation_euler.y -= 0.34 * seite * w
+    f.kopf.location.x += 0.10 * seite * w
+    oben = seite > 0
+    k = abs(seite) ** 0.5
+    for i in (0, 1):
+        hoch = k if (i == 1) == oben else -k
+        arm(f, i, (0.8, -0.25, 0.75 * hoch), (0.45, -0.45, 0.9 * hoch), w)
+        f.hueften[i].rotation_euler.y += -0.22 * seite * w
+        f.hueften[i].rotation_euler.x -= 0.5 * max(0.0, hoch) * w
+
+
+def umfallen(f, a, hinten=True):
+    """Steif wie ein Brett umkippen, a laeuft 0 bis 1, mit Nachfedern."""
+    if a < 0.7:
+        w = (a / 0.7) ** 2.4
+    else:
+        w = 1.0 - 0.09 * abs(math.sin((a - 0.7) / 0.3 * math.tau)) * (1 - a) / 0.3
+    f.wurzel.rotation_euler.x += (-1.0 if hinten else 1.0) * w * math.pi / 2
+    f.wurzel.location.z += 0.42 * f.wurzel.scale.z * w
+
+
+def sitzen(f, hoehe=0.90, w=1.0):
+    """Hinsetzen auf eine Sitzflaeche in hoehe. Die Beine zeigen steif nach
+    vorn, wie bei einer Spielfigur. Zuerst aufrufen, Arme und Kopf danach."""
+    s = f.wurzel.scale.z
+    f.wurzel.location.z += w * (hoehe + 0.24 * s - 1.30 * s)
+    for i in (0, 1):
+        f.hueften[i].rotation_euler.x += -1.5 * w
+        f.hueften[i].rotation_euler.z += (-1, 1)[i] * 0.10 * w
+
+
 # ------------------------------------------------------------- Gegenstaende
 def fallen(t, von, boden, g=22.0, sprung=0.35):
     """Hoehe eines fallenden Gegenstands mit Huepfern. Gibt (z, gelandet)
