@@ -1,38 +1,48 @@
 # Folge 3: Nobody Says Goodbye
 
-Titelvorschlag: In This Town: Nobody Says Goodbye
-
-Zeilennummern beziehen sich auf script.txt, ab 1 gezählt.
+Ton: todernst erzählter Unsinn, schnelle Schnitte, große Gesichter. Kein Grusel.
+Wer spricht, steht in `ton.json` unter `sprecher`, Zeilen ab 1 gezählt.
 
 ## Beats
 | Beat | Zeilen |
 |---|---|
 | 1 Regel | 1 |
-| 2 Alltag | 2 bis 7 |
-| 3 jemand bricht sie | 8 bis 11 |
-| 4 Preis | 12 bis 17 |
-| 5 Geheimnis | 18 bis 21 |
-| 6 Schlupfloch | 22 bis 27 |
-| 7 Haken und Frage | 28 bis 30 |
+| 2 Alltag | 2 bis 5 |
+| 3 jemand bricht sie | 6 bis 8 |
+| 4 Preis | 9 bis 15 |
+| 5 Geheimnis | 16 bis 20 |
+| 6 Schlupfloch | 21 bis 26 |
+| 7 Haken und Frage | 27 bis 30 |
 
 ## Einstellungen
-| Zeilen | Set | Bild |
+Jede Einstellung gilt ab dem Satz mit diesen Worten bis zur nächsten.
+
+| Ab | Szene | Bild |
 |---|---|---|
-| 1 bis 2 | `strasse_tag` NEU | Zwei Nachbarn, einer dreht sich mitten im Gespräch weg. |
-| 3 bis 4 | `strasse_tag` NEU | Haltestelle, Tür schließt vor einem offenen Mund. |
-| 5 bis 7 | `gasse` vorhanden, hell | Leitern an jeder Wand, einzelne Handschuhe auf der Leine. |
-| 8 bis 11 | `strasse_tag` NEU | Lastwagen mit Kisten, Umarmung. Nah auf das Wort. |
-| 12 bis 13 | `strasse_tag` NEU | Alle Köpfe drehen sich. Der Lastwagen biegt ab. |
-| 14 bis 16 | `strasse_tag` NEU | Haus ohne Tür, nur Putz. |
-| 17 | Teil `bild` vorhanden, groß | Klassenfoto mit Lücke, alle lehnen sich weg. |
-| 18 bis 23 | `stadt` vorhanden | Ortsrand, eine hohe dunkle Form steht still. |
-| 24 bis 27 | `schlafzimmer` vorhanden, umgefärbt | Taschenlampe unterm Bett, Zettel an der Tür. |
-| 28 bis 30 | `laden` vorhanden | Wand mit Uhren, jede anders. Davor die Keilerei. |
+| "In this town" | `gasse`, hell | zwei Leute reden, einer geht einfach |
+| "We just stop" | `gasse`, hell | harter Schnitt mitten im Satz |
+| "At funerals" | `schlafzimmer`, umgeräumt | Pfarrer steigt aus dem Fenster |
+| "There is a man" | `gasse` mit Haltestelle | Dale, Bart bis zum Boden |
+| "It was a good" | `kueche` aus Folge 2 | Gans am Tisch |
+| "And my dad" | `kueche`, Tür | Papa hält die Tür auf |
+| "And she slapped" | `kueche`, Tür | Flügel aufs Knie, sehr nah |
+| "That was nine" | `kueche`, Tür | gleiches Bild, Papa hat jetzt einen Bart |
+| "The pizza guy" | `kueche`, Tür | dritter Mann steht dabei und nickt |
+| "We use the" | `gasse`, hell | Familie klettert durchs Fenster |
+| "Here is what" | `stadt` | kurz ernst |
+| "The man at the bus" | `gasse` mit Haltestelle | Zoom raus, die Haltestelle steht um ihn herum |
+| "But there is" | `gasse`, hell | Erzähler von hinten |
+| "See?" | `gasse`, hell | leeres Bild |
+| "So I ran" | `kueche`, Tür | rennt an Papa vorbei |
+| "That the what" | `kueche`, Tür | Papa dreht sich um, Gans bleibt stehen |
+| "He was nine" | `laden` | Chef schaut nicht auf |
+| "Because every clock" | `laden` | Wand voller Uhren |
+| "I am early" | `laden` | Gus mit Wecker |
+| "Who in your" | `streit` | Keilerei mit Dale |
 
 ## Neu zu bauen
-- Set `strasse_tag`
-- Teil `lastwagen`
-- Teil `leiter`
-- Teil `uhr`, drei Stück reichen
-- Taschenlampe und Zettel (je ein Klotz)
-- Figur Freund
+- Haltestelle mit Bank für `gasse`
+- Tageslicht für `gasse`
+- Figur Dale mit langem Bart, derselbe Bart für Papa
+- Drei Wanduhren
+- Pizzabote

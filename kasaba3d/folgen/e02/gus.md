@@ -1,18 +1,19 @@
 # Gus in Folge 2
 
 ## Sein Strang
-Gus hat kein Salz und sieht nicht ein, welches zu kaufen. Er holt sich den Streuer vom Fensterbrett der Nachbarn und behält ihn.
+Gus hat kein Salz und sieht nicht ein, welches zu kaufen. Er klaut den Streuer vom Fensterbrett.
+Die Erzählstimme erwähnt ihn nie. Er brüllt höchstens eine Zeile.
 
 ## Seine Auftritte
-| Beat | Wo | Was er tut |
+| Ab | Wo | Was er tut |
 |---|---|---|
-| 2 | Lokal, hinterer Tisch | pointing, will den zweiten Teller nicht bezahlen, obwohl er nichts kostet |
-| 3 | Küchenfenster, außen | lurking, greift nach dem Salzstreuer auf dem Fensterbrett |
-| 5 | `stadt`, ein Fenster | shaking_fist, sein eigener zweiter Teller ist leer, er war es selbst |
-| Schluss | Gasse | Keilerei mit dem Wirt, der Salzstreuer fliegt aus der Wolke |
+| "Four people" | `kueche`, draußen am Fenster | greift nach dem Salzstreuer |
+| "The whole street" | `stadt`, ein Fenster | salzt sein eigenes Essen, viel zu viel |
+| "Who said that" | `gusfenster` | brüllt die Zeile |
+| "What would you" | `streit` | Keilerei mit der Gans |
 
 ## Sein Eingriff in die Haupthandlung
-Ein Gegenstand: das Salz. Es fehlt auf dem Tisch, deshalb ist der Erzähler aufgestanden, als gezählt wurde.
+Ein Gegenstand: das Salz. Deshalb schmeckt Kevin das Essen fad.
 
 ## Was NICHT passiert
-Er weiß nichts vom vierten Stuhl. Die Erzählstimme sagt nie, wo das Salz geblieben ist.
+Er weiß nichts von der Miete.
