@@ -1,127 +1,127 @@
 1
-00:00:00,150 --> 00:00:02,811
+00:00:00,150 --> 00:00:03,057
 In this town, nobody turns the light off. Ever.
 
 2
-00:00:03,161 --> 00:00:05,780
+00:00:03,407 --> 00:00:06,369
 We sleep with the lights on. We shower in sunglasses.
 
 3
-00:00:05,940 --> 00:00:09,997
+00:00:06,529 --> 00:00:10,243
 Every room has two bulbs. One for light, one for emotional support.
 
 4
-00:00:10,157 --> 00:00:12,874
+00:00:10,403 --> 00:00:12,973
 Babies here can change a bulb before they can say mama.
 
 5
-00:00:13,034 --> 00:00:15,495
+00:00:13,133 --> 00:00:15,854
 Our power bill is four hundred thousand dollars.
 
 6
-00:00:15,655 --> 00:00:17,185
+00:00:16,014 --> 00:00:17,532
 The mayor pays it in coupons.
 
 7
-00:00:17,685 --> 00:00:19,345
+00:00:18,032 --> 00:00:20,109
 Then my little sister had an idea.
 
 8
-00:00:19,505 --> 00:00:20,909
+00:00:20,269 --> 00:00:22,203
 She has never had a good idea.
 
 9
-00:00:21,409 --> 00:00:22,715
+00:00:22,703 --> 00:00:24,010
 What does this button do?
 
 10
-00:00:22,875 --> 00:00:23,236
+00:00:24,170 --> 00:00:24,624
 Click.
 
 11
-00:00:24,336 --> 00:00:27,984
+00:00:25,724 --> 00:00:30,157
 Her shadow stood up off the wall. It stretched. It cracked its back.
 
 12
-00:00:28,144 --> 00:00:28,750
+00:00:30,317 --> 00:00:30,922
 Finally.
 
 13
-00:00:29,150 --> 00:00:30,708
+00:00:31,323 --> 00:00:32,880
 What's the wifi password?
 
 14
-00:00:31,408 --> 00:00:33,393
+00:00:33,580 --> 00:00:35,513
 His name is Kevin. He lives with us now.
 
 15
-00:00:33,553 --> 00:00:35,057
+00:00:35,673 --> 00:00:37,237
 He eats cereal with his hands.
 
 16
-00:00:35,217 --> 00:00:37,128
+00:00:37,397 --> 00:00:39,576
 He has been in the shower since Tuesday.
 
 17
-00:00:37,288 --> 00:00:38,581
+00:00:39,736 --> 00:00:41,029
 We're out of shampoo.
 
 18
-00:00:39,081 --> 00:00:41,797
+00:00:41,529 --> 00:00:43,964
 Here is what nobody tells you until you are old enough.
 
 19
-00:00:41,957 --> 00:00:43,325
+00:00:44,124 --> 00:00:46,012
 The dark is not dangerous.
 
 20
-00:00:43,725 --> 00:00:45,061
+00:00:46,412 --> 00:00:48,402
 Shadows are just unemployed.
 
 21
-00:00:45,661 --> 00:00:49,597
+00:00:49,002 --> 00:00:53,113
 They have been lying flat since the day you were born. They are extremely well rested.
 
 22
-00:00:49,757 --> 00:00:52,464
+00:00:53,273 --> 00:00:56,424
 One second of dark, and you have a roommate. Forever.
 
 23
-00:00:53,064 --> 00:00:53,881
+00:00:57,024 --> 00:00:58,364
 But there is a loophole.
 
 24
-00:00:54,041 --> 00:00:55,772
+00:00:58,524 --> 00:01:00,180
 Two bulbs make two shadows.
 
 25
-00:00:55,932 --> 00:01:00,159
+00:01:00,340 --> 00:01:04,024
 And two shadows only argue with each other. They never get around to standing up.
 
 26
-00:01:00,319 --> 00:01:04,051
+00:01:04,184 --> 00:01:08,164
 So the second bulb was never for emotional support. It is for drama.
 
 27
-00:01:04,551 --> 00:01:07,734
+00:01:08,664 --> 00:01:11,667
 My sister's room only had one bulb. The store was sold out.
 
 28
-00:01:07,894 --> 00:01:09,807
+00:01:11,827 --> 00:01:13,740
 They're mine! All mine!
 
 29
-00:01:10,507 --> 00:01:11,981
+00:01:14,440 --> 00:01:16,504
 Now Kevin wants dinner with the family.
 
 30
-00:01:12,141 --> 00:01:13,479
+00:01:16,664 --> 00:01:18,002
 Is this plate taken?
 
 31
-00:01:13,639 --> 00:01:17,122
+00:01:18,162 --> 00:01:22,277
 So Mom gave him the extra plate. And the whole street started screaming.
 
 32
-00:01:17,922 --> 00:01:19,475
+00:01:23,077 --> 00:01:25,174
 What would your shadow be better at than you?
