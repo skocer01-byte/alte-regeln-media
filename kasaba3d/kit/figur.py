@@ -157,6 +157,8 @@ AUSDRUCK = {
     # Uebertrieben, fuer die lustigen Folgen
     "glotz":     dict(auge=(0.31, 0.36), pupille=0.26, braue=(0.10, 0.10), mund="maul"),
     "irre":      dict(auge=(0.29, 0.33), pupille=0.24, braue=(-0.20, 0.06), mund="grinsen"),
+    # Bueromensch: Augen normal, Grinsen viel zu breit
+    "grins":     dict(auge=(0.22, 0.25), pupille=0.52, braue=(0.10, 0.08), mund="grinsen"),
     "platt":     dict(auge=(0.24, 0.09), pupille=0.80, braue=(0.0, -0.01), mund="strich"),
     "wut":       dict(auge=(0.23, 0.22), pupille=0.58, braue=(-0.36, -0.02), mund="strich_schmal"),
 }

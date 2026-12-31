@@ -9,6 +9,7 @@ Teile zurueck, tafelrunde() setzt die Familie an den Tisch.
 import math, random
 import bpy
 import figur as F, raum as R, leben as L, bewegung as B, gus as G, kevin as K, gans
+import leute
 from leute import SCHWESTER, ERZAEHLER, MAMA, PAPA
 from szenen import Szene, _leer, RAUMLICHT, birnenkiste
 
@@ -170,9 +171,20 @@ def kueche(aktion="tisch"):
                 Autoschluessel aus der Hand und schaut dabei in die Kamera
     sofa        halb gefressenes Sofa, Gans mit Steuererklaerung
     abschied    sie geht zur Tuer, Papa winkt bei "winken", bei "stopp"
-                bleibt sie stehen und dreht den Kopf"""
+                bleibt sie stehen und dreht den Kopf
+
+    Folge 3:
+    besuch      die Gans isst mit, alle laecheln verkrampft
+    haustuer    Papa haelt der Gans die Tuer auf. Bei "klaps" schlaegt sie
+                sich mit dem Fluegel aufs Knie
+    neuntage    dasselbe Bild neun Tage spaeter, Papa hat einen Bart
+    pizza       dazu der Pizzabote, der nicht mehr wegkommt und nickt
+    lockruf     der Erzaehler rennt bei "vorbei" durch die Tuer hinaus, Papa
+                dreht sich um, bei "folgt" rennt er hinterher"""
     return {"tisch": _tisch, "kevin": _kevin, "laminiert": _laminiert, "pruefen": _pruefen,
-            "tuer": _tuer, "gans": _gans, "sofa": _sofa, "abschied": _abschied}[aktion]()
+            "tuer": _tuer, "gans": _gans, "sofa": _sofa, "abschied": _abschied, "besuch": _besuch,
+            "haustuer": _haustuer, "neuntage": lambda: _haustuer(True), "pizza": lambda: _haustuer(True, True),
+            "lockruf": _lockruf}[aktion]()
 
 
 def _tisch():
@@ -447,3 +459,127 @@ def _abschied():
         B.glotzen(papa, B.weich(t, STOPP + 0.7, STOPP + 0.85))
 
     return Szene(*TUER, posieren, 5.0, dict(winken=WINK, stopp=STOPP, blick=STOPP + 0.5))
+
+
+# ------------------------------------------------------------------ Folge 3
+def _besuch():
+    raum()
+    d = tafelrunde(extra="echt")
+    x = PLATZ["thron"]
+    g = gans.Gans((x, 4.75, 0.86), gross=1.30)
+
+    def posieren(t):
+        _sitzen(d, t)
+        g.zuruecksetzen()
+        g.leben(t)
+        for b in g.beine:
+            b.rotation_euler.x = -1.4
+        g.wurzel.location.z = 0.42
+        # Pickt vornehm, schaut hoch, nickt
+        p = max(0.0, B.welle(t, 0.45)) ** 3
+        g.hals.rotation_euler.x += 0.62 * p
+        g.kopf.rotation_euler.x += 0.35 * p
+        for n in ("papa", "schwester", "mom"):
+            seite = -1 if PLATZ[n] > x else 1
+            B.kopf_drehen(d[n], 0.5 * seite * (B.welle(t, 0.3, PLATZ[n]) > 0.2))
+
+    return Szene(*TISCH, posieren, 4.0)
+
+
+def _haustuer(neun=False, pizza=False):
+    angel = raum()
+    g = gans.Gans((TX + 0.05, 7.1, 0), drehung=0.95, gross=1.55)
+    papa = F.figur(name="papa", pos=(-4.45, 6.3, 0), drehung=-0.80, ausdruck="froh", **PAPA)
+    if neun:
+        leute.bart(papa, 0.9, (0.13, 0.12, 0.13, 1))
+        # Spinnweben zwischen Tuer und Rahmen, Post auf dem Boden
+        for i in range(5):
+            F.klotz("spinnweb", (TX + 0.95 - i * 0.07, 8.45, 4.72 - i * 0.16), (0.34 - i * 0.05, 0.006, 0.010), (1, 1, 1, 1),
+                    bevel=0, rot=(0, 0.75, 0))
+        for i in range(9):
+            F.klotz("brief", (TX - 0.5 + (i * 0.37) % 1.4, 5.7 - (i * 0.53) % 1.1, 0.05 + i * 0.006), (0.24, 0.15, 0.012),
+                    (0.98, 0.95, 0.86, 1), bevel=0, rot=(0, 0, i * 1.3))
+    bote = karton = None
+    if pizza:
+        bote = leute.pizzabote(pos=(-3.35, 7.7, 0), drehung=-0.55, ausdruck="platt")
+        leute.bart(bote, 0.45, (0.12, 0.10, 0.10, 1))
+        karton = F.klotz("pizzakarton", (0, -1.0, 2.05), (0.52, 0.50, 0.07), (0.96, 0.90, 0.78, 1), bevel=0.02, eltern=bote.wurzel)
+        F.klotz("pizzakarton", (0, -1.0, 2.125), (0.24, 0.24, 0.006), (0.86, 0.22, 0.18, 1), bevel=0, eltern=bote.wurzel)
+    KLAPS = 1.6
+
+    def posieren(t):
+        angel.rotation_euler.z = -1.95
+        g.zuruecksetzen()
+        g.leben(t)
+        papa.zuruecksetzen()
+        B.leben(papa, t, 2.0)
+        if not neun:
+            B.arm(papa, 0, (0.8, -0.3, 0.3), (0.25 + 0.5 * B.welle(t, 2.2), -0.1, 1.0), 1 - B.weich(t, 1.0, 1.3))
+            w = B.weich(t, KLAPS - 0.5, KLAPS - 0.15) - B.weich(t, KLAPS - 0.08, KLAPS)
+            unten = B.weich(t, KLAPS - 0.08, KLAPS)
+            # Fluegel hoch, dann aufs Knie. Der ganze Koerper federt nach.
+            g.fluegel[0].rotation_euler.y += 1.9 * w + 0.35 * unten
+            g.fluegel[0].rotation_euler.x += 0.9 * unten
+            nach = math.exp(-max(0, t - KLAPS) * 6) * math.sin(max(0, t - KLAPS) * 30) if t > KLAPS else 0
+            g.wurzel.scale.z *= 1 + 0.06 * nach
+            g.hals.rotation_euler.x += 0.18 * unten
+            B.glotzen(papa, B.weich(t, KLAPS + 0.35, KLAPS + 0.5))
+        else:
+            # Reden abwechselnd, muede, aber hoeflich
+            dran = B.welle(t, 0.45) > 0
+            B.reden(papa, t, 1.0 if dran else 0.0)
+            B.arm(papa, 0, (0.4, -0.7, -0.5), (0.4, -0.8, 0.3 + 0.2 * B.welle(t, 1.2)))
+            g.schnabel(0 if dran else 0.7 * abs(B.welle(t, 1.4)))
+            for o in papa.augen:
+                o.scale.z *= 0.72
+        g.schauen(-0.10)
+        if bote:
+            bote.zuruecksetzen()
+            B.leben(bote, t, 1.1)
+            for i in (0, 1):
+                B.arm(bote, i, (0.10, -0.75, -0.65), (-0.05, -1.0, 0.0))
+            bote.kopf.rotation_euler.x += 0.16 * max(0.0, B.welle(t, 0.9))
+
+    return Szene((-5.3 if pizza else -6.0, -5.8 if pizza else -5.2, 3.5), 36, (1.490, 0, 0), posieren, 4.0, {} if neun else dict(klaps=KLAPS))
+
+
+def _lockruf():
+    angel = raum()
+    g = gans.Gans((TX - 0.55, 7.3, 0), drehung=0.95, gross=1.55)
+    papa = F.figur(name="papa", pos=(-4.45, 6.3, 0), drehung=-0.80, ausdruck="froh", **PAPA)
+    leute.bart(papa, 0.9, (0.13, 0.12, 0.13, 1))
+    e = F.figur(name="erzaehler", pos=(-3.0, 1.0, 0), **ERZAEHLER)
+    VORBEI, FOLGT = 0.4, 2.6
+    puff = staub((-4.45, 6.3, 0.3), n=9, seed=5)
+
+    def posieren(t):
+        angel.rotation_euler.z = -1.95
+        g.zuruecksetzen()
+        g.leben(t)
+        papa.zuruecksetzen()
+        e.zuruecksetzen()
+        # Von vorn rechts, immer mit dem Ruecken zur Kamera, zur Tuer hinaus
+        a = (t - VORBEI) / 1.3
+        B.weg(e, (-3.9, -1.5), (TX + 0.55, 9.3), max(0.0, min(1.0, a)))
+        B.gehen(e, t, 2.7, stampfen=0.6)
+        if a > 1:
+            e.wurzel.location.y = 9.3 + (a - 1) * 9
+            e.wurzel.location.x = TX + 0.55 + (a - 1) * 5
+        e.zeigen(0 <= a < 1.7)
+        # Papa schaut ihm nach, will den Rest hoeren
+        dreht = B.weich(t, VORBEI + 0.9, VORBEI + 1.2)
+        papa.wurzel.rotation_euler.z += -1.15 * dreht
+        B.kopf_drehen(papa, 0.95 * dreht * (1 - B.weich(t, FOLGT - 0.3, FOLGT)))
+        B.glotzen(papa, B.weich(t, VORBEI + 1.0, VORBEI + 1.15))
+        f = (t - FOLGT) / 1.1
+        if f > 0:
+            B.weg(papa, (-4.45, 6.3), (TX + 0.55, 9.6), min(1.0, f))
+            B.gehen(papa, t, 2.7, stampfen=0.8)
+            papa.wurzel.location.y += max(0.0, f - 1) * 8
+        else:
+            B.leben(papa, t, 2.0)
+        puff(t - FOLGT)
+        # Die Gans bleibt einfach stehen und schaut in die Kamera
+        g.schauen(-0.95 * B.weich(t, FOLGT + 0.8, FOLGT + 1.3))
+
+    return Szene((-5.9, -5.8, 3.6), 36, (1.485, 0, 0), posieren, 4.8, dict(vorbei=VORBEI, frage=1.7, folgt=FOLGT))

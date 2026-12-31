@@ -207,7 +207,7 @@ def theke(x=0.0, y=3.0, b=3.2, h=1.25):
 # ------------------------------------------------------------- Aussen
 def haus(x, y, b=2.2, h=4.5, tiefe=2.0, wand=PUTZ, dach=(0.44, 0.26, 0.22, 1),
          fenster_an=None, reihen=2, seed=0, kamin=True, streuen=True,
-         dunkel=()):
+         dunkel=(), glas=(0.09, 0.10, 0.14, 1)):
     """Haus mit Ziegeldach und beleuchteten Fenstern.
 
     fenster_an ist die Zahl der brennenden Fenster, None heisst alle. In
@@ -236,7 +236,7 @@ def haus(x, y, b=2.2, h=4.5, tiefe=2.0, wand=PUTZ, dach=(0.44, 0.26, 0.22, 1),
         # Oberste Reihe bei 0.78 der Hoehe, sonst ragt sie ins Dach
         fz = h * (0.24 + (0.54 / (reihen - 1) if reihen > 1 else 0.2) * r)
         brennt = i in an and i not in dunkel
-        fc = streu(BIRNE_AN, rnd, h=0.05, v=0.12) if brennt else (0.09, 0.10, 0.14, 1)
+        fc = streu(BIRNE_AN, rnd, h=0.05, v=0.12) if brennt else glas
         t.append(klotz("hausfenster", (fx, y - tiefe - 0.03, fz), (0.30, 0.04, 0.38),
                        fc, bevel=0.02, glut=2.5 if brennt else 0))
         t[-1]["fenster"] = i

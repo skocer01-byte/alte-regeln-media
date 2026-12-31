@@ -18,6 +18,7 @@ gegliederte Flaechen statt einer grossen, und Kram, der herumsteht.
 """
 import bpy, math, random
 import figur as F, raum as R, gus as G, leben as L, bewegung as B, kevin as K, gans
+import leute
 from leute import HAENDLER, SCHWESTER, ERZAEHLER, MAMA, PAPA, buergermeister
 
 KARTON = (0.84, 0.64, 0.34, 1)
@@ -1055,9 +1056,87 @@ def gusfenster(aktion="lampe"):
 
 
 # ------------------------------------------------- 6 Streit vor dem Laden
+def _schild(farbe, zeichen):
+    """Verkehrsschild am Pfahl. zeichen(eltern) malt das Symbol."""
+    h = F.leer("strassenschild", (0, 0, 0))
+    F.klotz("pfahl", (0, 0, 0.8), (0.05, 0.05, 0.8), (0.62, 0.64, 0.70, 1), bevel=0.02, eltern=h)
+    F.klotz("schildblatt", (0, -0.06, 1.75), (0.36, 0.04, 0.36), farbe, bevel=0.06, eltern=h)
+    zeichen(h)
+    return h
+
+
+def _buszeichen(h):
+    weiss = (0.98, 0.98, 0.98, 1)
+    F.klotz("zeichen", (0, -0.11, 1.80), (0.22, 0.01, 0.15), weiss, bevel=0.01, eltern=h)
+    for sx in (-1, 1):
+        F.klotz("zeichen", (sx * 0.10, -0.125, 1.84), (0.07, 0.01, 0.06), (0.20, 0.34, 0.62, 1), bevel=0, eltern=h)
+        F.kugel("zeichen", (sx * 0.12, -0.11, 1.62), 0.05, weiss, eltern=h)
+
+
+def _parkzeichen(h):
+    """Ein kleines Auto von der Seite."""
+    weiss = (0.98, 0.98, 0.98, 1)
+    F.klotz("zeichen", (0, -0.11, 1.72), (0.25, 0.01, 0.07), weiss, bevel=0.01, eltern=h)
+    F.klotz("zeichen", (0.0, -0.11, 1.84), (0.14, 0.01, 0.06), weiss, bevel=0.01, eltern=h)
+    for sx in (-1, 1):
+        F.kugel("zeichen", (sx * 0.14, -0.11, 1.62), 0.055, weiss, eltern=h)
+
+
+def laptop(loc=(0, 0, 0), eltern=None, s=1.0, offen=1.75):
+    """Aufgeklappter Laptop, Drehpunkt am Scharnier. Bildschirm zeigt nach -y.
+    Gibt (halter, deckel) zurueck, deckel.rotation_euler.x = 0 ist zu."""
+    h = F.leer("laptop", loc, eltern)
+    grau = (0.66, 0.67, 0.72, 1)
+    F.klotz("laptopboden", (0, -0.30 * s, 0.02 * s), (0.42 * s, 0.30 * s, 0.022 * s), grau, bevel=0.01, eltern=h)
+    F.klotz("tasten", (0, -0.24 * s, 0.045 * s), (0.36 * s, 0.17 * s, 0.004), (0.18, 0.18, 0.22, 1), bevel=0, eltern=h)
+    d = F.leer("laptopdeckel", (0, 0, 0.05 * s), h, rot=(-offen, 0, 0))
+    F.klotz("laptopdeckel", (0, -0.30 * s, 0.015 * s), (0.42 * s, 0.30 * s, 0.018 * s), grau, bevel=0.01, eltern=d)
+    F.klotz("bildschirm", (0, -0.30 * s, -0.006 * s), (0.38 * s, 0.26 * s, 0.004), (0.62, 0.84, 1.0, 1), bevel=0, eltern=d, glut=0.8)
+    return h, d
+
+
+def tasse(loc=(0, 0, 0), s=1.0, eltern=None, farbe=(0.98, 0.97, 0.94, 1), schrift=True):
+    """Tasse mit SAM darauf, aus Balken gesetzt. Hoehe 0.4 mal s."""
+    h = F.leer("tasse", loc, eltern)
+    F.klotz("tassenwand", (0, 0, 0.20 * s), (0.17 * s, 0.17 * s, 0.20 * s), farbe, bevel=0.05 * s, eltern=h)
+    F.klotz("kaffee", (0, 0, 0.398 * s), (0.13 * s, 0.13 * s, 0.006 * s), (0.36, 0.20, 0.12, 1), bevel=0, eltern=h)
+    for z, b in ((0.29, 0.045), (0.11, 0.045)):
+        F.klotz("henkel", (0.21 * s, 0, z * s), (b * s, 0.03 * s, 0.022 * s), farbe, bevel=0.01, eltern=h)
+    F.klotz("henkel", (0.26 * s, 0, 0.20 * s), (0.022 * s, 0.03 * s, 0.11 * s), farbe, bevel=0.01, eltern=h)
+    if schrift:
+        rot, y = (0.86, 0.16, 0.18, 1), -0.175 * s
+        def strich(x, z, b, hh, w=0.0):
+            F.klotz("schrift", (x * s, y, z * s), (b * s, 0.006 * s, hh * s), rot, bevel=0, eltern=h, rot=(0, w, 0))
+        for z in (0.255, 0.20, 0.145):                   # S
+            strich(-0.095, z, 0.032, 0.009)
+        strich(-0.118, 0.228, 0.009, 0.030); strich(-0.072, 0.172, 0.009, 0.030)
+        strich(-0.018, 0.20, 0.009, 0.062, 0.24); strich(0.018, 0.20, 0.009, 0.062, -0.24)   # A
+        strich(0.0, 0.18, 0.018, 0.008)
+        strich(0.065, 0.20, 0.009, 0.062); strich(0.128, 0.20, 0.009, 0.062)                 # M
+        strich(0.082, 0.225, 0.009, 0.036, -0.45); strich(0.111, 0.225, 0.009, 0.036, 0.45)
+    return h
+
+
+STREITER = {
+    "dale": dict(wer=lambda **k: leute.dale(ausdruck="wut", **k),
+                 farben=(F.HAUT["mittel"], leute.DALE["hemd"]), ding=lambda: _schild((0.98, 0.76, 0.16, 1), _buszeichen),
+                 fetzen=((0.035, 0.02, 0.26), (0.74, 0.72, 0.68, 1))),
+    "monday": dict(wer=lambda **k: leute.monday(**k), farben=(F.HAUT["hell"], leute.BEIGE),
+                   ding=lambda: laptop(s=1.6)[0], fetzen=((0.17, 0.008, 0.22), (0.98, 0.98, 0.96, 1))),
+    "postbote": dict(wer=lambda **k: leute.postbote(ausdruck="wut", **k),
+                     farben=(F.HAUT["dunkel"], leute.POSTBOTE["hemd"]), ding=lambda: tasse(s=2.4),
+                     fetzen=((0.20, 0.010, 0.13), (0.98, 0.95, 0.86, 1))),
+    "fahrer": dict(wer=lambda **k: F.figur(name="fahrer", ausdruck="wut", **leute.FAHRER, **k),
+                   farben=(F.HAUT["hell"], leute.FAHRER["hemd"]), ding=lambda: _schild((0.18, 0.42, 0.90, 1), _parkzeichen),
+                   fetzen=((0.10, 0.008, 0.17), (1.0, 0.88, 0.40, 1))),
+}
+
+
 def streit(gegner="haendler"):
     """Schluss jeder Folge: Gus geraet aneinander, mit dem Haendler oder mit
-    gegner="gans". Bei der Gans geht es um den Salzstreuer, Federn fliegen.
+    gegner="gans" (Salzstreuer, Federn), "dale" (Haltestellenschild,
+    Barthaare), "monday" (Laptop, Papier), "postbote" (Tasse, Briefe),
+    "fahrer" (Parkschild, Strafzettel).
 
     Bis "los" bruellen sie sich an, dann stuerzen sie aufeinander zu und
     verschwinden in der Staubwolke. Comicraufe ohne Treffer. Bei "ende" ist
@@ -1089,21 +1168,25 @@ def streit(gegner="haendler"):
     R.laterne(-3.3, 3.9, h=5.0)
     L.eimer(3.3, 4.8, rnd)
     mit_gans = gegner == "gans"
-    kiste = R.salzstreuer(s=2.6) if mit_gans else birnenkiste((0, 0, 0))
+    andere = STREITER.get(gegner)
+    kiste = (R.salzstreuer(s=2.6) if mit_gans else andere["ding"]() if andere else birnenkiste((0, 0, 0)))
     gus = G.bauen(pos=(-1.35, 2.2, 0), tun="pointing", drehung=0.95)
     if mit_gans:
         haendler = gans.Gans((1.45, 2.3, 0), drehung=-0.95, gross=1.35)
         farben = (gans.WEISS, gans.ORANGE)
+    elif andere:
+        haendler = andere["wer"](pos=(1.35, 2.3, 0), drehung=-0.95)
+        farben = andere["farben"]
     else:
         haendler = F.figur(name="haendler", pos=(1.35, 2.3, 0), ausdruck="wut",
                            drehung=-0.95, **HAENDLER)
         farben = (F.HAUT[HAENDLER["haut"]], HAENDLER["hemd"])
     _, wirbeln = G.keilerei(pos=(0, 2.1, 0), groesse=1.35, seed=1, gegner=farben)
-    federn = [F.klotz("feder", (0, 0, 0), (0.07, 0.015, 0.20), gans.WEISS, bevel=0.012, seg=2)
-              for _ in range(18 if mit_gans else 0)]
+    federn = [F.klotz("feder", (0, 0, 0), *(andere["fetzen"] if andere else ((0.07, 0.015, 0.20), gans.WEISS)), bevel=0.012, seg=2)
+              for _ in range(18 if mit_gans or andere else 0)]
     F.beweglich(federn)
     wolke = [o for o in bpy.data.objects if o.name.split(".")[0] in ("staub", "glied")]
-    lose = [] if mit_gans else [R.gluehbirne(r=0.15) for _ in range(3)]
+    lose = [] if mit_gans or andere else [R.gluehbirne(r=0.15) for _ in range(3)]
     LOS = 2.8
     ZU = LOS + 0.45
 

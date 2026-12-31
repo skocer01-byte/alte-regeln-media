@@ -33,3 +33,67 @@ def buergermeister(**kw):
     t.append(F.klotz("amtskette", (0, -0.37, 2.08), (0.13, 0.04, 0.13), gold, bevel=0.04, eltern=f.wurzel))
     f.teile.extend(t)
     return f
+
+
+OPA = dict(haut="hell", haar_farbe="grau", hemd=(0.48, 0.34, 0.22, 1), hose=(0.34, 0.32, 0.30, 1), gross=0.94)
+OMA = dict(haut="hell", haar_stil="lang", haar_farbe="grau", hemd=(0.86, 0.52, 0.56, 1),
+           hose=(0.52, 0.38, 0.52, 1), gross=0.90)
+TANTE = dict(haut="hell", haar_stil="lang", haar_farbe="rot", hemd=(0.52, 0.34, 0.66, 1),
+             hose=(0.30, 0.28, 0.36, 1))
+BEIGE = (0.80, 0.70, 0.54, 1)
+MONDAY = dict(haut="hell", haar_farbe="blond", hemd=BEIGE, hose=(0.70, 0.60, 0.46, 1), gross=1.02)
+DALE = dict(haut="mittel", haar_farbe="grau", hemd=(0.34, 0.46, 0.34, 1), hose=(0.36, 0.30, 0.24, 1))
+PIZZABOTE = dict(haut="warm", haar_farbe="schwarz", hemd=(0.86, 0.20, 0.18, 1), hose=(0.22, 0.22, 0.26, 1), gross=0.95)
+PRIESTER = dict(haut="mittel", haar_farbe="grau", hemd=(0.10, 0.10, 0.13, 1), hose=(0.10, 0.10, 0.13, 1))
+POSTBOTE = dict(haut="dunkel", haar_farbe="schwarz", hemd=(0.24, 0.42, 0.78, 1), hose=(0.20, 0.26, 0.42, 1))
+FAHRER = dict(haut="hell", haar_stil="stacheln", haar_farbe="blond", hemd=(0.30, 0.62, 0.42, 1), hose=(0.26, 0.28, 0.40, 1))
+
+
+def bart(f, laenge=2.5, farbe=(0.74, 0.72, 0.68, 1)):
+    """Vollbart ab dem Kinn. 2.5 reicht bis zum Boden, 0.9 sind neun Tage in
+    dieser Stadt. Haengt am Kopf. Gibt die Teile zurueck."""
+    n = max(2, round(laenge / 0.45))
+    t = [F.klotz("bart", (sx * 0.62, -0.62, -0.42), (0.14, 0.12, 0.22), farbe, bevel=0.05, eltern=f.kopf) for sx in (-1, 1)]
+    for i in range(n):
+        b = 0.60 * (1 - 0.62 * i / n)
+        t.append(F.klotz("bart", (0.03 * (-1) ** i, -0.76 - 0.02 * (i % 2), -0.70 - (i + 0.35) * laenge / n),
+                         (b, 0.11, laenge / n * 0.56), farbe, bevel=0.05, eltern=f.kopf))
+    f.teile.extend(t)
+    return t
+
+
+def kappe(f, farbe):
+    t = [F.klotz("kappe", (0, 0.02, 0.80), (0.83, 0.74, 0.17), farbe, bevel=0.09, eltern=f.kopf),
+         F.klotz("schirm", (0, -0.92, 0.68), (0.62, 0.30, 0.04), farbe, bevel=0.03, eltern=f.kopf)]
+    f.teile.extend(t)
+    return t
+
+
+def dale(**kw):
+    f = F.figur(name="dale", **{**DALE, "ausdruck": "platt", **kw})
+    bart(f, 2.45)
+    return f
+
+
+def pizzabote(**kw):
+    f = F.figur(name="pizzabote", **{**PIZZABOTE, **kw})
+    kappe(f, (0.90, 0.22, 0.18, 1))
+    return f
+
+
+def monday(**kw):
+    """Der Montag. Schluesselband, alles beige, unertraeglich gut gelaunt."""
+    f = F.figur(name="monday", **{**MONDAY, "ausdruck": "grins", **kw})
+    band = (0.24, 0.48, 0.86, 1)
+    t = [F.klotz("schluesselband", (sx * 0.17, -0.34, 2.30), (0.035, 0.02, 0.38), band, bevel=0.01,
+                 eltern=f.wurzel, rot=(0, sx * 0.42, 0)) for sx in (-1, 1)]
+    t.append(F.klotz("ausweis", (0, -0.36, 1.84), (0.17, 0.02, 0.13), (0.98, 0.98, 0.98, 1), bevel=0.02, eltern=f.wurzel))
+    t.append(F.klotz("ausweisbild", (-0.07, -0.385, 1.85), (0.055, 0.01, 0.07), (0.92, 0.66, 0.48, 1), bevel=0, eltern=f.wurzel))
+    f.teile.extend(t)
+    return f
+
+
+def postbote(**kw):
+    f = F.figur(name="postbote", **{**POSTBOTE, **kw})
+    kappe(f, (0.24, 0.42, 0.78, 1))
+    return f
