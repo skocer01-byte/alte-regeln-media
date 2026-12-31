@@ -88,7 +88,7 @@ def plan(folge):
     for n, e in enumerate(liste):
         e["ende"] = liste[n + 1]["start"] if n + 1 < len(liste) else dauer
         if e.get("marke"):
-            e["marke_bei"] = woerter[suche(woerter, e["marke"]["wort"], e["wort"])]["start"]
+            e["marke_bei"] = woerter[suche(woerter, e["marke"]["wort"], e["wort"])]["start"] + e["marke"].get("versatz", 0)
         e["takt"] = takt(e, woerter, schnitt.get("takt", 1.3))
         e["stoss_bei"] = [woerter[suche(woerter, t, e["wort"])]["start"]
                           for t in e.get("stoss", [])]
