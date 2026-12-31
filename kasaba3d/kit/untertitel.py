@@ -24,7 +24,8 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
 """
 ROT = "&H3030FF&"       # ASS zaehlt Blau, Gruen, Rot
 # Wer spricht, hat seine Farbe. Der Erzaehler ist weiss mit rotem Wort.
-SPRECHER = {"kevin": "&HFF7AC8&", "sister": "&H32DCFF&", "gus": "&H2A8CFF&", "mom": "&H9CFF7A&"}
+SPRECHER = {"kevin": "&HFF7AC8&", "sister": "&H32DCFF&", "gus": "&H2A8CFF&", "mom": "&H9CFF7A&",
+            "dad": "&HFFC850&", "goose": "&HF0F0A0&"}
 WEISS = "&HFFFFFF&"
 HOEHE = 1270            # Mitte der Karte. Darunter liegt die Bedienleiste der Apps.
 

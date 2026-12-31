@@ -43,6 +43,10 @@ def _weich(t):
     return 0.65 * t + 0.35 * t * t * (3 - 2 * t)
 
 
+# Hoehe des Blickpunkts ueber der Wurzel. Ohne Eintrag gilt eine Figur.
+BLICKHOEHE = {"goose": 2.0, "extrateller": 0.1}
+
+
 def _punkt(ziel):
     if isinstance(ziel, (list, tuple)):
         return Vector(ziel)
@@ -53,7 +57,7 @@ def _punkt(ziel):
     m = o.matrix_world
     # Figuren haben ihre Wurzel am Boden, geschaut wird aufs Gesicht.
     if o.type == 'EMPTY':
-        return m.translation + Vector((0, 0, 3.15 * m.to_scale().z))
+        return m.translation + Vector((0, 0, BLICKHOEHE.get(ziel, 3.15) * m.to_scale().z))
     ecken = [m @ Vector(e) for e in o.bound_box]
     return sum(ecken, Vector()) / 8
 
