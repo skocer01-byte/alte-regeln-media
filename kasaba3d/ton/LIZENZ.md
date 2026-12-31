@@ -11,6 +11,12 @@ Lizenztext dort unter `/usr/share/doc/fluid-soundfont-gm/copyright`. Die
 MIT-Lizenz erlaubt kommerzielle Nutzung. Der Soundfont selbst liegt nicht im
 Repository. FluidSynth (LGPL) ist nur das Abspielprogramm.
 
-**Stimme.** Microsoft-Stimme über `edge-tts`. Das Paket ist quelloffen, der
+**Klänge.** Alle Dateien in `klaenge/` errechnet `effekte.py` aus Schwingungen
+und Rauschen. Keine fremden Aufnahmen, frei für alle Videos nutzbar.
+
+**Erzähler.** Selims eigene, in ElevenLabs geklonte Stimme. ElevenLabs erlaubt
+in bezahlten Tarifen die kommerzielle Nutzung (Stand 31.12.2026: Starter).
+
+**Figuren.** Microsoft-Stimmen über `edge-tts`. Das Paket ist quelloffen, der
 Dienst dahinter gehört Microsoft und ist für Edge gedacht. Eine ausdrückliche
 Freigabe für kommerzielle Videos liegt uns nicht vor.

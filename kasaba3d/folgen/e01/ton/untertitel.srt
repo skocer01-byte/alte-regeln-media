@@ -1,107 +1,127 @@
 1
-00:00:00,150 --> 00:00:02,859
-In this town, nobody turns the light off.
+00:00:00,150 --> 00:00:02,811
+In this town, nobody turns the light off. Ever.
 
 2
-00:00:03,179 --> 00:00:05,681
-Not at night. Not ever.
+00:00:03,161 --> 00:00:05,780
+We sleep with the lights on. We shower in sunglasses.
 
 3
-00:00:06,381 --> 00:00:10,982
-Every room has two bulbs. One burning, one spare.
+00:00:05,940 --> 00:00:09,997
+Every room has two bulbs. One for light, one for emotional support.
 
 4
-00:00:11,302 --> 00:00:14,416
-Kids here learn to change a bulb before they learn to read.
+00:00:10,157 --> 00:00:12,874
+Babies here can change a bulb before they can say mama.
 
 5
-00:00:14,736 --> 00:00:17,012
-The power bill is the biggest in the county.
+00:00:13,034 --> 00:00:15,495
+Our power bill is four hundred thousand dollars.
 
 6
-00:00:17,332 --> 00:00:21,087
-Nobody complains. Nobody even asks.
+00:00:15,655 --> 00:00:17,185
+The mayor pays it in coupons.
 
 7
-00:00:21,407 --> 00:00:24,963
-Strangers ask. We just smile at them.
+00:00:17,685 --> 00:00:19,345
+Then my little sister had an idea.
 
 8
-00:00:25,663 --> 00:00:27,251
-My little sister asked.
+00:00:19,505 --> 00:00:20,909
+She has never had a good idea.
 
 9
-00:00:27,571 --> 00:00:31,663
-Then she did something worse. She flipped the switch.
+00:00:21,409 --> 00:00:22,715
+What does this button do?
 
 10
-00:00:32,263 --> 00:00:34,921
-Just once. Just to see.
+00:00:22,875 --> 00:00:23,236
+Click.
 
 11
-00:00:36,121 --> 00:00:37,336
-The dark came in.
+00:00:24,336 --> 00:00:27,984
+Her shadow stood up off the wall. It stretched. It cracked its back.
 
 12
-00:00:38,136 --> 00:00:41,586
-Not like night comes in. Night is slow.
+00:00:28,144 --> 00:00:28,750
+Finally.
 
 13
-00:00:41,906 --> 00:00:44,773
-This came in like it had been waiting at the edge of the room.
+00:00:29,150 --> 00:00:30,708
+What's the wifi password?
 
 14
-00:00:45,093 --> 00:00:47,104
-And her shadow stood up off the wall.
+00:00:31,408 --> 00:00:33,393
+His name is Kevin. He lives with us now.
 
 15
-00:00:48,604 --> 00:00:51,493
-Here is what nobody tells you until you are old enough.
+00:00:33,553 --> 00:00:35,057
+He eats cereal with his hands.
 
 16
-00:00:51,813 --> 00:00:53,889
-The lights are not keeping the dark out.
+00:00:35,217 --> 00:00:37,128
+He has been in the shower since Tuesday.
 
 17
-00:00:54,209 --> 00:00:56,097
-They are keeping our shadows flat.
+00:00:37,288 --> 00:00:38,581
+We're out of shampoo.
 
 18
-00:00:56,417 --> 00:00:58,540
-Flat on the wall, where they belong.
+00:00:39,081 --> 00:00:41,797
+Here is what nobody tells you until you are old enough.
 
 19
-00:00:59,440 --> 00:01:02,643
-Two bulbs. That is the whole trick.
+00:00:41,957 --> 00:00:43,325
+The dark is not dangerous.
 
 20
-00:01:02,963 --> 00:01:05,920
-One can go out, if the other is already burning.
+00:00:43,725 --> 00:00:45,061
+Shadows are just unemployed.
 
 21
-00:01:06,240 --> 00:01:09,465
-Two lights, one shadow, nothing stands up.
+00:00:45,661 --> 00:00:49,597
+They have been lying flat since the day you were born. They are extremely well rested.
 
 22
-00:01:09,785 --> 00:01:12,128
-My sister's room only ever had one.
+00:00:49,757 --> 00:00:52,464
+One second of dark, and you have a roommate. Forever.
 
 23
-00:01:12,448 --> 00:01:14,544
-We leave a bulb burning in there anyway.
+00:00:53,064 --> 00:00:53,881
+But there is a loophole.
 
 24
-00:01:14,864 --> 00:01:17,320
-The light is for whatever is standing in it now.
+00:00:54,041 --> 00:00:55,772
+Two bulbs make two shadows.
 
 25
-00:01:18,320 --> 00:01:21,069
-And Mom still sets a plate for her every night.
+00:00:55,932 --> 00:01:00,159
+And two shadows only argue with each other. They never get around to standing up.
 
 26
-00:01:21,389 --> 00:01:24,538
-She has to. That is the second rule.
+00:01:00,319 --> 00:01:04,051
+So the second bulb was never for emotional support. It is for drama.
 
 27
-00:01:24,858 --> 00:01:28,274
-What is the rule in your town? Tell me below.
+00:01:04,551 --> 00:01:07,734
+My sister's room only had one bulb. The store was sold out.
+
+28
+00:01:07,894 --> 00:01:09,807
+They're mine! All mine!
+
+29
+00:01:10,507 --> 00:01:11,981
+Now Kevin wants dinner with the family.
+
+30
+00:01:12,141 --> 00:01:13,479
+Is this plate taken?
+
+31
+00:01:13,639 --> 00:01:17,122
+So Mom gave him the extra plate. And the whole street started screaming.
+
+32
+00:01:17,922 --> 00:01:19,475
+What would your shadow be better at than you?
