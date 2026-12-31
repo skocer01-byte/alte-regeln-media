@@ -81,6 +81,8 @@ def sprechen(f, t, zeiten):
             x = min(1.0, max(0.0, (t - ab) / max(0.05, bis - ab)))
             offen = 0.25 + 0.75 * abs(math.sin(x * n * math.pi))
             break
+    if hasattr(f, "schnabel"):
+        return f.schnabel(offen)
     for o in f.mund:
         halb = max(v.co.z for v in o.data.vertices)
         _, _, ruhe = f.grund[o.name]

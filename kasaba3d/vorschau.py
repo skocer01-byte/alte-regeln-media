@@ -1,4 +1,4 @@
-"""Vorschau der Szenen von Folge 1 mit Workbench.
+"""Vorschau der Szenen einer Folge mit Workbench. Ohne --folge ist es e01.
 
     python vorschau.py                       alle Szenen, je ein Bogen
     python vorschau.py schatten streit       nur diese
@@ -16,7 +16,8 @@ Ergebnis liegt in kasaba3d/proben, --aus aendert das.
 """
 import argparse, os, sys, subprocess, shutil, tempfile
 HIER = os.path.dirname(os.path.abspath(__file__))
-sys.path.insert(0, HIER)
+FOLGE = sys.argv[sys.argv.index("--folge") + 1] if "--folge" in sys.argv else "e01"
+sys.path.insert(0, os.path.join(HIER, "folgen", FOLGE))
 import bpy, sets                                      # sets setzt den kit-Pfad
 import rendern
 from zusammenfassen import zusammenfassen
@@ -56,13 +57,14 @@ def wert(s):
 def main():
     p = argparse.ArgumentParser()
     p.add_argument("szenen", nargs="*", default=[])
+    p.add_argument("--folge", default="e01")
     p.add_argument("--zeiten", nargs="+", type=float)
     p.add_argument("--anzahl", type=int, default=5)
     p.add_argument("--clip", action="store_true")
     p.add_argument("--licht", action="store_true")
     p.add_argument("--fps", type=int, default=15)
     p.add_argument("--breite", type=int, default=360)
-    p.add_argument("--aus", default=os.path.join(HIER, "..", "..", "proben"))
+    p.add_argument("--aus", default=os.path.join(HIER, "proben", FOLGE))
     p.add_argument("--mit", nargs="*", default=[], help="name=wert fuer die Szene")
     a = p.parse_args()
     aus = os.path.abspath(a.aus)

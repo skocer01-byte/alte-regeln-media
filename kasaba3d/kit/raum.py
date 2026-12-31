@@ -276,6 +276,65 @@ def schuessel(loc=(0, 0, 0), eltern=None, r=0.30):
     return h
 
 
+def salzstreuer(loc=(0, 0, 0), s=1.0, eltern=None):
+    """Glas mit Metallkappe. Drehpunkt am Boden. Hoehe 0.5 mal s."""
+    h = leer("salzstreuer", loc, eltern)
+    klotz("salzglas", (0, 0, 0.17 * s), (0.11 * s, 0.11 * s, 0.17 * s), (0.80, 0.92, 0.98, 1),
+          bevel=0.03 * s, eltern=h)
+    klotz("salz", (0, -0.005 * s, 0.13 * s), (0.107 * s, 0.112 * s, 0.10 * s), (0.99, 0.99, 0.99, 1),
+          bevel=0.02 * s, eltern=h)
+    klotz("salzkappe", (0, 0, 0.40 * s), (0.12 * s, 0.12 * s, 0.07 * s), (0.62, 0.64, 0.70, 1),
+          bevel=0.04 * s, eltern=h)
+    # Ein S aus drei Balken waere Schrift. Drei Loecher oben reichen als Zeichen.
+    for i in range(3):
+        klotz("salzloch", ((i - 1) * 0.05 * s, 0, 0.472 * s), (0.014 * s, 0.014 * s, 0.004 * s),
+              (0.1, 0.1, 0.12, 1), bevel=0, eltern=h)
+    return h
+
+
+def lasagne(loc=(0, 0, 0), eltern=None, foto=True, s=1.0):
+    """foto=True ist die laminierte: ein Blatt mit Folienrand, auf das ein
+    Stueck Lasagne gemalt ist. Von vorn sieht sie fast echt aus, gekippt ist
+    sie duenn wie Papier. foto=False ist eine echte."""
+    h = leer("lasagne", loc, eltern)
+    nudel, sosse, kaese = (0.98, 0.80, 0.42, 1), (0.84, 0.22, 0.12, 1), (1.0, 0.70, 0.16, 1)
+    if not foto:
+        for i in range(5):
+            klotz("lage", (0, 0, (0.03 + i * 0.055) * s), ((0.27 + 0.01 * (i % 2)) * s, 0.20 * s, 0.026 * s),
+                  sosse if i % 2 else nudel, bevel=0.01, seg=2, eltern=h)
+        klotz("kaese", (0, 0, 0.31 * s), (0.28 * s, 0.21 * s, 0.025 * s), kaese, bevel=0.02, eltern=h)
+        return h
+    folie = klotz("folie", (0, 0, 0.008), (0.40 * s, 0.32 * s, 0.006), (0.90, 0.96, 1.0, 1), bevel=0, eltern=h)
+    folie.data.materials[0] = mat("folie", (0.90, 0.96, 1.0, 1), 0.06)
+    klotz("fotopapier", (0, 0, 0.016), (0.35 * s, 0.27 * s, 0.003), (1.0, 0.98, 0.92, 1), bevel=0, eltern=h)
+    for i in range(5):
+        klotz("foto", (0, (-0.15 + i * 0.06) * s, 0.021), (0.27 * s, 0.030 * s, 0.002),
+              sosse if i % 2 else nudel, bevel=0, eltern=h)
+    klotz("foto", (0, 0.165 * s, 0.022), (0.28 * s, 0.040 * s, 0.002), kaese, bevel=0, eltern=h)
+    # Blitzlicht auf dem Foto, damit klar ist, dass es eins ist
+    klotz("fotoglanz", (0.17 * s, 0.05 * s, 0.026), (0.028 * s, 0.20 * s, 0.001), (1, 1, 1, 1), bevel=0,
+          eltern=h, rot=(0, 0, -0.5))
+    return h
+
+
+def wand_mit_loechern(breite, hoehe, y, farbe, loecher, dicke=0.25):
+    """Rueckwand aus Stuecken. loecher ist eine Liste (x, unten, oben, halbe
+    Breite), die Loecher duerfen sich in x nicht ueberlappen."""
+    t, x0 = [], -breite
+
+    def stueck(a, b, u, o):
+        if b - a > 0.01 and o - u > 0.01:
+            t.append(klotz("wand", ((a + b) / 2, y, (u + o) / 2), ((b - a) / 2, dicke, (o - u) / 2),
+                           farbe, bevel=0))
+    for x, u, o, b in sorted(loecher):
+        stueck(x0, x - b, 0, hoehe)
+        stueck(x - b, x + b, 0, u)
+        stueck(x - b, x + b, o, hoehe)
+        x0 = x + b
+    stueck(x0, breite, 0, hoehe)
+    return t
+
+
 def giebel(x, y, b, z, tiefe, farbe):
     """Dreieckiger Koerper unter dem Dach. Ohne ihn schaut man zwischen
     Hauswand und Ziegeln durch das Haus hindurch."""

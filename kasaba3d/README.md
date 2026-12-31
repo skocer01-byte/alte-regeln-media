@@ -24,6 +24,9 @@ Dann in jedem Skript:
 | `kit/gus.py` | Gus, die wiederkehrende Nebenfigur, samt Einflussregel |
 | `kit/kevin.py` | Kevin, der Schatten der Schwester, festes Aussehen |
 | `kit/bewegung.py` | Bewegung als reine Funktion der Zeit: Gehen, Tanzen, Glotzen, Sprechen, Sitzen |
+| `kit/szenen.py` | Gemeinsame Szenen aller Folgen: laden, gasse, schlafzimmer, schatten, stadt, alltag, gusfenster, streit |
+| `kit/kueche.py` | Küche mit Esstisch und Haustür, ein Raum mit zwei Kameras |
+| `kit/gans.py`, `kit/leute.py` | Die Gans und das feste Aussehen der Familie |
 | `kit/raum.py` | Räume, Möbel, Häuser, Laternen, Lampen |
 | `kit/leben.py` | Farbstreuung, Schieflagen, gegliederte Böden, Kleinkram |
 | `kit/rendern.py` | Zwei Renderprofile, Vorschau und final |
