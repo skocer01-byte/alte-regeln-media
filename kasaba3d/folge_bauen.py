@@ -47,12 +47,28 @@ def suche(woerter, text, ab=0):
                      "Reihenfolge) im Ton" % text)
 
 
+def schaetzen(ordner):
+    """Zeitmarken aus der Silbenzahl, solange es noch keine Stimme gibt."""
+    woerter, t = [], 0.1
+    with open(os.path.join(ordner, "script.txt"), encoding="utf-8") as f:
+        zeilen = [z for z in f.read().splitlines() if z.strip()]
+    for n, z in enumerate(zeilen):
+        for w in z.split():
+            d = 0.10 + 0.17 * max(1, len(re.findall(r"[aeiouy]+", w.lower())))
+            woerter.append(dict(text=w, start=round(t, 3), ende=round(t + d, 3), zeile=n))
+            t += d + (0.28 if w[-1] in ".!?" else 0.12 if w[-1] == "," else 0.0)
+    return dict(woerter=woerter, dauer=round(t + 0.6, 3))
+
+
 def plan(folge):
     ordner = os.path.join(HIER, "folgen", folge)
     with open(os.path.join(ordner, "schnitt.json"), encoding="utf-8") as f:
         schnitt = json.load(f)
-    with open(os.path.join(ordner, "ton", "zeiten.json"), encoding="utf-8") as f:
-        ton = json.load(f)
+    if os.environ.get("SCHAETZEN"):
+        ton = schaetzen(ordner)
+    else:
+        with open(os.path.join(ordner, "ton", "zeiten.json"), encoding="utf-8") as f:
+            ton = json.load(f)
     woerter, dauer = ton["woerter"], ton["dauer"]
     liste, i = [], 0
     for n, e in enumerate(schnitt["einstellungen"]):
@@ -146,9 +162,12 @@ def rendern(folge, nr, profil, ziel, proben):
     from zusammenfassen import zusammenfassen
     t0 = time.time()
     name, opt = e["set"], e.get("optionen", {})
-    if name not in sets.SETS:
+    try:
+        s = sets.SETS[name](**opt)
+    except (KeyError, TypeError) as f:      # Szene oder Variante gibt es noch nicht
         if "ersatz" not in e:
-            raise SystemExit("Set %r fehlt in sets.py" % name)
+            raise
+        print("ERSATZGRUND", repr(f))
         name, opt = e["ersatz"]["set"], e["ersatz"].get("optionen", {})
         e = dict(e, kamera=e["ersatz"].get("kamera", {}))
         e.pop("marke", None)
@@ -156,7 +175,7 @@ def rendern(folge, nr, profil, ziel, proben):
         e["takt"] = schnitt.get("takt", 1.3)
         e["takt"] = takt(e, woerter, e["takt"])
         print("ERSATZ", nr, e["set"], "->", name, flush=True)
-    s = sets.SETS[name](**opt)
+        s = sets.SETS[name](**opt)
     kam, lens, rot = s
     posieren = getattr(s, "posieren", None)
     marken = getattr(s, "marken", {}) or {}
@@ -249,7 +268,7 @@ def einstellungen_rendern(folge, profil, liste, ordner, basis, prozesse, proben)
             with open(log.name, encoding="utf-8", errors="replace") as f:
                 text = f.read()
             for zeile in text.splitlines():
-                if zeile.startswith(("BAU", "BILDER", "ERSATZ")):
+                if zeile.startswith(("BAU", "BILDER", "ERSATZ", "ZIEL")):
                     print("  " + zeile, flush=True)
             if p.returncode and e.get("versuch", 0) < 2 and "Traceback" not in text \
                     and "BAU" in text:
@@ -270,6 +289,10 @@ def einstellungen_rendern(folge, profil, liste, ordner, basis, prozesse, proben)
 def klangspur(ordner, basis, schnitt, dauer):
     """Mischt Soundeffekte auf den fertigen Ton. Gesucht werden sie im
     Ordner der Folge und in ton/klaenge/. Ohne Effekte bleibt der Ton gleich."""
+    if os.environ.get("SCHAETZEN"):
+        still = os.path.join(basis, "stille.wav")
+        subprocess.run([ffmpeg(), "-y", "-loglevel", "error", "-f", "lavfi", "-i", "anullsrc=r=48000:cl=stereo", "-t", "%.3f" % dauer, still], check=True)
+        return still
     ton = glob.glob(os.path.join(ordner, "ton", "mix.*"))[0]
     ein, filt, namen = ["-i", ton], [], ["[0:a]"]
     for k in schnitt["klaenge"]:
@@ -380,6 +403,8 @@ def main():
     p.add_argument("--blatt", action="store_true")
     p.add_argument("--nur", help="Nummern, z.B. 3,7")
     p.add_argument("--prozesse", type=int, default=3)   # auf der RX 9070 XT gemessen: 1,6-mal so schnell wie einer
+    p.add_argument("--schaetzen", action="store_true",
+                   help="ohne Ton arbeiten, Zeiten aus script.txt schaetzen")
     p.add_argument("--profil", choices=PROFILE)
     p.add_argument("--einzeln", type=int)
     p.add_argument("--ziel")
@@ -387,6 +412,10 @@ def main():
     a = p.parse_args()
     profil = a.profil or ("final" if a.final else "blatt" if a.blatt else "vorschau")
     proben = [float(x) for x in a.proben.split(",") if x]
+    if a.schaetzen:
+        os.environ["SCHAETZEN"] = "1"
+        if profil == "final":
+            raise SystemExit("Der Endrender braucht den echten Ton")
     if a.einzeln:
         return rendern(a.folge, a.einzeln, profil, a.ziel, proben)
     if profil == "blatt":

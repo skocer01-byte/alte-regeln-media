@@ -74,6 +74,10 @@ class Kamera:
         # Im Hochformat gilt der Sensor (36 mm) fuer die Bildhoehe.
         self.tan = 18.0 / daten.lens
         self.ziel = None
+        z = self.a.get("ziel")
+        if isinstance(z, str) and z not in bpy.data.objects:
+            print("ZIEL FEHLT %s, nehme die Kamera der Szene" % z, flush=True)
+            self.a = {k: v for k, v in self.a.items() if k not in ("ziel", "folgen")}
         if self.a.get("ziel") is not None:
             self.hoehe = GROESSE[self.a.get("groesse", "halbnah")]
             w, h = math.radians(self.a.get("winkel", 0)), math.radians(self.a.get("hoehe", 3))
