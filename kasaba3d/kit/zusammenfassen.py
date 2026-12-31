@@ -33,34 +33,33 @@ def zusammenfassen(sc, zeiten, posieren=None):
     else:
         bpy.context.view_layer.update()
     dg = bpy.context.evaluated_depsgraph_get()
-    gruppen = {}
-    for o in netze:
-        if o not in ruhig or o.hide_render or o.data.shape_keys:
-            continue
-        if any(m.type not in {'BEVEL', 'SOLIDIFY', 'MIRROR', 'SUBSURF'} for m in o.modifiers):
-            continue
-        key = (tuple(round(v, 4) for v in o.color), tuple(m.name if m else "" for m in o.data.materials))
-        gruppen.setdefault(key, []).append(o)
-    for (farbe, _), gruppe in gruppen.items():
-        if len(gruppe) < 2:
-            continue
-        bm = bmesh.new()
-        for o in gruppe:
-            ev = o.evaluated_get(dg)
-            me = ev.to_mesh()
-            me.transform(o.matrix_world)
-            bm.from_mesh(me)
-            ev.to_mesh_clear()
-        netz = bpy.data.meshes.new("ruhig")
-        bm.to_mesh(netz)
-        bm.free()
-        for m in gruppe[0].data.materials:
-            netz.materials.append(m)
-        n = bpy.data.objects.new("ruhig", netz)
-        n.color = farbe
-        sc.collection.objects.link(n)
-        for o in gruppe:
-            # Kinder behalten ihren Elter auch, wenn er ausgehaengt ist
-            for c in list(o.users_collection):
-                c.objects.unlink(o)
+    gruppe = [o for o in netze if o in ruhig and not o.hide_render
+              and not o.data.shape_keys
+              and all(m.type in {'BEVEL', 'SOLIDIFY', 'MIRROR', 'SUBSURF'} for m in o.modifiers)]
+    if len(gruppe) < 2:
+        return len(netze)
+    # Ein einziges Netz mit vielen Materialien. Die Farbe steckt im Material,
+    # deshalb muss die Vorschau color_type MATERIAL benutzen.
+    bm, plaetze = bmesh.new(), {}
+    for o in gruppe:
+        ev = o.evaluated_get(dg)
+        me = ev.to_mesh()
+        me.transform(o.matrix_world)
+        von = len(bm.faces)
+        bm.from_mesh(me)
+        bm.faces.ensure_lookup_table()
+        slots = [plaetze.setdefault(m, len(plaetze)) for m in o.data.materials] or [0]
+        for i in range(von, len(bm.faces)):
+            f = bm.faces[i]
+            f.material_index = slots[min(f.material_index, len(slots) - 1)]
+        ev.to_mesh_clear()
+    netz = bpy.data.meshes.new("ruhig")
+    bm.to_mesh(netz)
+    bm.free()
+    for m in plaetze:
+        netz.materials.append(m)
+    sc.collection.objects.link(bpy.data.objects.new("ruhig", netz))
+    for o in gruppe:
+        for c in list(o.users_collection):
+            c.objects.unlink(o)
     return len([o for o in sc.objects if o.type == 'MESH'])

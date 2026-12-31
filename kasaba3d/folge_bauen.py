@@ -94,7 +94,8 @@ def rendern(folge, nr, profil, ziel, proben):
     ordner, schnitt, liste, *_ = plan(folge)
     e = liste[nr - 1]
     sys.path.insert(0, ordner)
-    import bpy, sets, rendern as R, kamera, licht
+    import bpy, sets, rendern as R, kamera, licht, schnellbau
+    schnellbau.einschalten()
     from zusammenfassen import zusammenfassen
     t0 = time.time()
     name, opt = e["set"], e.get("optionen", {})
@@ -193,7 +194,7 @@ def einstellungen_rendern(folge, profil, liste, ordner, basis, prozesse, proben)
                 text = f.read()
             for zeile in text.splitlines():
                 if zeile.startswith(("BAU", "BILDER", "ERSATZ")):
-                    print("  " + zeile)
+                    print("  " + zeile, flush=True)
             if p.returncode:
                 fehler.append(e["nr"])
                 print("FEHLER in Einstellung %d:\n%s" % (e["nr"], text[-1500:]))

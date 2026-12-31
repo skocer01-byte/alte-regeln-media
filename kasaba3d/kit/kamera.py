@@ -79,7 +79,9 @@ class Kamera:
             from mathutils import Euler
             blick = Euler(rot).to_matrix() @ Vector((0, 0, -1))
             weit = 11.0
-            self.hoehe = 2 * weit * self.tan
+            # Etwas enger als der Vorschlag, sonst schaut man beim Zurueckfahren
+            # ueber die Vorderkante des Bodens ins Leere.
+            self.hoehe = 2 * weit * self.tan * self.a.get("weite", 0.84)
             self.richtung = -blick
             self.ziel = Vector(kam) + blick * weit
 

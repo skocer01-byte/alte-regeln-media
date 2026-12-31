@@ -10,7 +10,7 @@ import bpy
 LEUCHTET = {"birne": 14.0, "laternenkopf": 9.0, "hausfenster": 3.2, "lampenschirm": 2.6}
 
 
-def setzen(sc, lampen=4.0, fuell=1.0, hinter_kamera=None):
+def setzen(sc, lampen=7.0, fuell=1.0, hinter_kamera=None):
     for m in bpy.data.materials:
         stamm = m.name.split(".")[0]
         if stamm not in LEUCHTET or not m.use_nodes:
@@ -26,13 +26,20 @@ def setzen(sc, lampen=4.0, fuell=1.0, hinter_kamera=None):
         if o.type == 'LIGHT' and not o.data.get("angehoben"):
             o.data.energy *= lampen
             o.data["angehoben"] = True
-    # Weiches Fuelllicht aus Kamerarichtung, sonst saufen die Gesichter ab.
+    # Fuelllicht aus Kamerarichtung, sonst saufen die Gesichter ab. Eine Sonne
+    # und keine Flaeche: die waere in Nahaufnahmen viel heller als in Totalen.
+    # Brennt in der Szene keine Lampe, wird es schwaches kaltes Mondlicht.
     if fuell and hinter_kamera is not None:
-        d = bpy.data.lights.new("fuelllicht", 'AREA')
-        d.energy, d.size, d.color = 900 * fuell, 7.0, (1.0, 0.93, 0.84)
+        an = any(o.type == 'LIGHT' and not o.hide_render and o.data.energy > 1
+                 for o in bpy.data.objects)
+        if not an and sc.world and sc.world.use_nodes:
+            sc.world.node_tree.nodes["Background"].inputs[1].default_value = 0.35
+        d = bpy.data.lights.new("fuelllicht", 'SUN')
+        d.energy = (0.55 if an else 0.30) * fuell
+        d.color = (1.0, 0.90, 0.78) if an else (0.45, 0.60, 1.0)
         d["angehoben"] = True
         d.use_shadow = False
         o = bpy.data.objects.new("fuelllicht", d)
         sc.collection.objects.link(o)
         o.parent = hinter_kamera
-        o.location = (2.5, 4.0, 1.0)
+        o.rotation_euler = (-0.35, 0.45, 0)
