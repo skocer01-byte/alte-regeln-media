@@ -289,7 +289,7 @@ def main():
     p.add_argument("--final", action="store_true")
     p.add_argument("--blatt", action="store_true")
     p.add_argument("--nur", help="Nummern, z.B. 3,7")
-    p.add_argument("--prozesse", type=int, default=2)
+    p.add_argument("--prozesse", type=int, default=3)   # auf der RX 9070 XT gemessen: 1,6-mal so schnell wie einer
     p.add_argument("--profil", choices=PROFILE)
     p.add_argument("--einzeln", type=int)
     p.add_argument("--ziel")
