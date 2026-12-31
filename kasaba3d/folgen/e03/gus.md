@@ -1,18 +1,20 @@
 # Gus in Folge 3
 
 ## Sein Strang
-Gus hat eine Leiter geliehen und gibt sie nicht her. Der Nachbar will sie wiederhaben, das geht die ganze Folge.
+Gus wartet auf den Bus und Dale steht im Weg.
+Die Erzählstimme erwähnt ihn nie. Er brüllt höchstens eine Zeile.
 
 ## Seine Auftritte
-| Beat | Wo | Was er tut |
+| Ab | Wo | Was er tut |
 |---|---|---|
-| 2 | Gasse | arms_crossed vor der Leiter, Nachbar zeigt darauf |
-| 3 | Straße, hinten | stomping, trägt die Leiter quer vor den Lastwagen |
-| 4 | Straße | steht still wie alle anderen. Einziges Mal, dass er nicht streitet |
-| Schluss | Laden | Keilerei mit dem Nachbarn, beide halten die Leiter fest |
+| "There is a man" | Haltestelle | zeigt auf Dale und schimpft |
+| "The pizza guy" | draußen vor der Tür | stellt seine Schubkarre quer davor |
+| "The man at the bus" | Haltestelle | wartet immer noch |
+| "I am early" | `laden` | brüllt die Zeile |
+| "Who in your" | `streit` | Keilerei mit Dale |
 
 ## Sein Eingriff in die Haupthandlung
-Ein Moment: Seine Leiter versperrt dem Lastwagen kurz den Weg. In diesen Sekunden kommt es zur Umarmung.
+Ein Gegenstand: Seine Schubkarre versperrt die Haustür. Auch deshalb geht nur das Fenster.
 
 ## Was NICHT passiert
-Er hört das Wort nicht als Einziger und erklärt es nicht. Dass die Leiter ihn schützt, weiß er selbst nicht.
+Er sagt das Wort nicht und beendet kein Gespräch.

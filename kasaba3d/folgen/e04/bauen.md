@@ -1,37 +1,51 @@
 # Folge 4: Every Clock Is Wrong
 
-Titelvorschlag: In This Town: Every Clock Is Wrong
-
-Zeilennummern beziehen sich auf script.txt, ab 1 gezählt.
+Ton: todernst erzählter Unsinn, schnelle Schnitte, große Gesichter. Kein Grusel.
+Wer spricht, steht in `ton.json` unter `sprecher`, Zeilen ab 1 gezählt.
 
 ## Beats
 | Beat | Zeilen |
 |---|---|
 | 1 Regel | 1 |
 | 2 Alltag | 2 bis 5 |
-| 3 jemand bricht sie | 6 bis 8 |
-| 4 Preis | 9 bis 14 |
-| 5 Geheimnis | 15 bis 19 |
-| 6 Schlupfloch | 20 bis 24 |
-| 7 Haken und Frage | 25 bis 27 |
+| 3 jemand bricht sie | 6 bis 9 |
+| 4 Preis | 10 bis 17 |
+| 5 Geheimnis | 18 bis 22 |
+| 6 Schlupfloch | 23 bis 28 |
+| 7 Haken und Frage | 29 bis 31 |
 
 ## Einstellungen
-| Zeilen | Set | Bild |
+Jede Einstellung gilt ab dem Satz mit diesen Worten bis zur nächsten.
+
+| Ab | Szene | Bild |
 |---|---|---|
-| 1 | `uhrenladen` NEU | Wand voller Uhren, jede zeigt etwas anderes. |
-| 2 bis 4 | `strasse_tag` aus Folge 3 | Bäckerei und Schule mit Uhren am Giebel. |
-| 5 | `strasse_tag` aus Folge 3 | Leute auf Bänken, alle schauen auf die Ladentür. |
-| 6 bis 8 | `uhrenladen` NEU | Opa an der Werkbank, Erzähler von hinten. |
-| 9 bis 11 | `uhrenladen` NEU | Eine Uhr auf drei, alle Pendel stehen. Tür offen. |
-| 12 bis 13 | `uhrenladen`, Kamera am Boden | Unter der Werkbank: nur Schuhe, nasse Spuren. |
-| 14 | `uhrenladen` NEU | Leer. Lampe schwingt. |
-| 15 bis 19 | `stadt` vorhanden | Dunkle Form geht die Häuser ab und schaut auf jede Uhr. |
-| 20 bis 26 | `uhrenladen` NEU | Opa winkt. Dann derselbe Bildausschnitt ohne ihn. |
-| 27 | `strasse_tag` aus Folge 3 | Bänke, davor die Keilerei. |
+| "In this town" | `uhrenladen` | Wand voller Uhren, jede anders |
+| "The bakery" | `gasse`, hell | Uhren an den Fassaden |
+| "The church bell" | `stadt` | Glocke zappelt |
+| "And everybody" | `gasse`, hell | alle halten ein Sandwich und schauen in die Kamera |
+| "My grandpa" | `uhrenladen` | Opa mit Hammer, sehr sanft |
+| "So he fixed" | `uhrenladen` | eine Uhr nah, Glanz |
+| "Still got it" | `uhrenladen` | Opa nah, stolz |
+| "Ding" | `uhrenladen` | alle Uhren stehen |
+| "The sky turned" | `stadt` | alles beige |
+| "The door opened" | `uhrenladen` | Monday tritt ein, Schlüsselband |
+| "He put the" | `besprechung` | ganze Straße sitzt im Stuhlkreis |
+| "Grandpa is still" | `besprechung` | Opa nah, leerer Blick, Spinnweben |
+| "Here is what" | `stadt` | kurz ernst, dann wieder beige |
+| "He walks around" | `gasse`, hell | Monday mit Laptop, alle verstecken sich |
+| "But there is" | `uhrenladen` | Sandwich nah, wie ein heiliger Gegenstand |
+| "This town has been" | `gasse`, hell | alle kauen im Takt |
+| "So I threw" | `besprechung` | Sandwich fliegt in Zeitlupe |
+| "That was my" | `besprechung` | Gus nah, leere Hand |
+| "Monday closed" | `besprechung` | Monday klappt den Laptop zu |
+| "And every single" | `besprechung` | Kinder heben alle gleichzeitig die Hand |
+| "Which day" | `streit` | Keilerei mit Monday, Papier fliegt |
 
 ## Neu zu bauen
-- Set `uhrenladen` (aus `laden` ableiten)
-- Teil `uhr` mit Zeigern, falls aus Folge 3 noch nicht da
-- Teil `bank`
-- Nasse Schuhe und Fußspuren
+- Set `uhrenladen` aus `laden` ableiten
+- Teil `uhr` mit Zeigern
+- `besprechung`: Stuhlkreis in einem leeren `zimmer`
+- Figur Monday, beiges Hemd, Schlüsselband, Laptop
+- Sandwich
 - Figur Opa
+- Beige Farbstimmung für `stadt`

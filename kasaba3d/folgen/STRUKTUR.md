@@ -20,3 +20,5 @@ Feld 7 war dort leer, dort gehoert der Haken fuer die naechste Folge hin.
 - Ueber 60 Sekunden, sonst zahlt TikTok nicht. 180 bis 280 Woerter.
 - Der Kommentar-Aufruf ist EINE Frage am Schluss, nicht drei.
 - Gus laeuft im Hintergrund mit, nach der Einflussregel in kit/gus.py.
+- Ton seit 31.12.2026: lustig und brainrot, kein Grusel. Unsinn todernst erzaehlen.
+- Figuren sprechen selbst, eine Zeile hat einen Sprecher, siehe STAFFEL.md.
