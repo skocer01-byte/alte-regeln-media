@@ -14,7 +14,7 @@ from leben import streu, schief, ziegeldach, schornstein
 # ------------------------------------------------------------------ Farben
 HOLZ      = (0.52, 0.34, 0.20, 1)
 HOLZ_HELL = (0.72, 0.52, 0.32, 1)
-PUTZ      = (0.80, 0.74, 0.64, 1)
+PUTZ      = (0.92, 0.80, 0.62, 1)
 TAPETE    = (0.62, 0.68, 0.72, 1)
 DIELE     = (0.58, 0.40, 0.26, 1)
 STEIN     = (0.56, 0.54, 0.52, 1)
@@ -25,7 +25,7 @@ BIRNE_AN  = (1.00, 0.80, 0.30, 1)   # kraeftig. Workbench hat kein Leuchten,
                                      # die Saettigung muss es allein tragen.
 BIRNE_AUS = (0.52, 0.50, 0.48, 1)
 GLUT      = 6.0                      # Selbstleuchten brennender Lampen, nur EEVEE
-NACHT     = (0.10, 0.13, 0.22, 1)
+NACHT     = (0.17, 0.16, 0.52, 1)   # sattes Comicblau, nicht schwarz
 
 
 def mix_hell(c, f=1.22):
@@ -245,6 +245,35 @@ def haus(x, y, b=2.2, h=4.5, tiefe=2.0, wand=PUTZ, dach=(0.44, 0.26, 0.22, 1),
         if brennt:
             t.append(lichtquelle((fx, y - tiefe - 0.6, fz), 26, (1.0, 0.85, 0.58)))
     return t
+
+
+def teller(x, y, z, voll=False, eltern=None):
+    """Runder Teller, z ist die Tischplatte."""
+    t = [kugel("teller", (x, y, z + 0.03), 0.34, (0.96, 0.96, 0.98, 1), 3, eltern),
+         kugel("tellerrand", (x, y, z + 0.05), 0.24, (0.62, 0.80, 0.95, 1), 3, eltern)]
+    for o in t:
+        o.scale.z = 0.12
+    if voll:
+        for i, (dx, dy) in enumerate(((-0.09, 0), (0.09, 0.04), (0, -0.08))):
+            t.append(kugel("essen", (x + dx, y + dy, z + 0.14), 0.10,
+                           ((0.86, 0.36, 0.22, 1), (0.42, 0.72, 0.30, 1), (0.96, 0.80, 0.36, 1))[i],
+                           2, eltern))
+    return t
+
+
+def schuessel(loc=(0, 0, 0), eltern=None, r=0.30):
+    """Muesli. Gibt den Halter zurueck, Drehpunkt ist die Mitte."""
+    h = leer("schuessel", loc, eltern)
+    s = kugel("schuesselwand", (0, 0, 0), r, (0.95, 0.34, 0.40, 1), 3, h)
+    s.scale.z = 0.72
+    m = kugel("milch", (0, 0, r * 0.52), r * 0.86, (0.98, 0.97, 0.93, 1), 3, h)
+    m.scale.z = 0.35
+    for i in range(7):
+        a = i * 2.4
+        klotz("flocke", (math.cos(a) * r * 0.45 * (i % 3) / 2, math.sin(a) * r * 0.45 * (i % 3) / 2, r * 0.84),
+              (0.045, 0.045, 0.03), (0.95, 0.66, 0.22, 1), bevel=0.01, seg=2, eltern=h,
+              rot=(0.3 * i, 0.2 * i, a))
+    return h
 
 
 def giebel(x, y, b, z, tiefe, farbe):

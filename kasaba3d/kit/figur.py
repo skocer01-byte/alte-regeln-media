@@ -8,7 +8,7 @@ sie sehen in Workbench wie in EEVEE identisch aus.
 Blickrichtung: die Figur schaut nach -Y, die Kamera steht also bei -Y.
 Einheit: 1.0 entspricht grob 25 cm, eine erwachsene Figur ist rund 3.6 hoch.
 """
-import bpy, math
+import bpy, math, colorsys
 
 # ----------------------------------------------------------------- Material
 _MATS = {}
@@ -33,6 +33,20 @@ def mat(name, rgba, rau=0.62, glut=0.0):
     return m
 
 
+# Kraeftigere Farben fuer die Kulisse. Eine Folge setzt das am Anfang, die
+# Figuren bleiben ausgenommen: ihre Farben sind festgeschrieben.
+KULISSE = dict(satt=1.0, hell=1.0)
+_AN_FIGUR = False
+
+
+def bunt(c):
+    if _AN_FIGUR or (KULISSE["satt"] == 1.0 and KULISSE["hell"] == 1.0):
+        return tuple(c)
+    h, s, v = colorsys.rgb_to_hsv(*c[:3])
+    return (*colorsys.hsv_to_rgb(h, min(1.0, s * KULISSE["satt"]),
+                                 min(1.0, v * KULISSE["hell"])), 1)
+
+
 _ECKEN = [(x, y, z) for x in (-1, 1) for y in (-1, 1) for z in (-1, 1)]
 _FLAECHEN = [(0, 1, 3, 2), (4, 6, 7, 5), (0, 4, 5, 1), (2, 3, 7, 6), (0, 2, 6, 4), (1, 5, 7, 3)]
 
@@ -52,6 +66,7 @@ def klotz(name, loc, scale, farbe, bevel=0.035, seg=3, eltern=None, rot=None,
     Angabe im Elternsystem, nicht in Weltkoordinaten. Nur so lassen sich
     Gesichtsteile am Kopf und Koerperteile an der Wurzel in den kleinen,
     lesbaren Zahlen angeben, die hier ueberall stehen."""
+    farbe = bunt(farbe)
     # Direkt ueber die Daten, nicht ueber bpy.ops: jeder Operator rechnet die
     # ganze Szene neu durch, bei tausend Objekten dauerte der Bau Minuten.
     sx, sy, sz = scale
@@ -139,6 +154,10 @@ AUSDRUCK = {
     "angst":     dict(auge=(0.230, 0.29), pupille=0.44, braue=(0.24, 0.10), mund="wellig"),
     "traurig":   dict(auge=(0.22, 0.25), pupille=0.60, braue=(0.28, 0.03), mund="bogen_ab"),
     "froh":      dict(auge=(0.22, 0.16), pupille=0.66, braue=(-0.08, 0.05), mund="bogen_auf"),
+    # Uebertrieben, fuer die lustigen Folgen
+    "glotz":     dict(auge=(0.31, 0.36), pupille=0.26, braue=(0.10, 0.10), mund="maul"),
+    "irre":      dict(auge=(0.29, 0.33), pupille=0.24, braue=(-0.20, 0.06), mund="grinsen"),
+    "platt":     dict(auge=(0.24, 0.09), pupille=0.80, braue=(0.0, -0.01), mund="strich"),
     "wut":       dict(auge=(0.23, 0.22), pupille=0.58, braue=(-0.36, -0.02), mund="strich_schmal"),
 }
 
@@ -186,6 +205,20 @@ def gesicht(kopf, ausdruck="neutral", blick=(0.0, 0.0), traene=False,
     elif form == "strich_schmal":
         teile.append(klotz("mund", (0, y0 - 0.004, mz), (0.16, 0.02, 0.016),
                            mf, bevel=0.008, seg=2, eltern=kopf))
+    elif form == "maul":
+        # Weit offen, mit Zunge
+        teile.append(klotz("mund", (0, y0 - 0.004, mz), (0.20, 0.02, 0.135),
+                           (0.30, 0.06, 0.08, 1), bevel=0.05, seg=4, eltern=kopf))
+        teile.append(klotz("zunge", (0, y0 - 0.016, mz - 0.07), (0.12, 0.02, 0.045),
+                           (0.92, 0.42, 0.45, 1), bevel=0.03, seg=3, eltern=kopf))
+    elif form == "grinsen":
+        # Viel zu breites Zahnpastagrinsen
+        teile.append(klotz("mund", (0, y0 - 0.004, mz + 0.01), (0.42, 0.02, 0.105),
+                           (0.30, 0.06, 0.08, 1), bevel=0.05, seg=4, eltern=kopf))
+        for i in range(6):
+            teile.append(klotz("zahn", ((i - 2.5) * 0.125, y0 - 0.016, mz + 0.01),
+                               (0.056, 0.02, 0.072), (0.98, 0.97, 0.92, 1),
+                               bevel=0.012, seg=2, eltern=kopf))
     elif form in ("bogen_ab", "bogen_auf"):
         # Bogen aus drei Stuecken, die Aussenstuecke gekippt
         s = 1.0 if form == "bogen_auf" else -1.0
@@ -220,6 +253,20 @@ def gesicht(kopf, ausdruck="neutral", blick=(0.0, 0.0), traene=False,
                            (0.030, 0.02, 0.055), (0.55, 0.78, 0.95, 1),
                            bevel=0.025, seg=3, eltern=kopf))
     return teile
+
+
+def sonnenbrille(f):
+    """Schwarze Sonnenbrille, haengt am Kopf. Gibt die Teile zurueck."""
+    y = -0.68 - 0.07
+    c = (0.03, 0.03, 0.05, 1)
+    t = [klotz("brille", (sx * 0.36, y, 0.02), (0.30, 0.035, 0.20), c, bevel=0.05,
+               eltern=f.kopf) for sx in (-1, 1)]
+    t.append(klotz("brille", (0, y, 0.13), (0.74, 0.035, 0.05), c, bevel=0.02, eltern=f.kopf))
+    for sx in (-1, 1):
+        t.append(klotz("buegel", (sx * 0.83, -0.32, 0.13), (0.03, 0.42, 0.05), c,
+                       bevel=0.01, eltern=f.kopf))
+    f.teile.extend(t)
+    return t
 
 
 # ------------------------------------------------------------------- Haare
@@ -275,6 +322,9 @@ def haare(kopf, stil="kurz", farbe="braun", kopf_b=0.78, kopf_t=0.68, kopf_h=0.6
 
 
 # ------------------------------------------------------------------ Figur
+ALLE = {}        # Name -> Figur der laufenden Szene, zum Sprechenlassen
+
+
 class Figur(tuple):
     """Ergebnis von figur(). Laesst sich weiter als (wurzel, kopf, teile)
     auspacken, hat aber zusaetzlich die Gelenke fuer bewegung.py:
@@ -296,7 +346,7 @@ class Figur(tuple):
                                o.scale.copy())
                       for o in (self.wurzel, self.kopf, *self.schultern,
                                 *self.ellenbogen, *self.hueften,
-                                *self.augen, *self.mund)}
+                                *self.augen, *self.mund, *self.innen)}
 
     def zuruecksetzen(self):
         for name, (l, r, s) in self.grund.items():
@@ -319,6 +369,8 @@ def figur(name="figur", pos=(0, 0, 0), drehung=0.0, haut="hell",
     haengt daran, also bewegt und dreht man nur die Wurzel. Der Kopf wird
     extra zurueckgegeben, weil Kopfdrehungen die haeufigste Einzelanimation
     sind und das Gesicht daran haengt."""
+    global _AN_FIGUR
+    _AN_FIGUR = True          # ab hier keine Kulissenfarben
     wurzel = leer(name, pos)
     wurzel.rotation_euler = (0, 0, drehung)
     wurzel.scale = (gross, gross, gross)
@@ -382,7 +434,10 @@ def figur(name="figur", pos=(0, 0, 0), drehung=0.0, haut="hell",
     teile += haare(kopf, haar_stil, haar_farbe, KB, KT, KOPF_H)
     ges = gesicht(kopf, ausdruck, blick, traene, KB, KT, KOPF_H, schnauzer)
     teile += ges
+    _AN_FIGUR = False
     art = lambda n: [o for o in ges if o.name.split(".")[0] in n]
-    return Figur(wurzel, kopf, teile, schultern=schultern, ellenbogen=ellen,
+    ALLE[name] = Figur(wurzel, kopf, teile, schultern=schultern, ellenbogen=ellen,
                  hueften=hueften, augen=art(("auge_w", "pupille")),
-                 mund=art(("mund",)))
+                 mund=art(("mund",)), innen=art(("zahn", "zunge")),
+                 pupillen=art(("pupille",)))
+    return ALLE[name]

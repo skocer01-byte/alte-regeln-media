@@ -22,6 +22,8 @@ Dann in jedem Skript:
 |---|---|
 | `kit/figur.py` | Figurenbaukasten: Körper, Gesichter, Frisuren, Mimik |
 | `kit/gus.py` | Gus, die wiederkehrende Nebenfigur, samt Einflussregel |
+| `kit/kevin.py` | Kevin, der Schatten der Schwester, festes Aussehen |
+| `kit/bewegung.py` | Bewegung als reine Funktion der Zeit: Gehen, Tanzen, Glotzen, Sprechen, Sitzen |
 | `kit/raum.py` | Räume, Möbel, Häuser, Laternen, Lampen |
 | `kit/leben.py` | Farbstreuung, Schieflagen, gegliederte Böden, Kleinkram |
 | `kit/rendern.py` | Zwei Renderprofile, Vorschau und final |
@@ -121,4 +123,22 @@ in den Vorschauen zwei Dinge falsch aus, die in EEVEE stimmen:
 
 ## Noch offen
 
-- Unterarmgelenk, damit "arms_crossed" wie verschränkte Arme aussieht
+
+## Szenen und Bewegung
+
+`sets.SETS[name](**optionen)` gibt eine Szene zurück. Vor jedem Bild
+`szene.posieren(sekunden)` aufrufen, mehr nicht. `szene.marken` nennt die
+Zeitpunkte der Gags. Bewegung ist überall eine reine Funktion der Zeit, es
+gibt keine Keyframes, Bilder lassen sich also einzeln und parallel rendern.
+
+Mundbewegung: `szene.sprechzeiten = {"kevin": [(ab, bis), ...]}` in
+Szenensekunden, am besten je Wort ein Eintrag. Wer darin steht, bewegt den
+Mund nur zu diesen Zeiten.
+
+Was teuer war: Das Licht sitzt IN der Birne. Ohne `visible_shadow = False`
+wirft die Birne in EEVEE Schatten in alle Richtungen und das Zimmer bleibt
+dunkel. Beim Zusammenfassen dürfen Birnen deshalb nicht mit ins große Netz.
+
+Mit dem Softwaretreiber im Arbeitsbereich stürzt EEVEE ab und zu ohne
+erkennbaren Grund ab. Bilder daher einzeln speichern und beim Neustart die
+fertigen überspringen.

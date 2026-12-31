@@ -84,6 +84,7 @@ def keilerei(pos=(0, 0, 0), groesse=1.0, seed=0,
     gegner sind Haut und Hosenfarbe des anderen, damit man erkennt, mit wem.
     Gibt (teile, posieren) zurueck, posieren(t) setzt den Frame fuer t 0..1."""
     rnd = random.Random(900 + seed)
+    F._AN_FIGUR = True       # Haut und Hosen sind Figurenfarben
     wolke, glieder = [], []
     for i in range(11):
         a = i / 11.0 * math.tau
@@ -104,6 +105,8 @@ def keilerei(pos=(0, 0, 0), groesse=1.0, seed=0,
                                 (groesse * 0.15, groesse * 0.15, groesse * 0.34),
                                 c, bevel=0.06, seg=3),
                         dx, dz, rnd.uniform(2.0, 3.4)))
+
+    F._AN_FIGUR = False
 
     def posieren(t):
         for o, a, r, v in wolke:

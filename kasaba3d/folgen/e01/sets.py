@@ -19,7 +19,7 @@ gegliederte Flaechen statt einer grossen, und Kram, der herumsteht.
 import bpy, sys, os, math, random
 KIT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "kit")
 sys.path.insert(0, os.path.normpath(KIT))
-import figur as F, raum as R, gus as G, leben as L, bewegung as B
+import figur as F, raum as R, gus as G, leben as L, bewegung as B, kevin as K
 
 # Festes Aussehen der Nebenfiguren dieser Folge, damit sie in jeder Szene
 # dieselben sind.
@@ -28,7 +28,13 @@ HAENDLER = dict(haut="mittel", hemd=(0.36, 0.44, 0.52, 1),
 SCHWESTER = dict(haut="hell", hemd=(0.84, 0.72, 0.42, 1),
                  hose=(0.40, 0.44, 0.60, 1), haar_stil="lang",
                  haar_farbe="braun", gross=0.82)
+MAMA = dict(haut="hell", haar_stil="lang", haar_farbe="braun",
+            hemd=(0.56, 0.24, 0.28, 1), hose=(0.30, 0.28, 0.40, 1))
 KARTON = (0.84, 0.64, 0.34, 1)
+
+
+# Sprecher aus ton.json -> Name der Figur
+SPRECHER = {"sister": "schwester", "shopkeeper": "haendler", "dad": "vater"}
 
 
 class Szene(tuple):
@@ -37,20 +43,41 @@ class Szene(tuple):
         s.kam, s.lens, s.rot = kam, lens, rot
         s.dauer, s.marken = dauer, dict(marken or {})
         s._posieren = posieren
+        # Wer wann redet: {"kevin": [(ab, bis), ...]} in Szenensekunden. Setzt
+        # der Schnitt. Wer hier steht, bewegt den Mund NUR dann. Wer fehlt,
+        # behaelt die Mundbewegung der Szene.
+        s.sprechzeiten = {}
+        s.figuren = dict(F.ALLE)
         s.posieren(0.0)
         return s
 
     def posieren(self, sekunden):
         if self._posieren:
             self._posieren(float(sekunden))
+        for name, zeiten in self.sprechzeiten.items():
+            name = SPRECHER.get(name, name)
+            if name in self.figuren:
+                B.sprechen(self.figuren[name], float(sekunden), zeiten)
 
 
-def _leer():
+# Umgebungslicht: hell und farbig. Die Folgen sind albern, nicht gruselig,
+# auch nachts soll jede Farbe zu erkennen sein.
+RAUMLICHT = ((0.80, 0.74, 0.70, 1), 0.62)
+NACHTLICHT = ((0.42, 0.40, 0.95, 1), 0.85)
+HAUSFARBEN = ((0.96, 0.52, 0.44, 1), (0.98, 0.78, 0.34, 1), (0.42, 0.78, 0.70, 1),
+              (0.52, 0.66, 0.95, 1), (0.90, 0.56, 0.78, 1), (0.66, 0.82, 0.42, 1))
+
+
+def _leer(licht=RAUMLICHT):
     bpy.ops.wm.read_factory_settings(use_empty=True)
     F._MATS.clear()
+    F.ALLE.clear()
     sc = bpy.context.scene
     sc.world = bpy.data.worlds.new("w")
     sc.world.use_nodes = True
+    b = sc.world.node_tree.nodes["Background"].inputs
+    b[0].default_value, b[1].default_value = licht
+    F.KULISSE.update(satt=1.35, hell=1.12)
     return sc
 
 
@@ -123,25 +150,30 @@ def klotz_wand(x, y, z, bx, by, bz, farbe, rnd):
 
 
 # ------------------------------------------------------------------ 1 Laden
-def laden(gus_tun="arms_crossed", birne_faellt=True):
+def laden(gus_tun="arms_crossed", birne_faellt=True, aktion="streit", leer=False):
     """Eisenwarenladen. Hier streitet Gus um die letzte Kiste Birnen.
 
     Mit birne_faellt greift er bei "griff" nach der Kiste und zerrt daran.
     Dabei springt eine Birne heraus, faellt auf den Boden und rollt rechts
     aus dem Bild. Niemand hebt sie auf. Das ist die Birne, die im Zimmer der
-    Schwester fehlt, siehe gus.md. Ohne birne_faellt wird nur gestritten."""
-    sc = _leer()
-    sc.world.node_tree.nodes["Background"].inputs[0].default_value = (0.20, 0.19, 0.18, 1)
+    Schwester fehlt. Ohne birne_faellt wird nur gestritten.
+
+    aktion="zerren"       Gus und Haendler zerren mit vollem Koerpereinsatz
+                          an der Kiste
+    aktion="ausverkauft"  leere Regale, Gus marschiert mit der Kiste rechts
+                          aus dem Bild, der Haendler schaut fassungslos zu"""
+    leergekauft = leer or aktion == "ausverkauft"
+    sc = _leer(RAUMLICHT)
     rnd = random.Random(31)
-    _waende(13, 9, 7.5, (0.66, 0.60, 0.50, 1), seed=1)
-    L.fliesenboden(13, 9, a=(0.74, 0.70, 0.62, 1), b=(0.46, 0.42, 0.38, 1),
+    _waende(13, 9, 7.5, (0.98, 0.74, 0.40, 1), seed=1)
+    L.fliesenboden(13, 9, a=(0.94, 0.88, 0.74, 1), b=(0.82, 0.38, 0.32, 1),
                    seed=1, kachel=1.15, vorn=-7.0)
     # Regale, jedes etwas anders hoch, Kisten schief und gestreut
     for i, (x, hoehe) in enumerate(((-7.2, 4.9), (-3.7, 4.3), (3.7, 4.6), (7.2, 4.1))):
         R.regal(x, 8.2, b=1.5, h=hoehe, boeden=4)
         for b in range(4):
             for k in (-0.75, -0.02, 0.72):
-                if rnd.random() < 0.78:
+                if rnd.random() < 0.78 and not leergekauft:
                     s = rnd.uniform(0.24, 0.31)
                     F.klotz("ware", (x + k + rnd.uniform(-0.05, 0.05), 8.2,
                                      hoehe * (b + 0.5) / 4 + s + 0.03),
@@ -169,6 +201,10 @@ def laden(gus_tun="arms_crossed", birne_faellt=True):
     R.deckenlampe(x=3.4, y=5.2, z=6.6, an=True)
     haendler = F.figur(name="haendler", pos=(1.6, 5.9, 0), ausdruck="neutral",
                        drehung=-0.40, blick=(-0.5, 0.0), **HAENDLER)
+    if aktion == "zerren":
+        return _zerren(kiste, haendler)
+    if leergekauft:
+        return _ausverkauft(kiste, haendler)
     gus = G.bauen(pos=(-1.35, 3.0, 0), tun=gus_tun, drehung=0.80)
     lose, birne = R.gluehbirne()
     GRIFF, RAUS = 2.4, 3.2
@@ -185,7 +221,8 @@ def laden(gus_tun="arms_crossed", birne_faellt=True):
         kiste.rotation_euler = (0, -0.10 * haelt + 0.09 * ruck, 0.10 * ruck)
         B.leben(gus, t, 0.3)
         B.reden(gus, t)
-        gus.wurzel.location.z += 0.05 * abs(B.welle(t, 1.6))
+        B.bruellen(gus, t, 0.35 + 0.65 * abs(B.welle(t, 0.9)))
+        B.huepfen(gus, t, 2.0, 0.28, 1 - greift)
         if haelt > 0:
             gus.wurzel.rotation_euler.x += 0.10 * haelt
             B.arm_zu(gus, 1, (kiste.location.x - 0.45, 4.0, 1.85), haelt)
@@ -195,6 +232,8 @@ def laden(gus_tun="arms_crossed", birne_faellt=True):
         B.kopf_drehen(haendler, 0.20 * B.welle(t, 0.9) * (1 - B.weich(t, RAUS, RAUS + 0.3))
                       + 0.75 * B.weich(t, RAUS + 0.3, RAUS + 0.9),
                       -0.18 * B.weich(t, RAUS + 0.3, RAUS + 0.9))
+        B.glotzen(haendler, B.weich(t, RAUS + 0.15, RAUS + 0.3))
+        B.bruellen(haendler, t, B.weich(t, RAUS + 0.15, RAUS + 0.3))
         # Ein Finger hoch: eine pro Haushalt
         f = B.weich(t, 0.5, 0.9) * (1 - B.weich(t, RAUS - 0.2, RAUS + 0.2))
         B.arm(haendler, 1, (0.5, -0.5, -0.5), (0.1, -0.25, 1.0), f)
@@ -214,6 +253,59 @@ def laden(gus_tun="arms_crossed", birne_faellt=True):
 
     return Szene((-0.6, -10.5, 4.2), 36, (1.455, 0, 0), posieren, 6.0,
                  dict(griff=GRIFF, birne_raus=RAUS, birne_boden=RAUS + 0.6))
+
+
+LADENKAMERA = ((-0.6, -10.5, 4.2), 36, (1.455, 0, 0))
+
+
+def _zerren(kiste, haendler):
+    """Tauziehen vor der Theke. Mal gewinnt der eine, mal der andere."""
+    gus = G.bauen(pos=(-1.75, 2.6, 0), tun="lurking", drehung=1.25)
+    haendler.wurzel.location = (0.85, 2.7, 0)
+    haendler.wurzel.rotation_euler.z = -1.25
+    haendler.grundstellung()
+
+    def posieren(t):
+        zug = 0.42 * B.welle(t, 0.55) + 0.10 * B.welle(t, 3.7)
+        kiste.location = (-0.52 + zug, 2.3, 1.55 + 0.10 * B.welle(t, 1.9))
+        kiste.rotation_euler = (0, 0.22 * B.welle(t, 1.3), 0.08 * B.welle(t, 2.9))
+        for f, sx, ph in ((gus, -1, 0.0), (haendler, 1, 2.0)):
+            f.zuruecksetzen()
+            B.leben(f, t, ph)
+            f.wurzel.location.x += zug * 0.85
+            # Nach hinten gelehnt, die Fuesse trippeln
+            f.wurzel.rotation_euler.x -= 0.26 - sx * 0.35 * zug
+            B.gehen(f, t + ph, hz=2.4, w=0.55, arme=(False, False))
+            for i in (0, 1):
+                B.arm_zu(f, i, (kiste.location.x + sx * 0.5, 2.3 + (i - 0.5) * 0.2,
+                                kiste.location.z + 0.35))
+            B.bruellen(f, t + ph, 0.9)
+        B.glotzen(haendler, 0.7)
+
+    return Szene(*LADENKAMERA, posieren, 4.0)
+
+
+def _ausverkauft(kiste, haendler):
+    gus = G.bauen(pos=(-2.2, 2.4, 0), tun="lurking")
+    kiste.parent = gus.wurzel
+    kiste.location = (0, -0.80, 1.42)
+
+    def posieren(t):
+        gus.zuruecksetzen()
+        a = t / 4.5
+        B.weg(gus, (-2.4, 2.4), (5.0, 1.0), a)
+        B.gehen(gus, t, hz=1.7, stampfen=1.0, arme=(False, False))
+        for i in (0, 1):
+            B.arm(gus, i, (0.05, -0.75, -0.70), (-0.10, -1.0, 0.05))
+        haendler.zuruecksetzen()
+        B.leben(haendler, t, 1.9)
+        B.glotzen(haendler, B.weich(t, 0.8, 0.95))
+        B.kopf_drehen(haendler, -0.45 + 1.5 * B.weich(t, 0.5, 3.2))
+        w = B.weich(t, 1.0, 1.3)
+        for i in (0, 1):
+            B.arm(haendler, i, (0.5, -0.4, -0.6), (0.75, -0.5, 0.5), w)
+
+    return Szene(*LADENKAMERA, posieren, 4.0)
 
 
 def birnenkiste(loc, eltern=None, s=1.0):
@@ -240,18 +332,17 @@ def gasse(gus_tun="stomping", schwester=True):
 
     Vorn steht die Schwester und fragt. Hinten stapft Gus klein mit seiner
     Kiste durchs Bild davon."""
-    sc = _leer()
-    sc.world.node_tree.nodes["Background"].inputs[0].default_value = (0.07, 0.09, 0.16, 1)
+    sc = _leer(NACHTLICHT)
     rnd = random.Random(44)
     R.nachthimmel()
     # Pflaster als Einzelsteine, nicht als eine Platte
-    L.fliesenboden(13, 26, a=(0.40, 0.39, 0.40, 1), b=(0.33, 0.33, 0.35, 1),
+    L.fliesenboden(13, 26, a=(0.50, 0.46, 0.66, 1), b=(0.42, 0.38, 0.58, 1),
                    seed=7, kachel=1.3)
     for i in range(5):
         y = 4.0 + i * 3.4
         for sx in (-1, 1):
             R.haus(sx * (4.2 + i * 0.5), y, b=rnd.uniform(1.5, 1.9),
-                   h=rnd.uniform(4.9, 6.4), tiefe=1.5, reihen=3,
+                   h=rnd.uniform(4.9, 6.4), tiefe=1.5, reihen=3, wand=HAUSFARBEN[(i * 2 + (sx > 0)) % 6],
                    seed=i * 2 + (sx > 0))
     # Markisen und Blumenkaesten brechen die Fronten auf
     L.markise(-4.3, 2.8, 2.9, b=1.4)
@@ -301,6 +392,8 @@ def gasse(gus_tun="stomping", schwester=True):
             B.reden(kind, t, B.weich(t, 0.4, 0.6) * (1 - B.weich(t, 1.6, 1.8)))
             a = B.weich(t, 0.3, 0.7) * (1 - B.weich(t, 1.7, 2.2))
             B.arm(kind, 1, (0.6, -0.8, 0.1), (0.35, -0.6, 0.9), a)
+            # Keiner antwortet. Langsam werden die Augen gross.
+            B.glotzen(kind, B.weich(t, 3.6, 3.75))
 
     return Szene((0.0, -4.5, 3.0), 30, (1.495, 0, 0), posieren, 5.0,
                  dict(frage=0.4, frage_ende=1.7))
@@ -310,16 +403,15 @@ def gasse(gus_tun="stomping", schwester=True):
 def _zimmer(birne_an=True):
     """Das Zimmer der Schwester. Nur EINE Deckenlampe, das ist die Pointe.
     Gibt die Teile der Deckenlampe zurueck."""
-    sc = _leer()
-    sc.world.node_tree.nodes["Background"].inputs[0].default_value = (0.14, 0.16, 0.22, 1)
+    sc = _leer(RAUMLICHT)
     rnd = random.Random(58)
-    _waende(11, 9, 7.0, (0.56, 0.62, 0.68, 1), seed=3)
+    _waende(11, 9, 7.0, (0.48, 0.74, 0.92, 1), seed=3)
     L.dielenboden(11, 9, (0.60, 0.42, 0.28, 1), seed=3, brett=0.58)
     # Tapetenstreifen, bricht die grosse Wandflaeche auf
     for i in range(9):
         F.klotz("tapetenstreifen", (-9.0 + i * 2.3, 8.73, 3.6),
                 (0.14, 0.02, 3.4),
-                L.streu((0.50, 0.57, 0.64, 1), rnd, h=0.02, v=0.07), bevel=0)
+                L.streu((0.40, 0.66, 0.88, 1), rnd, h=0.02, v=0.07), bevel=0)
     R.fenster(x=2.6, z=4.0, b=1.3, h=1.7, tiefe=9, vorhang=(0.66, 0.44, 0.34, 1))
     R.bett(x=-2.6, y=6.2, breit=1.6, lang=3.0)
     R.nachttisch(-0.3, 7.2)
@@ -348,89 +440,146 @@ def _zimmer(birne_an=True):
 ZIMMERKAMERA = ((0.4, -8.2, 3.9), 36, (1.450, 0, 0))
 
 
-def schlafzimmer(birne_an=True, figur_da=True, bewohner="schwester"):
-    """Das Zimmer in Ruhe. bewohner="schatten" ist das Schlussbild: das Licht
-    brennt, und was darin steht, ist nicht mehr die Schwester."""
+def schlafzimmer(birne_an=True, figur_da=True, bewohner="schwester", aktion=None,
+                 sonnenbrille=False):
+    """Das Zimmer der Schwester.
+
+    bewohner="schwester"  allein. Bei "idee" werden die Augen gross, sie
+                          grinst in sich hinein.
+        aktion="bett"     sitzt hellwach mit Sonnenbrille im Bett
+    bewohner="schatten"   Kevin wohnt jetzt hier, die Schwester steht genervt
+                          daneben.
+        aktion=None       er tanzt
+        aktion="muesli"   er isst Muesli mit den Haenden
+        aktion="dusche"   Duschhaube und Buerste, seit Dienstag
+        aktion="pose"     beide dieselbe Pose, seine ist besser
+        aktion="flach"    Rueckblick: er liegt platt auf dem Teppich und
+                          schnarcht, noch arbeitslos"""
+    aktion = "bett" if sonnenbrille else aktion
     _zimmer(birne_an)
-    f = augen = None
-    if figur_da and bewohner == "schatten":
-        f, augen = schattenfigur((0.9, 4.0, 0), gross=0.95)
-    elif figur_da:
+    f = kevin = halter = None
+    if figur_da and bewohner == "schwester":
         f = F.figur(name="schwester", pos=(1.6, 3.2, 0),
                     ausdruck="schreck" if not birne_an else "neutral",
                     blick=(0.0, 0.15), **SCHWESTER)
+        if aktion == "bett":
+            f.wurzel.location = (-2.1, 6.4, 0)
+            f.wurzel.rotation_euler.z = 0.32
+            f.grundstellung()
+            F.sonnenbrille(f)
+            F.klotz("deckenberg", (-2.45, 5.0, 1.42), (1.45, 1.35, 0.42), (0.42, 0.52, 0.66, 1),
+                    bevel=0.22, seg=4)
+    elif figur_da:
+        platt = aktion == "flach"
+        kevin = K.bauen((0.75, 1.55 if platt else 3.7, 0.06 if platt else 0), drehung=-0.12)
+        if not platt:
+            f = F.figur(name="schwester", pos=(-1.15, 3.3, 0), ausdruck="platt",
+                        drehung=0.18, blick=(0.5, 0.0), **SCHWESTER)
+        if aktion == "muesli":
+            halter = R.schuessel(eltern=kevin.wurzel, loc=(-0.25, -0.98, 1.95))
+        elif aktion == "dusche":
+            h = F.kugel("duschhaube", (0, 0.0, 0.66), 1.04, (0.98, 0.62, 0.78, 1), 3, kevin.kopf)
+            h.scale.z = 0.50
+            F.klotz("haubenrand", (0, 0, 0.42), (0.84, 0.74, 0.07), (0.98, 0.94, 0.96, 1),
+                    bevel=0.05, eltern=kevin.kopf)
+            halter = F.leer("buerste", (0, 0, -0.80), kevin.ellenbogen[1])
+            F.klotz("buerstenstiel", (0, 0, 0), (0.05, 0.05, 0.42), (0.98, 0.76, 0.28, 1),
+                    bevel=0.02, eltern=halter)
+            F.klotz("buerstenkopf", (0, 0, -0.46), (0.17, 0.12, 0.14), (0.96, 0.96, 0.98, 1),
+                    bevel=0.04, eltern=halter)
+            for n in range(9):
+                a = n * 2.4
+                F.kugel("schaum", (math.cos(a) * 0.45, -0.30 - 0.03 * (n % 2), 1.6 + n * 0.11),
+                        0.13 + 0.05 * (n % 3), (0.97, 0.98, 1.0, 1), 2, kevin.wurzel)
+    IDEE = 1.0
 
     def posieren(t):
-        if not f:
-            return
-        f.zuruecksetzen()
-        if augen:
-            # Atmet kaum und blinzelt nie. Nur der Kopf kippt langsam.
-            f.kopf.rotation_euler.y += 0.34 * B.weich(t, 1.2, 3.4)
-            f.wurzel.rotation_euler.y += 0.012 * B.welle(t, 0.12)
-        else:
+        if f:
+            f.zuruecksetzen()
             B.leben(f, t, 0.8)
-            B.kopf_drehen(f, -0.45 * B.weich(t, 1.0, 1.7) + 0.45 * B.weich(t, 2.8, 3.4),
-                          0.22 * B.weich(t, 1.0, 1.7) * (1 - B.weich(t, 2.8, 3.4)))
-
-    return Szene(*ZIMMERKAMERA, posieren, 4.0)
-
-
-SCHWARZ = (0.022, 0.020, 0.032, 1)
-
-
-def schattenfigur(pos, gross=1.0):
-    """Der Schatten: Umriss der Schwester, ganz schwarz, zwei blasse Augen.
-    Gibt (figur, augen) zurueck."""
-    p = dict(SCHWESTER, gross=gross)
-    f = F.figur(name="schatten", pos=pos, ausdruck="neutral", **p)
-    schwarz = F.mat("schatten", SCHWARZ, 1.0)
-    schwarz.node_tree.nodes["Principled BSDF"].inputs["Specular IOR Level"].default_value = 0.0
-    weg = ("pupille", "braue", "mund")
-    augen = []
-    for o in list(f.teile):
-        if o.type != 'MESH':
-            continue
-        art = o.name.split(".")[0]
-        if art in weg:
-            o.hide_render = True
-        elif art == "auge_w":
-            hell = (0.86, 0.90, 1.0, 1)
-            o.data.materials[0] = F.mat("schattenauge", hell, glut=2.2)
-            o.color = hell
-            augen.append(o)
+        if f and not kevin:
+            if aktion == "bett":
+                B.sitzen(f, 1.05)
+                for i in (0, 1):
+                    B.arm(f, i, (0.25, -0.6, -0.75), (-0.55, -0.9, 0.0))
+                B.kopf_drehen(f, -0.35)
+                return
+            w = B.weich(t, IDEE, IDEE + 0.12)
+            B.glotzen(f, w)
+            B.huepfen(f, (t - IDEE) if t > IDEE else 0.0, 1.8, 0.35, w * (1 - B.weich(t, IDEE + 0.55, IDEE + 0.56)))
+            # Zeigefinger hoch: Idee!
+            B.arm(f, 1, (0.55, -0.35, 0.2), (0.15, -0.2, 1.0), w)
+        if not kevin:
+            return
+        kevin.zuruecksetzen()
+        W = kevin.wurzel
+        if aktion == "flach":
+            W.rotation_euler = (-math.pi / 2, 0, 0.0)
+            W.scale = (1.0 + 0.03 * B.welle(t, 0.35), 0.02, 1.0 + 0.03 * B.welle(t, 0.35))
+            for i in (0, 1):
+                B.arm(kevin, i, (0.7, 0, -0.7), (0.7, 0, -0.7))
+            for o in kevin.augen:                     # Augen fast zu
+                o.scale.z *= 0.16 + 0.05 * B.welle(t, 0.35)
+            return
+        B.blinzeln(kevin, t, 0.5)
+        if aktion == "muesli":
+            B.leben(kevin, t, 0.4)
+            B.arm(kevin, 0, (0.10, -0.75, -0.55), (-0.55, -0.85, 0.05))
+            a = 0.5 + 0.5 * B.welle(t, 1.5)
+            B.arm(kevin, 1, (0.25, -0.75, -0.60), (-0.62, -0.85, -0.10 + 0.95 * a))
+            kevin.kopf.rotation_euler.x += 0.18 * (1 - a)
+            for o in kevin.innen + kevin.mund:
+                o.scale.z *= 1.0 + 0.5 * abs(B.welle(t, 3.0))
+        elif aktion == "dusche":
+            B.tanzen(kevin, t, 1.9, 0.45)
+            B.arm(kevin, 1, (0.5, -0.35, 0.35), (-0.1 + 0.3 * B.welle(t, 2.4), 0.1, 1.0))
+        elif aktion == "pose":
+            v = B.weich(t, 0.7, 0.85)
+            for wer, k in ((f, 0.55), (kevin, 1.0)):
+                B.arm(wer, 0, (0.7, -0.2, -0.45), (-0.75, -0.3, -0.1), v)
+                B.arm(wer, 1, (0.8 * k, -0.1, 0.9 * k - 0.35), (0.35, 0.0, 1.0), v)
+                wer.hueften[1].rotation_euler.y -= 0.42 * v * k
+                wer.wurzel.rotation_euler.y += 0.16 * v * k
+            W.scale = [c * (1 + 0.12 * v + 0.10 * math.exp(-max(0, t - 0.8) * 6) * v) for c in W.scale]
         else:
-            o.data.materials[0] = schwarz
-            o.color = SCHWARZ
-    return f, augen
+            B.tanzen(kevin, t)
+        if aktion != "pose":
+            # Genervt: Arme verschraenkt, Blick rueber, Blick in die Kamera
+            B.verschraenken(f)
+            B.kopf_drehen(f, 0.55 * (1 - B.weich(t, 1.6, 1.8)) - 0.18)
+
+    return Szene(*ZIMMERKAMERA, posieren, 4.0,
+                 dict(idee=IDEE) if f and not kevin else dict(pose=0.7) if aktion == "pose" else None)
 
 
 def schatten():
-    """Sie legt den Schalter um, es wird dunkel, ihr Schatten steht von der
-    Wand auf.
+    """Sie zieht an der Schnur, es wird dunkel, ihr Schatten ploppt von der
+    Wand. Das ist Kevin.
 
-    Marken: schalter (Klick, Licht aus), regen (der Schatten auf der Wand
-    bewegt sich, obwohl sie still steht), aufstehen (er loest sich von der
-    Wand), augen (die Augen gehen auf), umdrehen (sie dreht sich zu ihm)."""
+    Marken: schalter (Klick, Licht aus), regen (er zappelt an der Wand,
+    obwohl sie still steht), aufstehen (ploppt ab), augen (Gesicht geht auf),
+    strecken, knack (Ruecken), hand (haelt die Hand auf, WLAN Passwort),
+    merkt (sie schaut mit Riesenaugen in die Kamera), schrei (sie bruellt und
+    zappelt, er tanzt), winken (alles ruhig, Kevin winkt)."""
     lampe = _zimmer(True)
     WAND = 8.36                       # vor Vorhang und Fenster
     kind = F.figur(name="schwester", pos=(-0.75, 3.0, 0), drehung=0.0,
-                   ausdruck="angst", blick=(0.0, 0.1), **SCHWESTER)
-    s, augen = schattenfigur((1.45, WAND, 0), gross=1.0)
-    koerper = [o for o in s.teile if o.type == 'MESH' and o not in augen]
-    stoff = koerper[0].data.materials[0]
-    haut = stoff.node_tree.nodes["Principled BSDF"]
+                   ausdruck="froh", blick=(0.0, 0.1), **SCHWESTER)
+    s = K.bauen((1.45, WAND, 0))
     # Schnur statt Wandschalter: sie steht mitten im Zimmer und zieht daran,
     # so sind Hand, Lampe und Schatten in EINEM Bild
-    schnur = F.klotz("schnur", (0, 0, -1.55), (0.022, 0.022, 1.55), (0.85, 0.80, 0.70, 1),
-                     bevel=0, eltern=F.leer("schnurhalter", (0.0, 0.0, 6.2)))
-    knauf = F.klotz("schnurknauf", (0, 0, -3.14), (0.07, 0.07, 0.10), (0.80, 0.34, 0.26, 1),
-                    bevel=0.03, eltern=schnur.parent)
-    schnur.parent.location = (0.08, 3.0, 6.4)
-    licht = Licht(lampe, ausser=[o for o in s.teile if o.type == 'MESH'])
-    licht.mondlicht((4.6, 0.5, 6.4), (0.4, 6.0, 1.6), energie=110)
-    welt = bpy.context.scene.world.node_tree.nodes["Background"].inputs[1]
-    M = dict(schalter=1.6, regen=2.6, aufstehen=3.6, augen=5.2, umdrehen=5.9)
+    zug_o = F.leer("schnurhalter", (0.08, 3.0, 6.4))
+    F.klotz("schnur", (0, 0, -1.55), (0.022, 0.022, 1.55), (0.85, 0.80, 0.70, 1),
+            bevel=0, eltern=zug_o)
+    F.klotz("schnurknauf", (0, 0, -3.14), (0.07, 0.07, 0.10), (0.90, 0.30, 0.24, 1),
+            bevel=0.03, eltern=zug_o)
+    licht = Licht(lampe, dunkel=(0.42, 0.40, 0.80),
+                  ausser=[o for o in s.teile if o.type == 'MESH'])
+    licht.mondlicht((4.6, 0.5, 6.4), (0.4, 6.0, 1.6), energie=420)
+    welt = bpy.context.scene.world.node_tree.nodes["Background"].inputs
+    M = dict(schalter=1.6, regen=2.3, aufstehen=3.0, augen=3.5, strecken=4.0,
+             knack=5.2, hand=6.2, umdrehen=6.4, merkt=7.5, schrei=8.2, winken=10.0)
+    STRECK = 2.0
 
     def posieren(t):
         # Licht: Klick, ein kurzes Nachflackern, aus
@@ -439,46 +588,54 @@ def schatten():
         if 0.10 < d < 0.17:
             w = 0.55
         licht.setzen(w)
-        welt.default_value = B.misch(0.45, 1.0, w)
-        # Schwester
+        welt[0].default_value = RAUMLICHT[0] if w > 0.5 else NACHTLICHT[0]
+        welt[1].default_value = B.misch(0.55, RAUMLICHT[1], w)
+        # Schwester. Bis zum Klick starrt sie in die Kamera.
         kind.zuruecksetzen()
-        B.leben(kind, t, 0.8, 1.0 if d < 0 else 0.5)
-        zug = B.weich(t, 0.3, 0.9) * (1 - B.weich(t, 1.9, 2.4))
-        ruck = 0.16 * math.exp(-((d + 0.02) / 0.10) ** 2)
-        schnur.parent.location.z = 6.4 - ruck
-        schnur.parent.rotation_euler.y = 0.05 * B.weich(d, 0.0, 0.2) * math.exp(-max(0, d) * 0.6) * B.welle(d, 0.7)
+        B.leben(kind, t, 0.8, 0.3 if d < 0 else 1.0)
+        zug = B.weich(t, 0.3, 0.9) * (1 - B.weich(t, 1.9, 2.3))
+        ruck = 0.22 * math.exp(-((d + 0.02) / 0.10) ** 2)
+        zug_o.location.z = 6.4 - ruck
+        zug_o.rotation_euler.y = 0.10 * B.weich(d, 0.0, 0.2) * math.exp(-max(0, d) * 0.6) * B.welle(d, 0.7)
         B.arm_zu(kind, 1, (0.08, 2.9, 3.25 - ruck), zug)
-        B.kopf_drehen(kind, 0.25 * zug, 0.12 * zug)
-        um = B.weich(t, M["umdrehen"], M["umdrehen"] + 1.3)
-        kind.wurzel.rotation_euler.z += 2.35 * um
-        kind.wurzel.location.x -= 0.5 * B.weich(t, M["umdrehen"] + 1.3, M["umdrehen"] + 2.0)
-        # Schatten. Flach heisst: in der Tiefe fast auf null gestaucht.
+        um = B.weich(t, M["umdrehen"], M["umdrehen"] + 0.4) \
+            - B.weich(t, M["merkt"], M["merkt"] + 0.2)
+        kind.wurzel.rotation_euler.z += 2.55 * um
+        ruhe = 1 - B.weich(t, M["winken"] - 0.3, M["winken"])
+        B.glotzen(kind, B.weich(t, M["merkt"], M["merkt"] + 0.12))
+        schrei = B.weich(t, M["schrei"], M["schrei"] + 0.12) * ruhe
+        B.bruellen(kind, t, schrei)
+        B.zappeln(kind, t, schrei)
+        B.huepfen(kind, t, 2.4, 0.4, schrei)
+        # Kevin. Flach heisst: in der Tiefe fast auf null gestaucht.
         s.zuruecksetzen()
-        # Bei Licht ein grauer Schatten, erst im Dunkeln wird er schwarz
-        f = SCHWARZ if d >= 0 else (0.26, 0.29, 0.33, 1)
-        haut.inputs["Base Color"].default_value = f
-        stoff.diffuse_color = f
-        auf = B.weich(t, M["aufstehen"], M["aufstehen"] + 1.5)
-        reg = B.weich(t, M["regen"], M["regen"] + 0.5)
+        a = t - M["aufstehen"]
+        auf = B.weich(a, 0, 0.35)
+        plopp = math.exp(-a * 5) * math.sin(a * 18) * 0.30 if a > 0 else 0.0
         W = s.wurzel
-        W.scale = (1.0 + 0.16 * auf, B.misch(0.012, 1.10, auf), 1.0 + 0.16 * auf)
-        W.location.y = B.misch(WAND, 6.0, auf)
-        # Er kippt zuerst vor wie ein Blatt, das sich von der Wand loest
-        W.rotation_euler.x = 0.30 * math.sin(auf * math.pi)
-        W.rotation_euler.z = -0.32 * auf
-        s.kopf.rotation_euler.y += reg * 0.24 * (1 - auf) + 0.20 * B.weich(t, M["augen"], M["augen"] + 1.6)
-        for i, sch in enumerate(s.schultern):
-            sch.rotation_euler.y += (-1, 1)[i] * (0.30 * reg - 0.12 * auf) * (1 + 0.2 * B.welle(t, 0.5, i))
-        # Solange das Licht brennt, ist er ein gewoehnlicher weicher Schatten:
-        # er bewegt sich mit ihr mit
+        # Bei Licht ein grauer Schatten, erst im Dunkeln wird er zu Tinte
+        K.farbe(s, K.TINTE if d >= 0 else (0.30, 0.42, 0.56, 1))
         if d < 0:
-            B.arm(s, 1, (0.5, 0.0, 0.8), w=zug)
-        lid = B.weich(t, M["augen"], M["augen"] + 0.25)
-        for o in augen:
-            o.hide_render = lid <= 0.01
-            o.scale = (1, 1, max(0.02, 0.42 * lid))
+            B.arm(s, 1, (0.5, 0.0, 0.8), w=zug)      # macht brav nach, was sie tut
+        B.zappeln(s, t, B.weich(t, M["regen"], M["regen"] + 0.2) * (1 - auf), 2.6)
+        W.location.y = B.misch(WAND, 5.6, auf)
+        W.location.z += 0.9 * math.sin(auf * math.pi)
+        W.rotation_euler.z = -0.28 * auf
+        W.scale = (1.0 - 0.5 * plopp, B.misch(0.012, 1.0, auf), 1.0 + plopp)
+        st = (t - M["strecken"]) / STRECK
+        if 0 < st < 1:
+            B.strecken(s, st)
+            for o in s.augen:                          # Geniesserblick
+                o.scale.z *= 1 - 0.85 * B.weich(st, 0.1, 0.2) * (1 - B.weich(st, 0.85, 0.95))
+        tanz = B.weich(t, M["schrei"], M["schrei"] + 0.3) * ruhe
+        hand = B.weich(t, M["hand"], M["hand"] + 0.25) * (1 - B.weich(t, M["schrei"], M["schrei"] + 0.2))
+        B.hand_auf(s, t, hand, 0)
+        B.tanzen(s, t - M["schrei"], w=tanz)
+        B.arm(s, 1, (0.9, -0.2, 0.3), (0.35 + 0.5 * B.welle(t, 2.2), -0.2, 1.0),
+              B.weich(t, M["winken"] - 0.2, M["winken"] + 0.1))
+        K.gesicht_auf(s, B.weich(t, M["augen"], M["augen"] + 0.12))
 
-    return Szene(*ZIMMERKAMERA, posieren, 8.5, M)
+    return Szene(*ZIMMERKAMERA, posieren, 12.0, M)
 
 
 # --------------------------------------------------------------- Alltag
@@ -487,14 +644,18 @@ def alltag(aktion="wechseln"):
 
     wechseln   ein Kind steht auf dem Hocker und dreht eine Birne ein, der
                Vater haelt den Hocker. Bei "an" geht sie an.
+    drama      der Vater steht zwischen zwei Lampen und hat deshalb zwei
+               Schatten. Die streiten sich an der Wand, er nimmt es hin.
+    essen      Abendessen: Kevin sitzt mit am Tisch, ein Teller zu viel. Bei
+               "schrei" bruellen alle ausser Kevin
     trick      dieselbe Kueche, die linke Birne geht bei "aus" aus, die
                rechte brennt weiter und es passiert nichts. Fuer den Satz
                "One can go out, if the other is already burning"."""
-    sc = _leer()
-    sc.world.node_tree.nodes["Background"].inputs[0].default_value = (0.20, 0.18, 0.15, 1)
+    aktion = {"schatten": "drama", "abendessen": "essen"}.get(aktion, aktion)
+    sc = _leer(RAUMLICHT)
     rnd = random.Random(83)
-    _waende(11, 9, 7.0, (0.70, 0.66, 0.50, 1), seed=6)
-    L.fliesenboden(11, 9, a=(0.76, 0.72, 0.62, 1), b=(0.44, 0.52, 0.50, 1), seed=6,
+    _waende(11, 9, 7.0, (0.98, 0.84, 0.46, 1), seed=6)
+    L.fliesenboden(11, 9, a=(0.96, 0.92, 0.82, 1), b=(0.36, 0.72, 0.66, 1), seed=6,
                    kachel=1.2)
     R.fenster(x=3.0, z=4.1, b=1.2, h=1.3, tiefe=9, vorhang=(0.44, 0.56, 0.50, 1))
     # Kuechenzeile
@@ -513,7 +674,10 @@ def alltag(aktion="wechseln"):
         L.flasche(-1.0 + i * 0.3, 8.1, z=1.62, rnd=rnd)
     R.bild(x=0.7, z=4.4, tiefe=9, b=0.55, h=0.7, motiv=(0.72, 0.58, 0.34, 1))
     L.stuhl(3.6, 5.6, rnd)
+    if aktion == "essen":
+        return _essen()
     wechsel = aktion == "wechseln"
+    drama = aktion == "drama"
     TIEF = 4.75 if wechsel else 5.9
     a = R.deckenlampe(x=-0.05 if wechsel else -0.75, y=4.2, z=TIEF, an=True, kabel=7.0 - TIEF)
     b = R.deckenlampe(x=1.9 if wechsel else 1.45, y=4.2, z=5.9, an=True, kabel=1.1)
@@ -533,6 +697,16 @@ def alltag(aktion="wechseln"):
                         hemd=(0.62, 0.40, 0.42, 1), hose=(0.30, 0.32, 0.38, 1),
                         haar_farbe="schwarz", drehung=-0.45, blick=(-0.4, 0.4))
         leute = [(kind, 0.4), (vater, 2.0)]
+    elif drama:
+        vater = F.figur(name="vater", pos=(0.35, 3.4, 0), haut="warm",
+                        hemd=(0.62, 0.40, 0.42, 1), hose=(0.30, 0.32, 0.38, 1),
+                        haar_farbe="schwarz", ausdruck="platt")
+        leute = [(vater, 2.0)]
+        zank = []
+        for sx, c in ((-1, (0.16, 0.20, 0.42, 1)), (1, (0.30, 0.13, 0.36, 1))):
+            z = K.eintinten(F.figur(name="streitschatten", pos=(0.35 + sx * 1.95, 7.1, 0),
+                                    ausdruck="wut", gross=1.12), c, brauen=True)
+            zank.append((z, sx))
     else:
         vater = F.figur(name="vater", pos=(-1.1, 4.8, 0), haut="warm",
                         hemd=(0.62, 0.40, 0.42, 1), hose=(0.30, 0.32, 0.38, 1),
@@ -545,6 +719,23 @@ def alltag(aktion="wechseln"):
     AN = 2.2
 
     def posieren(t):
+        if drama:
+            licht.setzen(1.0)
+            vater.zuruecksetzen()
+            B.leben(vater, t, 2.0)
+            for z, sx in zank:
+                # Abwechselnd dran, jede knappe Sekunde
+                dran = B.weich(sx * B.welle(t, 0.6), -0.2, 0.3)
+                z.zuruecksetzen()
+                z.wurzel.scale.y = 0.015
+                z.wurzel.location.x -= sx * 0.28 * dran
+                z.wurzel.rotation_euler.y = -sx * 0.13 * dran
+                z.kopf.location.x -= sx * 0.12 * dran
+                B.bruellen(z, t + sx, 0.15 + 0.85 * dran)
+                innen, aussen = (1, 0) if sx < 0 else (0, 1)
+                B.arm(z, innen, (1.0, 0, 0.15 + 0.35 * B.welle(t, 2.6)), w=dran)
+                B.arm(z, aussen, (0.7, 0, -0.35), (-0.8, 0, -0.35), 1.0)
+            return
         if wechsel:
             licht.setzen(1.0 if t >= AN and not AN + 0.08 < t < AN + 0.16 else 0.0)
         else:
@@ -562,6 +753,10 @@ def alltag(aktion="wechseln"):
             jubel = B.weich(t, AN + 0.8, AN + 1.1)
             for i in (0, 1):
                 B.arm(kind, i, (0.8, -0.1, 0.5 + 0.12 * B.welle(t, 2.2)), (0.2, -0.1, 1.0), jubel)
+            B.huepfen(kind, t - AN, 2.0, 0.42, jubel)
+            B.glotzen(vater, B.weich(t, AN, AN + 0.12))
+            B.bruellen(vater, t, B.weich(t, AN, AN + 0.12))
+            B.huepfen(vater, t - AN, 2.0, 0.5, B.weich(t, AN + 0.5, AN + 0.8))
             B.kopf_drehen(vater, 0.0, 0.20 * runter - 0.08)
             B.arm(vater, 0, (0.35, -0.8, -0.5), (0.35, -0.9, -0.15), 1.0)
         else:
@@ -573,20 +768,67 @@ def alltag(aktion="wechseln"):
                 B.arm(vater, i, (0.45, -0.25, -0.8), (0.9, -0.5, 0.35), zuck)
 
     return Szene((0.3, -8.0, 4.0), 36, (1.475, 0, 0), posieren, 5.5,
-                 {"an" if wechsel else "aus": AN})
+                 {} if drama else {"an" if wechsel else "aus": AN})
+
+
+def _essen():
+    """Esstisch quer im Bild, alle sitzen dahinter und schauen zur Kamera."""
+    R.deckenlampe(x=-1.7, y=4.6, z=5.9, an=True, kabel=1.1)
+    R.deckenlampe(x=2.1, y=4.6, z=5.9, an=True, kabel=1.1)
+    F.klotz("tisch", (0.3, 3.2, 1.72), (2.75, 0.85, 0.08), (0.86, 0.52, 0.30, 1), bevel=0.05)
+    for sx in (-1, 1):
+        for sy in (-1, 1):
+            F.klotz("tischbein", (0.3 + sx * 2.5, 3.2 + sy * 0.65, 0.82), (0.10, 0.10, 0.82),
+                    R.HOLZ, bevel=0.03)
+    F.klotz("laeufer", (0.3, 3.2, 1.81), (2.74, 0.34, 0.012), (0.95, 0.38, 0.40, 1), bevel=0)
+    kind = F.figur(name="schwester", pos=(-1.45, 4.6, 0), ausdruck="platt", **SCHWESTER)
+    kevin = K.bauen((0.3, 4.75, 0))
+    mama = F.figur(name="mom", pos=(2.1, 4.7, 0), ausdruck="froh", **MAMA)
+    for x in (-1.45, 0.3, 2.1):
+        F.klotz("stuhl", (x, 4.95, 0.75), (0.50, 0.42, 0.07), R.HOLZ, bevel=0.03)
+        F.klotz("lehne", (x, 5.38, 1.75), (0.50, 0.06, 0.95), R.HOLZ, bevel=0.04)
+        R.teller(x, 2.95, 1.83, voll=True)
+    # Der eine Teller zu viel
+    extra = R.teller(1.2, 2.6, 1.83)
+    schale = R.schuessel((-0.6, 2.7, 2.02), r=0.24)
+    SCHREI = 2.4
+
+    def posieren(t):
+        s = B.weich(t, SCHREI, SCHREI + 0.1)
+        for f, ph in ((kind, 0.8), (mama, 2.4), (kevin, 0.4)):
+            f.zuruecksetzen()
+            B.sitzen(f, 1.15 if f is kind else 0.85)
+            B.leben(f, t, ph)
+            if f is not kevin:
+                B.glotzen(f, s)
+                B.bruellen(f, t + ph, s)
+                B.kopf_drehen(f, (0.5 if f is kind else -0.5) * (1 - s))
+                B.zappeln(f, t + ph, s)
+                for i in (0, 1):                      # Beine bleiben unterm Tisch
+                    f.hueften[i].rotation_euler = (-1.5, 0, 0)
+        # Kevin mampft ungeruehrt weiter
+        for i in (0, 1):
+            a = 0.5 + 0.5 * B.welle(t, 1.4, i * math.pi)
+            B.arm(kevin, i, (0.25, -0.9, -0.15), (-0.45, -0.75, 0.05 + 0.8 * a))
+        for o in extra:
+            o.location.z = 1.86 + 0.05 * s * abs(B.welle(t, 4.5))
+
+    F.beweglich(extra)
+    return Szene((0.3, -8.0, 4.0), 36, (1.475, 0, 0), posieren, 4.5, dict(schrei=SCHREI))
 
 
 # -------------------------------------------------------------- 4 Stadt
-def stadt(dunkles_fenster=True, geht_aus=None):
+def stadt(dunkles_fenster=True, geht_aus=None, tanz=False):
     """Totale auf die Stadt. Jedes Fenster brennt, bis auf eines.
 
     Mit geht_aus (Sekunden) brennt auch dieses am Anfang und erlischt dann
-    vor den Augen des Zuschauers."""
-    sc = _leer()
-    sc.world.node_tree.nodes["Background"].inputs[0].default_value = (0.06, 0.08, 0.14, 1)
+    vor den Augen des Zuschauers. Mit tanz wippt die vordere Hausreihe im
+    Takt der Musik."""
+    wipper = []
+    sc = _leer(NACHTLICHT)
     rnd = random.Random(72)
     R.nachthimmel(hoehe=30)
-    L.fliesenboden(20, 26, a=(0.29, 0.29, 0.33, 1), b=(0.24, 0.24, 0.28, 1),
+    L.fliesenboden(20, 26, a=(0.42, 0.40, 0.60, 1), b=(0.36, 0.34, 0.54, 1),
                    seed=9, kachel=1.6)
     n = 0
     DUNKLES = (3, 3)         # Hausnummer, Fensternummer
@@ -597,13 +839,19 @@ def stadt(dunkles_fenster=True, geht_aus=None):
             teile = R.haus(x + rnd.uniform(-0.25, 0.25), y + (i % 2) * 0.9 + rnd.uniform(-0.3, 0.3),
                    b=breit * rnd.uniform(0.88, 1.12),
                    h=hoehe * rnd.uniform(0.82, 1.22),
-                   tiefe=breit * 0.9, reihen=2 + (i % 2), seed=n,
+                   tiefe=breit * 0.9, reihen=2 + (i % 2), seed=n, wand=HAUSFARBEN[n % 6],
                    dunkel=(DUNKLES[1],) if dunkles_fenster and geht_aus is None
                    and n == DUNKLES[0] else ())
             if n == DUNKLES[0] and (dunkles_fenster or geht_aus is not None):
                 eins = next(o for o in teile if o.get("fenster") == DUNKLES[1])
                 eins.name = "dunkles_fenster"      # Ziel fuer die Kamera
                 quelle = teile[teile.index(eins) + 2] if geht_aus is not None else None
+            if tanz and ry == 0:
+                h_ = F.leer("hauswippe", (x, y, 0))
+                for o in teile:
+                    o.parent = h_
+                    o.location = (o.location.x - x, o.location.y - y, o.location.z)
+                wipper.append(h_)
             n += 1
     for lx in (-9.0, 0.0, 9.0):
         R.laterne(lx + rnd.uniform(-0.4, 0.4), 2.4, h=4.0 + rnd.uniform(-0.2, 0.3))
@@ -615,6 +863,10 @@ def stadt(dunkles_fenster=True, geht_aus=None):
         hell, energie = tuple(eins.color), quelle.data.energy
 
     def posieren(t):
+        for i, h_ in enumerate(wipper):
+            b = B.welle(t, 0.95, i * math.pi)
+            h_.scale = (1 - 0.05 * abs(b), 1, 1 + 0.10 * abs(b))
+            h_.rotation_euler.y = 0.07 * b
         if geht_aus is None:
             return
         d = t - geht_aus
@@ -630,7 +882,7 @@ def stadt(dunkles_fenster=True, geht_aus=None):
 
 
 # ---------------------------------------------------------- 5 Gus' Fenster
-def _fassade(loch, breite=9.0, hoehe=9.5, y=3.0, wand=(0.62, 0.52, 0.44, 1), seed=0):
+def _fassade(loch, breite=9.0, hoehe=9.5, y=3.0, wand=(0.86, 0.46, 0.38, 1), seed=0):
     """Hausfront mit einem echten Loch (x, z, halbe Breite, halbe Hoehe), aus
     Ziegelreihen, damit die grosse Flaeche nicht glatt dasteht."""
     rnd = random.Random(3000 + seed)
@@ -668,8 +920,7 @@ def gusfenster():
     Reiner Hintergrundwitz zum dunklen Geheimnis, die Stimme erwaehnt ihn
     nicht. Bei "flackern" flackert die Lampe zurueck, er erschrickt kurz und
     bruellt dann weiter."""
-    sc = _leer()
-    sc.world.node_tree.nodes["Background"].inputs[0].default_value = (0.05, 0.07, 0.13, 1)
+    sc = _leer(NACHTLICHT)
     rnd = random.Random(91)
     x, z, b, h = 0.0, 4.6, 1.75, 1.95
     _fassade((x, z, b, h), seed=1)
@@ -695,7 +946,7 @@ def gusfenster():
         F.klotz("stubenseite", (x + sx * 4, 5.6, 4.6), (0.1, 2.4, 3.2), (0.74, 0.58, 0.38, 1), bevel=0)
     R.bild(x=-1.0, z=4.9, y=7.86, b=0.42, h=0.5)
     for i in range(3):                               # die erbeuteten Kisten
-        birnenkiste((1.15, 7.0 - i * 0.05, boden + i * 0.76), s=1.0)
+        birnenkiste((-1.25, 7.0 - i * 0.05, boden + i * 0.76), s=1.0)
     lampe = R.deckenlampe(x=0.55, y=5.0, z=5.72, an=True, kabel=1.8)
     halter = F.leer("lampenhalter", (0.55, 5.0, 7.5))
     for o in lampe:
@@ -703,6 +954,9 @@ def gusfenster():
         o.parent = halter
     licht = Licht(lampe, dunkel=(0.93, 0.92, 0.92))
     gus = G.bauen(pos=(-0.45, 4.9, boden), tun="shaking_fist", drehung=0.45, blick=(0.5, 0.8))
+    zurueck = K.eintinten(F.figur(name="gusschatten", pos=(1.0, 7.5, boden + 0.35),
+                                  drehung=-0.35, ausdruck="wut", gross=0.95, haar_stil="glatze"),
+                          (0.36, 0.17, 0.24, 1), brauen=True)
     FL = 2.6
 
     def posieren(t):
@@ -712,6 +966,13 @@ def gusfenster():
         stutzt = B.weich(t, FL, FL + 0.15) * (1 - B.weich(t, FL + 0.8, FL + 1.1))
         halter.rotation_euler.y = 0.09 * B.welle(t, 0.55)
         halter.rotation_euler.x = 0.04 * B.welle(t, 0.41)
+        # Sein eigener Schatten an der Wand bruellt zurueck
+        zurueck.zuruecksetzen()
+        zurueck.wurzel.scale.y = 0.02
+        zurueck.wurzel.rotation_euler.z = 0
+        zurueck.wurzel.location.x += 0.10 * B.welle(t, 1.1)
+        B.bruellen(zurueck, t, 0.3 + 0.7 * abs(B.welle(t, 0.8, 1.2)))
+        B.arm(zurueck, 0, (0.9, 0, 0.1), (0.2 + 0.4 * B.welle(t, 2.5), 0, 1.0))
         gus.zuruecksetzen()
         B.leben(gus, t, 0.3)
         B.arm(gus, 1, (0.2, -0.1, -1.0))
@@ -720,6 +981,8 @@ def gusfenster():
         B.kopf_drehen(gus, 0.22, 0.30 - 0.12 * stutzt)
         gus.wurzel.location.z += 0.13 * abs(B.welle(t, 1.4)) * (1 - stutzt)
         gus.wurzel.location.x -= 0.16 * stutzt
+        B.glotzen(gus, stutzt)
+        B.bruellen(gus, t, 0.8 * (1 - stutzt))
 
     return Szene((0.0, -6.8, 4.5), 38, (1.565, 0, 0), posieren, 5.0, dict(flackern=FL))
 
@@ -731,11 +994,10 @@ def streit():
     Bis "los" bruellen sie sich an, dann stuerzen sie aufeinander zu und
     verschwinden in der Staubwolke. Comicraufe ohne Treffer. Bei "ende" ist
     die Wolke noch da, das Bild laesst sich beliebig lang halten."""
-    sc = _leer()
-    sc.world.node_tree.nodes["Background"].inputs[0].default_value = (0.07, 0.09, 0.16, 1)
+    sc = _leer(NACHTLICHT)
     rnd = random.Random(97)
-    _fassade((-1.75, 2.45, 1.75, 1.35), y=6.0, hoehe=10.0, wand=(0.50, 0.42, 0.40, 1), seed=2)
-    L.fliesenboden(11, 14, a=(0.44, 0.43, 0.44, 1), b=(0.37, 0.37, 0.39, 1), seed=11, kachel=1.3)
+    _fassade((-1.75, 2.45, 1.75, 1.35), y=6.0, hoehe=10.0, wand=(0.80, 0.42, 0.40, 1), seed=2)
+    L.fliesenboden(11, 14, a=(0.52, 0.50, 0.68, 1), b=(0.44, 0.42, 0.60, 1), seed=11, kachel=1.3)
     F.klotz("bordstein", (0, 3.6, 0.04), (11, 0.12, 0.10), (0.60, 0.58, 0.55, 1), bevel=0.03)
     # Schaufenster mit Auslage und die offene Ladentuer
     R.fenster(-1.75, y=5.72, z=2.45, b=1.75, h=1.35)
@@ -789,6 +1051,10 @@ def streit():
         gus.wurzel.location.z += 0.10 * abs(B.welle(t, 1.7)) * g * (1 - ran)
         B.verschraenken(haendler, (1 - h) * (1 - ran))
         B.arm(haendler, 0, (0.0, -1.0, 0.05 + 0.22 * B.welle(t, 2.1)), w=h * (1 - ran))
+        B.bruellen(gus, t, max(ran, 0.8 * min(1.0, g)))
+        B.bruellen(haendler, t, max(ran, 0.8 * h))
+        B.glotzen(haendler, 0.7 * h * (1 - ran))
+        B.huepfen(gus, t, 2.2, 0.3, g * (1 - ran))
         for f in (gus, haendler):
             for i in (0, 1):
                 B.arm(f, i, (0.2, -1.0, 0.35), w=ran)
