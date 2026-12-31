@@ -6,7 +6,8 @@ Blender als Python-Modul. Nachfolger der 2D-Vektorpipeline unter
 
 ## Für eine neue Sitzung: was zuerst zu tun ist
 
-    pip install --break-system-packages bpy edge-tts
+    pip install --break-system-packages bpy edge-tts mido numpy
+    apt-get install -y fluidsynth fluid-soundfont-gm
 
 `bpy` ist Blender als Python-Modul, hier getestet mit 5.3.1. `edge-tts` ist
 die kostenlose Erzählstimme. Danach liegt alles Weitere in diesem Ordner.
@@ -24,6 +25,7 @@ Dann in jedem Skript:
 | `kit/raum.py` | Räume, Möbel, Häuser, Laternen, Lampen |
 | `kit/leben.py` | Farbstreuung, Schieflagen, gegliederte Böden, Kleinkram |
 | `kit/rendern.py` | Zwei Renderprofile, Vorschau und final |
+| `ton/` | Tonspur: Stimme, eigene Musik, Mischung, Zeitmarken, siehe `ton/README.md` |
 | `folgen/STRUKTUR.md` | Der Sechs-Beat-Aufbau einer Folge |
 | `folgen/e01/` | Folge 1: Skript, Sets, Gus' Nebenstrang |
 
@@ -76,7 +78,6 @@ in den Vorschauen zwei Dinge falsch aus, die in EEVEE stimmen:
 ## Noch offen
 
 - Kamerasystem mit Einstellungsgrößen
-- Stimme über edge-tts
 - Wort-für-Wort-Untertitel mit rot hervorgehobenem Wort
 - Zusammenbau und Qualitätstor
 - Unterarmgelenk, damit "arms_crossed" wie verschränkte Arme aussieht
