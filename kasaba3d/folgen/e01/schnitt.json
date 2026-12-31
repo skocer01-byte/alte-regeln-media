@@ -60,6 +60,6 @@
   {"ab": "Now Kevin wants", "set": "alltag", "optionen": {"aktion": "abendessen"}, "kamera": {"ziel": "kevin", "groesse": "halbtotal"}},
   {"ab": "So Mom gave", "set": "alltag", "optionen": {"aktion": "abendessen"}, "kamera": {"fahrt": "rein"}},
   {"ab": "And the whole", "set": "stadt", "kamera": {"fahrt": "rein", "staerke": 1.6}, "stoss": ["screaming"], "optionen": {"tanz": true}},
-  {"ab": "What would your", "set": "streit", "takt": 1.8, "kamera": {"fahrt": "rein"}}
+  {"ab": "What would your", "set": "streit", "takt": 9, "kamera": {"fahrt": "rein", "staerke": 0.6}, "marke": {"name": "prall", "wort": "than you", "versatz": 0.75}}
  ]
 }

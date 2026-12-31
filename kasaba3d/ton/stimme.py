@@ -10,7 +10,7 @@ in seine Zeilen zerlegt. So bleiben die Pausen dazwischen selbst bestimmbar. Die
 edge-tts (WordBoundary) und werden auf die Woerter im Skript umgelegt, damit
 die Untertitel die Satzzeichen behalten.
 """
-import asyncio, difflib, os, re, subprocess
+import asyncio, difflib, hashlib, json, os, re, subprocess, tempfile
 import numpy as np
 
 RATE = 48000
@@ -23,7 +23,27 @@ def dekodieren(daten):
     return np.frombuffer(roh, dtype=np.float32).astype(np.float64)
 
 
+SPEICHER = os.path.join(tempfile.gettempdir(), "kasaba3d_stimmen")
+
+
 async def _sprechen(text, cfg):
+    """Wie _holen, aber schon Gesprochenes kommt von der Platte. Der Dienst
+    bremst bei vielen Anfragen, so faengt ein neuer Versuch nicht von vorn an."""
+    kennung = json.dumps([text, cfg["stimme"], cfg["tempo"], cfg["tonhoehe"]])
+    pfad = os.path.join(SPEICHER, hashlib.sha256(kennung.encode()).hexdigest()[:24])
+    if not os.path.exists(pfad + ".json"):
+        audio, marken = await _holen(text, cfg)
+        os.makedirs(SPEICHER, exist_ok=True)
+        with open(pfad + ".mp3", "wb") as f:
+            f.write(audio)
+        with open(pfad + ".neu", "w") as f:
+            json.dump(marken, f)
+        os.replace(pfad + ".neu", pfad + ".json")
+    with open(pfad + ".mp3", "rb") as a, open(pfad + ".json") as m:
+        return dekodieren(a.read()), [tuple(x) for x in json.load(m)]
+
+
+async def _holen(text, cfg):
     import edge_tts
     from edge_tts import communicate
     # Hinter einem Proxy mit eigenem Zertifikat: das Zertifikat dazuladen,
@@ -42,7 +62,7 @@ async def _sprechen(text, cfg):
             marken.append((teil["text"], start, start + teil["duration"] / 1e7))
     if not marken:
         raise RuntimeError("edge-tts hat keine Wortzeiten geliefert: " + text)
-    return dekodieren(audio), marken
+    return audio, marken
 
 
 def _gruppen(zeilen, beat_von, sprecher):
@@ -123,7 +143,7 @@ def vorab(zeilen, beat_von, sprecher, stimmen, ordner, ersatz=False):
             offen.append(g)
 
     async def alle():
-        tor = asyncio.Semaphore(4)
+        tor = asyncio.Semaphore(2)
 
         async def eine(g):
             figur = stimmen[sprecher[g[0]]]
@@ -132,11 +152,11 @@ def vorab(zeilen, beat_von, sprecher, stimmen, ordner, ersatz=False):
                     try:
                         return await asyncio.wait_for(_sprechen(
                             " ".join(zeilen[i] for i in g),
-                            {"tempo": "+0%", "tonhoehe": "+0Hz", **figur.get("ersatz", figur)}), 30)
+                            {"tempo": "+0%", "tonhoehe": "+0Hz", **figur.get("ersatz", figur)}), 45)
                     except Exception:
                         if versuch == 3:
                             raise
-                        await asyncio.sleep(2 * (versuch + 1))
+                        await asyncio.sleep(5 * (versuch + 1))
         return await asyncio.gather(*(eine(g) for g in offen))
     for g, (ton, marken) in zip(offen, asyncio.run(alle())):
         for i, t in zip(g, _teilen(ton, marken, [zeilen[i] for i in g])):

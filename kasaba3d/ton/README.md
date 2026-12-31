@@ -15,7 +15,9 @@ Figur immer gleich. Der Erzähler ist Selims eigene Stimme aus ElevenLabs
 Erzähler aufnehmen:
 1. `vertonen.py e01 --text erzaehler` zeigt genau seinen Text
 2. In ElevenLabs mit `eleven_v4` und der `voice_id` aus `stimmen.json` in EINEM
-   Stück erzeugen. Regie in eckigen Klammern geht, die Wörter bleiben gleich
+   Stück erzeugen. Der Text mit Regie in eckigen Klammern liegt in
+   `folgen/<folge>/aufnahme/regie.txt`. Selim will viel Emotion, ruhig übertrieben,
+   also fast jeden Satz anders spielen. Die Wörter selbst bleiben gleich
 3. Als `folgen/e01/aufnahme/erzaehler.mp3` speichern
 
 Eine lokale KI oder das Mikrofon gehen genauso, es zählt nur die Datei. Die
