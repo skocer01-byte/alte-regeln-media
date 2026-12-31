@@ -19,7 +19,7 @@ Jede Einstellung gilt ab dem Satz mit diesen Worten bis zur nächsten.
 
 | Ab | Szene | Bild |
 |---|---|---|
-| "In this town" | `kueche` aus Folge 2 | ein Keks, sechs Leute schauen weg |
+| "My grandma ate the last" | `kueche` aus Folge 2 | Oma kaut, extrem nah, alle anderen entsetzt. Bei "Here" ein Keks, sechs Leute schauen weg |
 | "Not the last" | `kueche` | Keks, Stuhl, dann Parkplatz |
 | "We just drive" | `gasse`, hell | Autos kreisen um einen freien Platz |
 | "It's mine" | `gasse`, hell | Gus am Steuer |
