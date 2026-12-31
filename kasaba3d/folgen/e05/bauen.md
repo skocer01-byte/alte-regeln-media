@@ -1,37 +1,46 @@
 # Folge 5: Every Child Is Called Sam
 
-Titelvorschlag: In This Town: Every Child Is Called Sam
-
-Zeilennummern beziehen sich auf script.txt, ab 1 gezählt.
+Ton: todernst erzählter Unsinn, schnelle Schnitte, große Gesichter. Kein Grusel.
+Wer spricht, steht in `ton.json` unter `sprecher`, Zeilen ab 1 gezählt.
 
 ## Beats
 | Beat | Zeilen |
 |---|---|
 | 1 Regel | 1 |
 | 2 Alltag | 2 bis 6 |
-| 3 jemand bricht sie | 7 bis 9 |
-| 4 Preis | 10 bis 14 |
-| 5 Geheimnis | 15 bis 20 |
-| 6 Schlupfloch | 21 bis 27 |
-| 7 Haken und Frage | 28 bis 30 |
+| 3 jemand bricht sie | 7 bis 8 |
+| 4 Preis | 9 bis 14 |
+| 5 Geheimnis | 15 bis 19 |
+| 6 Schlupfloch | 20 bis 26 |
+| 7 Haken und Frage | 27 bis 30 |
 
 ## Einstellungen
-| Zeilen | Set | Bild |
+Jede Einstellung gilt ab dem Satz mit diesen Worten bis zur nächsten.
+
+| Ab | Szene | Bild |
 |---|---|---|
-| 1 bis 3 | `klassenzimmer` NEU | Reihen von Kindern, alle Köpfe gehen gleichzeitig hoch. |
-| 4 bis 5 | `schlafzimmer` vorhanden, umgefärbt | Blechdose, gefalteter Zettel. |
-| 6 | `brunnen` in `gasse` | Brunnen, leerer Platz, ein Ball liegt davor. |
-| 7 bis 10 | `strasse_tag` aus Folge 3 | Kleiner Sam, Lastwagen, Tante. Kein Aufprall, er bleibt stehen. |
-| 11 bis 13 | `brunnen` in `gasse` | Langsam auf die schwarze Öffnung zu. |
-| 14 | `schlafzimmer` umgefärbt | Leeres kleines Bett. |
-| 15 bis 20 | `brunnen` in `gasse` | Nacht, alle Fenster brennen, niemand kommt heraus. |
-| 21 bis 25 | `brunnen` in `gasse` | Tante am Rand, Licht wird heller. |
-| 26 bis 27 | `brunnen` in `gasse` | Kleine Hand am Seil. Das Gesicht bleibt im Schatten. |
-| 28 bis 30 | `laden` als Bäckerei | Ein Laib im Regal, davor die Keilerei. |
+| "In this town" | `klassenzimmer` | alle Kinder drehen den Kopf gleichzeitig |
+| "Boys. Girls" | `klassenzimmer` | Zwillinge nah |
+| "Sam?" | `klassenzimmer` | Lehrerin, dann dreißig offene Münder |
+| "When one mom" | `gasse`, hell | Kinderherde rennt hinterher |
+| "Then my aunt" | `schlafzimmer` | Tante mit Baby, stolz |
+| "The next morning, there was a" | `gasse`, hell | eine Tasse vor der Tür, sehr nah |
+| "She threw it" | `gasse`, hell | Tassen bis zum Dach |
+| "They were in" | `schlafzimmer` | Tassen im Bett, dann Tasse am Steuer |
+| "By Friday" | `schlafzimmer` | Baby nah |
+| "Here is what" | `stadt` | kurz ernst |
+| "In nineteen" | `laden` | Bürgermeister am Bestellzettel, Kopf auf der Taste |
+| "Four million" | `stadt` | Tassenlawine |
+| "But there is" | `klassenzimmer` | Tafel mit viel zu langen Namen |
+| "I am Sam" | `klassenzimmer` | Erzähler von hinten, Schwester, Baby, je ein Schnitt |
+| "My name is Gus" | `gasse`, hell | Gus hält eine Tasse, auf der SAM steht |
+| "So we threw" | `kueche` aus Folge 2 | Torte, Hüte |
+| "And then there" | `kueche` | ein Stück, alle erstarrt |
+| "Your name is" | `streit` | Keilerei mit dem Postboten, Tassen fliegen |
 
 ## Neu zu bauen
-- Set `klassenzimmer`
-- Teil `brunnen` mit Seil
-- Teil `brotlaib`
-- `lastwagen` aus Folge 3
-- Figuren Tante und kleiner Sam
+- Set `klassenzimmer`: Pulte, Tafel
+- Tasse mit Schrift SAM, viele Kopien
+- Baby und Figur Tante
+- Torte und Partyhüte
+- Postbote, Bürgermeister (umgefärbte Figuren)

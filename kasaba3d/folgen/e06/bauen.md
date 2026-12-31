@@ -1,37 +1,47 @@
 # Folge 6: Nobody Takes the Last One
 
-Titelvorschlag: In This Town: Nobody Takes the Last One
-
-Zeilennummern beziehen sich auf script.txt, ab 1 gezählt.
+Ton: todernst erzählter Unsinn, schnelle Schnitte, große Gesichter. Kein Grusel.
+Wer spricht, steht in `ton.json` unter `sprecher`, Zeilen ab 1 gezählt.
 
 ## Beats
 | Beat | Zeilen |
 |---|---|
 | 1 Regel | 1 |
-| 2 Alltag | 2 bis 5 |
-| 3 jemand bricht sie | 6 bis 9 |
-| 4 Preis | 10 bis 13 |
-| 5 Geheimnis | 14 bis 18 |
-| 6 Schlupfloch | 19 bis 26 |
+| 2 Alltag | 2 bis 6 |
+| 3 jemand bricht sie | 7 bis 10 |
+| 4 Preis | 11 bis 14 |
+| 5 Geheimnis | 15 bis 17 |
+| 6 Schlupfloch | 18 bis 26 |
 | 7 Haken und Frage | 27 bis 29 |
 
 ## Einstellungen
-| Zeilen | Set | Bild |
+Jede Einstellung gilt ab dem Satz mit diesen Worten bis zur nächsten.
+
+| Ab | Szene | Bild |
 |---|---|---|
-| 1 bis 3 | `laden` als Bäckerei | Ein Laib, leere Regale. Leute gehen lächelnd vorbei. |
-| 4 bis 5 | `kueche` aus Folge 2 | Alles halbiert auf dem Brett, auch die Kerze. |
-| 6 bis 9 | `strasse_tag` mit Schnee | Junge vor dem Fenster, Oma gibt ihm das Brot. |
-| 10 bis 13 | `strasse_tag` mit Schnee | Gleiche Kamera, drei Bilder, jedes Mal ein Haus weniger. |
-| 14 bis 18 | `laden`, Licht aus | Etwas steht vor dem leeren Regal. |
-| 19 bis 23 | `strasse_tag` mit Schnee | Kreidestrich über die Tür, zwei Nummern. |
-| 24 bis 25 | `strasse_tag` mit Schnee | Nacht, dann Morgen, Spuren bis zum Strich. |
-| 26 | `kueche` aus Folge 2 | Toast, in Hälften. |
-| 27 bis 28 | `schlafzimmer` vorhanden | Tür zu, Licht darunter. |
-| 29 | `laden` als Bäckerei | Ein Stück auf dem Teller, dahinter die Keilerei. |
+| "In this town" | `kueche` aus Folge 2 | ein Keks, sechs Leute schauen weg |
+| "Not the last" | `kueche` | Keks, Stuhl, dann Parkplatz |
+| "We just drive" | `gasse`, hell | Autos kreisen um einen freien Platz |
+| "It's mine" | `gasse`, hell | Gus am Steuer |
+| "There is a slice" | `laden` als Rathaus | Pizzastück auf Sockel mit Briefkasten |
+| "And everybody" | `kueche` | winziges Messer nah |
+| "Then my grandma" | `kueche` | Party, Oma kommt herein |
+| "Well, if nobody" | `kueche` | Oma nah, alle schütteln langsam den Kopf |
+| "She ate it" | `kueche` | Oma kaut in Zeitlupe |
+| "The music stopped" | `kueche` | Ballon platzt |
+| "And the next" | `laden` | Oma hinten in jeder Schlange |
+| "She got on" | `gasse` mit Haltestelle | leerer Bus, elf unsichtbare Leute |
+| "Here is what" | `stadt` | kurz ernst |
+| "If you eat" | `kueche` | leerer Teller |
+| "But there is" | `kueche` | winziges Messer teilt, teilt, teilt |
+| "But for Grandma" | `laden` | Oma allein am Ende |
+| "Hi, Grandma" | `laden` | Kevin taucht hinter ihr auf |
+| "Grandma was so" | `schlafzimmer`, Tür | Oma rennt hinein |
+| "There is one" | `streit` | Keilerei um den Parkplatz |
 
 ## Neu zu bauen
-- Schnee für `strasse_tag` (weißer Boden, helle Dächer)
-- Schalter in `strasse_tag`, um einzelne Häuser wegzulassen
-- Kreidestrich und Hausnummern
-- Teile Apfel und Kerze, halbiert
+- Auto, einmal bauen und umfärben
+- Pizzastück und Briefkasten
+- Winziges Messer
 - Figur Oma
+- Ballon, der verschwindet
