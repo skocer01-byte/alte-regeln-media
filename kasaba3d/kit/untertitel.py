@@ -1,7 +1,8 @@
 """Wort-fuer-Wort-Untertitel als ASS-Datei.
 
-Hoechstens drei Woerter je Karte, das gesprochene ist rot. Eine Karte endet
-am Satzzeichen und nie mitten ueber zwei Skriptzeilen.
+Hoechstens zwei Woerter je Karte, riesig, das gesprochene ist rot und springt
+beim Einsatz hoch. Eine Karte endet am Satzzeichen und nie mitten ueber zwei
+Skriptzeilen.
 """
 
 KOPF = """[Script Info]
@@ -30,7 +31,7 @@ def _zeit(s):
     return "%d:%02d:%02d.%02d" % (cs // 360000, cs // 6000 % 60, cs // 100 % 60, cs % 100)
 
 
-def karten(woerter, je=3, zeichen=17):
+def karten(woerter, je=2, zeichen=11):
     """zeichen begrenzt die Karte auf eine Breite, die ohne Umbruch passt."""
     karte = []
     for i, w in enumerate(woerter):
@@ -56,13 +57,18 @@ def schreiben(pfad, woerter, dauer, einblendungen=()):
             bis = karte[i + 1]["start"] if i + 1 < len(karte) else schluss
             if bis <= ab:
                 continue
+            laenge = sum(len(k["text"]) + 0.4 for k in karte)
+            gr = int(min(148, 900 / (laenge * 0.80)))      # lange Woerter kleiner
             teile = []
             for j, k in enumerate(karte):
                 t = k["text"].upper()
-                teile.append("{\\c%s}%s{\\c&HFFFFFF&}" % (ROT, t) if j == i else t)
-            pop = "{\\fscx86\\fscy86\\t(0,80,\\fscx100\\fscy100)}" if i == 0 else ""
-            z.append("Dialogue: 1,%s,%s,wort,,0,0,0,,{\\pos(540,%d)}%s%s\n"
-                     % (_zeit(ab), _zeit(bis), HOEHE, pop, " ".join(teile)))
+                # Das aktuelle Wort schnellt hoch und federt zurueck
+                sprung = ("{\\c%s\\fscx70\\fscy70\\t(0,70,\\fscx118\\fscy118)"
+                          "\\t(70,150,\\fscx100\\fscy100)}" % ROT)
+                teile.append(sprung + t + "{\\c&HFFFFFF&\\fscx100\\fscy100}" if j == i else t)
+            schief = (-2.5, 2, -1.5, 3)[n % 4]
+            z.append("Dialogue: 1,%s,%s,wort,,0,0,0,,{\\pos(540,%d)\\fs%d\\frz%s}%s\n"
+                     % (_zeit(ab), _zeit(bis), HOEHE, gr, schief, " ".join(teile)))
     for e in einblendungen:
         z.append("Dialogue: 0,%s,%s,%s,,0,0,0,,{\\fad(%d,150)}%s\n"
                  % (_zeit(e["ab"]), _zeit(e["bis"]), e.get("stil", "regel"),

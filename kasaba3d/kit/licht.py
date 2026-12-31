@@ -24,7 +24,14 @@ def setzen(sc, lampen=7.0, fuell=1.0, hinter_kamera=None):
             n.inputs["Emission Strength"].default_value = LEUCHTET[stamm]
     for o in bpy.data.objects:
         if o.type == 'LIGHT' and not o.data.get("angehoben"):
-            o.data.energy *= lampen
+            if o.data.energy < 60:
+                # Fensterlampen. In der Stadt sind es ueber hundert, mit
+                # Schatten laeuft EEVEEs Schattenspeicher voll.
+                o.data.use_shadow = False
+            o.data.energy *= lampen * (0.4 if o.data.energy < 60 else 1.0)
+            # Kraeftiges Orange gegen blaue Nacht, das macht das Bild bunt
+            r, g, b = o.data.color
+            o.data.color = (r, g * 0.86, b * 0.66)
             o.data["angehoben"] = True
     # Fuelllicht aus Kamerarichtung, sonst saufen die Gesichter ab. Eine Sonne
     # und keine Flaeche: die waere in Nahaufnahmen viel heller als in Totalen.
@@ -35,8 +42,8 @@ def setzen(sc, lampen=7.0, fuell=1.0, hinter_kamera=None):
         if not an and sc.world and sc.world.use_nodes:
             sc.world.node_tree.nodes["Background"].inputs[1].default_value = 0.35
         d = bpy.data.lights.new("fuelllicht", 'SUN')
-        d.energy = (0.55 if an else 0.30) * fuell
-        d.color = (1.0, 0.90, 0.78) if an else (0.45, 0.60, 1.0)
+        d.energy = (1.2 if an else 0.55) * fuell
+        d.color = (1.0, 0.86, 0.68) if an else (0.45, 0.60, 1.0)
         d["angehoben"] = True
         d.use_shadow = False
         o = bpy.data.objects.new("fuelllicht", d)

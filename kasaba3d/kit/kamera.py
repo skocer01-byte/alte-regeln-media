@@ -13,6 +13,10 @@ hoehe    Grad ueber dem Ziel, minus ist Froschperspektive.
 fahrt    Bewegung waehrend der Einstellung, siehe FAHRT.
 staerke  Wie weit die Fahrt geht, 1.0 ist normal.
 folgen   true laesst die Kamera dem Ziel hinterherschauen.
+naeher   Faktor auf die Bildhoehe, 0.7 ist enger. Nutzt der automatische Takt.
+
+Dazu kommen Stoesse: Sekunden, zu denen das Bild schlagartig heranspringt
+und kurz wackelt. Sie liegen auf den Pointen.
 """
 import bpy, math
 from mathutils import Vector
@@ -55,8 +59,9 @@ def _punkt(ziel):
 
 
 class Kamera:
-    def __init__(self, sc, vorschlag, angaben):
+    def __init__(self, sc, vorschlag, angaben, stoesse=()):
         self.a = angaben or {}
+        self.stoesse = stoesse
         kam, lens, rot = vorschlag
         daten = bpy.data.cameras.new("kamera")
         self.o = bpy.data.objects.new("kamera", daten)
@@ -85,7 +90,22 @@ class Kamera:
             self.richtung = -blick
             self.ziel = Vector(kam) + blick * weit
 
-    def stellen(self, t):
+    def aktivieren(self):
+        bpy.context.scene.camera = self.o
+
+    def _stoss(self, sek):
+        """(Zoomfaktor, Wackeln) zur Zeit sek. Springt in 2 Bildern heran,
+        federt leicht zurueck und bleibt dann bis zum Schnitt naeher dran."""
+        zoom, wackeln = 1.0, 0.0
+        for s in self.stoesse:
+            d = sek - s
+            if d < 0:
+                continue
+            zoom *= 1.0 - 0.24 * min(1.0, d / 0.07) * (1.0 - 0.25 * min(1.0, d / 0.35))
+            wackeln = max(wackeln, math.exp(-d * 7.0))
+        return zoom, wackeln
+
+    def stellen(self, t, sek=0.0):
         t = _weich(min(1.0, max(0.0, t)))
         def lauf(p, s=self.staerke):
             mitte = (p[0] + p[1]) / 2
@@ -93,14 +113,18 @@ class Kamera:
         d, seite, hoch = self.fahrt
         if self.a.get("folgen"):
             self.ziel = _punkt(self.a["ziel"])
+        zoom, wackeln = self._stoss(sek)
+        zoom *= self.a.get("naeher", 1.0)
+        hoehe = self.hoehe * zoom
         dreh = (-self.richtung).to_track_quat('-Z', 'Y')
         rechts, oben = dreh @ Vector((1, 0, 0)), dreh @ Vector((0, 1, 0))
-        abstand = self.hoehe / 2 / self.tan * lauf(d)
+        abstand = hoehe / 2 / self.tan * lauf(d)
         # Mit Ziel sitzt das Gesicht etwas ueber der Mitte, darunter ist Platz
         # fuer die Untertitel.
         tief = self.a.get("tief", 0.10 if self.a.get("ziel") is not None else 0.0)
-        mitte = (self.ziel + rechts * (lauf(seite) + self.a.get("seite", 0)) * self.hoehe
-                 + oben * (lauf(hoch) - tief) * self.hoehe)
+        mitte = (self.ziel + rechts * (lauf(seite) + self.a.get("seite", 0)
+                                         + 0.022 * wackeln * math.sin(sek * 71)) * hoehe
+                 + oben * (lauf(hoch) - tief + 0.022 * wackeln * math.cos(sek * 57)) * hoehe)
         self.o.location = mitte + self.richtung * abstand
         self.o.rotation_mode = 'QUATERNION'
         self.o.rotation_quaternion = dreh
