@@ -255,6 +255,20 @@ def gesicht(kopf, ausdruck="neutral", blick=(0.0, 0.0), traene=False,
     return teile
 
 
+def sonnenbrille(f):
+    """Schwarze Sonnenbrille, haengt am Kopf. Gibt die Teile zurueck."""
+    y = -0.68 - 0.07
+    c = (0.03, 0.03, 0.05, 1)
+    t = [klotz("brille", (sx * 0.36, y, 0.02), (0.30, 0.035, 0.20), c, bevel=0.05,
+               eltern=f.kopf) for sx in (-1, 1)]
+    t.append(klotz("brille", (0, y, 0.13), (0.74, 0.035, 0.05), c, bevel=0.02, eltern=f.kopf))
+    for sx in (-1, 1):
+        t.append(klotz("buegel", (sx * 0.83, -0.32, 0.13), (0.03, 0.42, 0.05), c,
+                       bevel=0.01, eltern=f.kopf))
+    f.teile.extend(t)
+    return t
+
+
 # ------------------------------------------------------------------- Haare
 def haare(kopf, stil="kurz", farbe="braun", kopf_b=0.78, kopf_t=0.68, kopf_h=0.65):
     """Haare als Kappe, die den Kopf UMSCHLIESST.
@@ -308,6 +322,9 @@ def haare(kopf, stil="kurz", farbe="braun", kopf_b=0.78, kopf_t=0.68, kopf_h=0.6
 
 
 # ------------------------------------------------------------------ Figur
+ALLE = {}        # Name -> Figur der laufenden Szene, zum Sprechenlassen
+
+
 class Figur(tuple):
     """Ergebnis von figur(). Laesst sich weiter als (wurzel, kopf, teile)
     auspacken, hat aber zusaetzlich die Gelenke fuer bewegung.py:
@@ -419,7 +436,8 @@ def figur(name="figur", pos=(0, 0, 0), drehung=0.0, haut="hell",
     teile += ges
     _AN_FIGUR = False
     art = lambda n: [o for o in ges if o.name.split(".")[0] in n]
-    return Figur(wurzel, kopf, teile, schultern=schultern, ellenbogen=ellen,
+    ALLE[name] = Figur(wurzel, kopf, teile, schultern=schultern, ellenbogen=ellen,
                  hueften=hueften, augen=art(("auge_w", "pupille")),
                  mund=art(("mund",)), innen=art(("zahn", "zunge")),
                  pupillen=art(("pupille",)))
+    return ALLE[name]

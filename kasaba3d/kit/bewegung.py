@@ -69,6 +69,28 @@ def reden(f, t, laut=1.0, hz=3.1):
     f.kopf.rotation_euler.x += 0.07 * laut * welle(t, hz * 0.5, 0.4)
 
 
+def sprechen(f, t, zeiten):
+    """Mund nach echten Sprechzeiten, zeiten ist eine Liste (ab, bis) in
+    Szenensekunden, am besten ein Eintrag je Wort. Ausserhalb ist der Mund
+    zu, egal was die Szene vorher mit ihm gemacht hat."""
+    offen = 0.0
+    for ab, bis in zeiten:
+        if ab - 0.04 <= t <= bis + 0.05:
+            # Ein Wort ist mindestens einmal auf und zu, lange Woerter oefter
+            n = max(1, round((bis - ab) / 0.17))
+            x = min(1.0, max(0.0, (t - ab) / max(0.05, bis - ab)))
+            offen = 0.25 + 0.75 * abs(math.sin(x * n * math.pi))
+            break
+    for o in f.mund:
+        halb = max(v.co.z for v in o.data.vertices)
+        _, _, ruhe = f.grund[o.name]
+        # Kleine Muender gehen weit auf, das Grinsen klappt nur etwas nach
+        o.scale.z = ruhe.z * misch(1.0, max(1.35, 0.15 / halb), offen)
+        o.scale.x = ruhe.x * misch(1.0, 0.85, offen)
+    f.kopf.rotation_euler.x += 0.06 * offen
+    f.kopf.location.z += 0.03 * offen
+
+
 def kopf_drehen(f, seite=0.0, neigen=0.0):
     """seite in Radiant um die Hochachse, neigen positiv heisst nach oben."""
     f.kopf.rotation_euler.z += seite
@@ -164,7 +186,8 @@ def bruellen(f, t, w=1.0):
     z = 1.0 + 0.18 * welle(t, 9.0)
     for o in f.mund:
         halb = max(v.co.z for v in o.data.vertices)
-        o.scale.z *= misch(1.0, 0.17 / halb * z, w)
+        # Fester Zielwert, nicht malnehmen: reden() hat vielleicht schon gestreckt
+        o.scale.z = misch(o.scale.z, 0.13 / halb * z, w)
         o.scale.x *= misch(1.0, 1.35, w)
     f.kopf.rotation_euler.y += 0.05 * w * welle(t, 8.3)
     f.kopf.location.z += 0.03 * w * welle(t, 11.0)
@@ -207,6 +230,23 @@ def tanzen(f, t, hz=1.9, w=1.0):
         arm(f, i, (0.8, -0.25, 0.75 * hoch), (0.45, -0.45, 0.9 * hoch), w)
         f.hueften[i].rotation_euler.y += -0.22 * seite * w
         f.hueften[i].rotation_euler.x -= 0.5 * max(0.0, hoch) * w
+
+
+def strecken(f, a):
+    """Ausgiebig recken, a laeuft 0 bis 1. Arme hoch, lang machen, dann den
+    Ruecken nach beiden Seiten knacken lassen, bei 0.55 und bei 0.75."""
+    w = weich(a, 0.0, 0.18) * (1 - weich(a, 0.86, 1.0))
+    for i in (0, 1):
+        arm(f, i, (0.30, -0.05, 1.0), (-0.15, 0.0, 1.0), w)
+    f.wurzel.scale.z *= 1 + 0.14 * weich(a, 0.1, 0.35) * w
+    knack = weich(a, 0.50, 0.55) - 2 * weich(a, 0.70, 0.75) + weich(a, 0.88, 0.98)
+    f.wurzel.rotation_euler.y += 0.30 * knack
+    f.kopf.rotation_euler.y += 0.35 * knack
+
+
+def hand_auf(f, t, w=1.0, i=1):
+    """Hand aufhalten und ungeduldig wippen."""
+    arm(f, i, (0.35, -0.8, -0.45), (0.25, -1.0, 0.10 + 0.10 * welle(t, 1.7)), w)
 
 
 def umfallen(f, a, hinten=True):
