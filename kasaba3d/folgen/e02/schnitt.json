@@ -60,6 +60,6 @@
   {"ab": "Everybody stopped", "set": "kueche", "optionen": {"aktion": "abschied"}, "marke": {"name": "blick", "wort": "Everybody"}, "kameras": [{"ziel": "goose", "groesse": "halbnah", "fahrt": "rein", "folgen": true}, {"ziel": "goose", "groesse": "nah", "fahrt": "rein", "folgen": true}], "takt": 1.6},
   {"ab": "You never say", "set": "stadt", "kameras": [{"fahrt": "rein"}]},
   {"ab": "Who said that", "set": "gusfenster", "optionen": {"aktion": "aufreissen"}, "marke": {"name": "auf", "wort": "Who said"}, "kameras": [{"ziel": "gus", "groesse": "halbnah", "fahrt": "rein", "folgen": true}], "stoss": ["that"]},
-  {"ab": "What would you", "set": "streit", "optionen": {"gegner": "gans"}, "takt": 1.6, "kamera": {"fahrt": "rein"}}
+  {"ab": "What would you", "set": "streit", "optionen": {"gegner": "gans"}, "takt": 9, "kamera": {"fahrt": "rein", "staerke": 0.6}, "marke": {"name": "prall", "wort": "serve the goose", "versatz": 0.95}}
  ]
 }

@@ -1204,8 +1204,8 @@ def streit(gegner="haendler"):
                 f.schnabel(ran)
             else:
                 B.leben(f, t, ph)
-            f.wurzel.location.x -= sx * 0.95 * ran
-            f.wurzel.rotation_euler.x += 0.28 * ran
+            f.wurzel.location.x -= sx * 0.35 * ran      # mehr, und die Koepfe stecken ineinander
+            f.wurzel.rotation_euler.x += 0.10 * ran
             f.wurzel.location.z += 0.5 * math.sin(ran * math.pi)
         # Abwechselnd bruellen: erst Gus, dann der Haendler, dann beide
         g = 1 - B.weich(t, 1.1, 1.3) + B.weich(t, 1.9, 2.1)
