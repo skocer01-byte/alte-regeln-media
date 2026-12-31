@@ -1,18 +1,20 @@
 # Gus in Folge 5
 
 ## Sein Strang
-Gus bekommt ständig Post für Sam. Der Briefträger findet, das sei ein guter Durchschnittswert.
+Gus bekommt eine Tasse mit dem falschen Namen und will sie umtauschen.
+Die Erzählstimme erwähnt ihn nie. Er brüllt höchstens eine Zeile.
 
 ## Seine Auftritte
-| Beat | Wo | Was er tut |
+| Ab | Wo | Was er tut |
 |---|---|---|
-| 2 | vor der Schule | pointing auf einen Brief, auf dem SAM steht |
-| 2, Brunnen | `gasse` | stomping, lässt Eimer und Seil im Brunnen hängen und geht schimpfend weg |
-| 5 | erleuchtetes Fenster | arms_crossed, Stapel Briefe hinter sich |
-| Schluss | Bäckerei | Keilerei mit dem Briefträger, Briefe fliegen |
+| "When one mom" | `gasse` | bekommt ein Paket |
+| "The next morning, there was a" | `gasse`, hinten | wirft die Tasse über den Zaun |
+| "In nineteen" | `laden`, an der Theke | will sein Geld zurück |
+| "My name is Gus" | `gasse` | brüllt die Zeile |
+| "Your name is" | `streit` | Keilerei mit dem Postboten |
 
 ## Sein Eingriff in die Haupthandlung
-Ein Gegenstand: das Seil. Daran kommt am Morgen jemand herauf.
+Ein Gegenstand: die Tasse. Seine weggeworfene ist die erste, die bei der Tante vor der Tür liegt.
 
 ## Was NICHT passiert
-Er rettet niemanden und ist nicht dabei. Er war nur zu wütend, um das Seil wieder hochzuziehen.
+Er kennt das Baby nicht und weiß nicht, was er ausgelöst hat.
