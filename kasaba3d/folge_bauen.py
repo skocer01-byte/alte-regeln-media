@@ -70,6 +70,13 @@ def plan(folge):
         with open(os.path.join(ordner, "ton", "zeiten.json"), encoding="utf-8") as f:
             ton = json.load(f)
     woerter, dauer = ton["woerter"], ton["dauer"]
+    p = os.path.join(ordner, "ton.json")
+    sprecher = {}
+    if os.path.exists(p):
+        with open(p, encoding="utf-8") as f:
+            sprecher = json.load(f).get("sprecher", {})     # Zeilen ab 1
+    for w in woerter:
+        w["wer"] = sprecher.get(str(w["zeile"] + 1), "")
     liste, i = [], 0
     for n, e in enumerate(schnitt["einstellungen"]):
         i = suche(woerter, e["ab"], i)
@@ -157,8 +164,7 @@ def rendern(folge, nr, profil, ziel, proben):
     ordner, schnitt, liste, woerter, *_ = plan(folge)
     e = liste[nr - 1]
     sys.path.insert(0, ordner)
-    import bpy, sets, rendern as R, kamera, licht, schnellbau
-    schnellbau.einschalten()
+    import bpy, sets, rendern as R, kamera, licht
     from zusammenfassen import zusammenfassen
     t0 = time.time()
     name, opt = e["set"], e.get("optionen", {})

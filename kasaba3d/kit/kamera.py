@@ -119,7 +119,8 @@ class Kamera:
             self.ziel = _punkt(self.a["ziel"])
         zoom, wackeln = self._stoss(sek)
         zoom *= self.a.get("naeher", 1.0)
-        hoehe = self.hoehe * zoom
+        # Nie enger als ein Gesicht, sonst fuellt eine Wange das ganze Bild
+        hoehe = max(self.hoehe * zoom, min(self.hoehe, 2.9))
         dreh = (-self.richtung).to_track_quat('-Z', 'Y')
         rechts, oben = dreh @ Vector((1, 0, 0)), dreh @ Vector((0, 1, 0))
         abstand = hoehe / 2 / self.tan * lauf(d)
