@@ -200,6 +200,13 @@ def rendern(folge, nr, profil, ziel, proben):
     def szenenzeit(i):
         return max(0.0, versatz + (i / fps - e["start"]) * tempo)
 
+    # Mundbewegung: jedes gesprochene Wort in Szenensekunden
+    sprechzeiten = {}
+    for w in woerter:
+        if w["wer"] and e["start"] - 0.1 <= w["start"] < e["ende"]:
+            sprechzeiten.setdefault(w["wer"], []).append(
+                tuple(max(0.0, versatz + (x - e["start"]) * tempo) for x in (w["start"], w["ende"])))
+    s.sprechzeiten = sprechzeiten
     bilder = list(range(a, z))
     if posieren:
         posieren(szenenzeit(a))

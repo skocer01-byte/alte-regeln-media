@@ -19,7 +19,7 @@ def setzen(sc, belichtung=0.0, fuell=1.0, hinter_kamera=None):
     # und keine Flaeche: die waere in Nahaufnahmen viel heller als in Totalen.
     if fuell and hinter_kamera is not None:
         d = bpy.data.lights.new("fuelllicht", 'SUN')
-        d.energy, d.color, d.use_shadow = 0.5 * fuell, (1.0, 0.90, 0.80), False
+        d.energy, d.color, d.use_shadow = 0.25 * fuell, (1.0, 0.90, 0.80), False
         o = bpy.data.objects.new("fuelllicht", d)
         sc.collection.objects.link(o)
         o.parent = hinter_kamera

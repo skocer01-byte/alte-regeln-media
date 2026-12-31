@@ -17,7 +17,7 @@ Daraus folgt NICHT, dass die Sets zu aufwendig sind. Workbench rechnet
 Schatten auf der CPU. EEVEE rastert sie auf der Grafikkarte, deshalb laeuft
 der Endrender auf Selims Rechner und hier nur die Vorschau.
 """
-import bpy, os
+import bpy
 
 
 def vorschau(sc, x=720, y=1280, schatten=True, aa='8'):
@@ -74,14 +74,8 @@ def final(sc, x=1080, y=1920, samples=48):
             setattr(ee, attr, wert)
     sc.render.resolution_x, sc.render.resolution_y = x, y
     sc.render.film_transparent = False
-    # Die Namen der Looks wechseln zwischen Blender-Versionen, ein falscher
-    # bricht den Render ab. Also der Reihe nach probieren.
-    for look in (os.environ.get('LOOK', 'AgX - Punchy'), 'AgX - Medium High Contrast', 'None'):
-        try:
-            sc.view_settings.look = look
-            break
-        except TypeError:
-            continue
+    # Standard statt AgX: AgX nimmt den Farben die Kraft
+    sc.view_settings.view_transform = 'Standard'
     return sc
 
 
