@@ -6,7 +6,7 @@ Blender als Python-Modul. Nachfolger der 2D-Vektorpipeline unter
 
 ## Für eine neue Sitzung: was zuerst zu tun ist
 
-    pip install --break-system-packages bpy edge-tts mido numpy
+    pip install --break-system-packages bpy edge-tts mido numpy pocketsphinx
     apt-get install -y fluidsynth fluid-soundfont-gm
 
 `bpy` ist Blender als Python-Modul, hier getestet mit 5.3.1. `edge-tts` ist

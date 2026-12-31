@@ -1,0 +1,15 @@
+{
+  "erzaehler": {"dienst": "aufnahme", "woher": "ElevenLabs, eleven_v4, Selims Stimme Aivoice", "voice_id": "zLaJWcmJCcG1LgHsUkbl",
+                "ersatz": {"stimme": "en-US-AndrewMultilingualNeural", "tempo": "+14%"}},
+  "kevin":     {"stimme": "en-US-BrianMultilingualNeural", "tempo": "-6%", "tonhoehe": "-18Hz", "filter": "aecho=0.9:0.6:22:0.25"},
+  "gus":       {"stimme": "en-US-RogerNeural", "tempo": "+12%", "tonhoehe": "+12Hz", "laut": 2.5, "filter": "volume=16dB,asoftclip=type=tanh,highpass=f=180"},
+  "sister":    {"stimme": "en-US-AnaNeural", "tempo": "+6%"},
+  "mom":       {"stimme": "en-US-EmmaMultilingualNeural", "tempo": "+6%"},
+  "dad":       {"stimme": "en-US-GuyNeural", "tempo": "-2%", "tonhoehe": "-6Hz"},
+  "grandma":   {"stimme": "en-US-MichelleNeural", "tempo": "-14%", "tonhoehe": "+14Hz", "filter": "tremolo=f=6:d=0.25"},
+  "grandpa":   {"stimme": "en-US-EricNeural", "tempo": "-16%", "tonhoehe": "-14Hz", "filter": "tremolo=f=5:d=0.3"},
+  "goose":     {"stimme": "en-GB-HollieNeural", "tempo": "-4%", "tonhoehe": "+20Hz"},
+  "monday":    {"stimme": "en-US-SteffanNeural", "tempo": "+16%", "tonhoehe": "+16Hz"},
+  "teacher":   {"stimme": "en-US-AriaNeural", "tempo": "+0%"},
+  "chair":     {"stimme": "en-GB-OliverNeural", "tempo": "-10%", "tonhoehe": "-12Hz"}
+}
