@@ -29,7 +29,8 @@ Kommentare sagen.
 
 ## Sprecher
 Stehen je Folge in `ton.json` unter `sprecher`, Zeilennummern ab 1. Ohne
-Eintrag spricht der Erzähler. Eine Zeile hat genau einen Sprecher.
+Eintrag spricht der Erzähler. Eine Zeile hat genau einen Sprecher. Erlaubt sind
+nur die Namen aus `ton/stimmen.json`.
 
 | Figur | Art |
 |---|---|
@@ -38,7 +39,7 @@ Eintrag spricht der Erzähler. Eine Zeile hat genau einen Sprecher.
 | goose | vornehm, passiv aggressiv |
 | monday | gut gelaunter Büromensch |
 | dad | sehr höflich |
-| grandma, grandpa, aunt, sister, teacher, baby, chair | je eine kurze Zeile |
+| grandma, grandpa, sister, mom, teacher, chair | je eine kurze Zeile. In Folge 5 spricht mom die Tante und chair das Baby (tiefe Butlerstimme, das ist der Witz) |
 
 ## Festes Aussehen
 | Figur | Aussehen |

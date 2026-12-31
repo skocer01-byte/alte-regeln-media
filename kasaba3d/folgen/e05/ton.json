@@ -1,7 +1,4 @@
 {
-  "stimme": "en-US-ChristopherNeural",
-  "tempo": "-4%",
-  "tonhoehe": "-2Hz",
   "beats": [
     1,
     2,
@@ -25,14 +22,17 @@
     "29": 0.6
   },
   "musik": {
-    "grundton": "D",
-    "tempo": 96,
-    "thema": 0
+    "grundton": "A",
+    "tempo": 152,
+    "thema": 1
   },
   "sprecher": {
     "3": "teacher",
-    "8": "aunt",
-    "14": "baby",
+    "8": "mom",
+    "14": "chair",
     "26": "gus"
-  }
+  },
+  "musik_stopp": [
+    14
+  ]
 }
