@@ -105,7 +105,7 @@ def main():
         sys.exit(f"Skript hat {woerter} Woerter, erlaubt sind 180 bis 280.")
     beat_von = [sum(i + 1 >= s for s in starts) for i in range(len(zeilen))]
 
-    stimme, saetze = S.spur(zeilen, beat_von, cfg, attrappe if arg.probe else S.sprechen)
+    stimme, saetze = S.spur(zeilen, beat_von, cfg, attrappe if arg.probe else S.vorab(zeilen, cfg))
     dauer = len(stimme) / RATE
     # Ein Beat beginnt mit seiner ersten Silbe, der erste bei 0, der letzte endet mit der Spur.
     erste = [next(s["start"] for s in saetze if s["beat"] == b) for b in range(1, 8)]
@@ -118,7 +118,7 @@ def main():
     with tempfile.TemporaryDirectory() as tmp:
         musik = M.komponieren(beats, dauer, cfg.get("musik", {}), tmp)
     # Platz fuer die Stimme: Bass begrenzen, Sprachbereich leicht ausduennen
-    musik = filtern(musik, "highpass=f=45,equalizer=f=2200:t=q:w=0.9:g=-4")
+    musik = filtern(musik, "highpass=f=60,bass=g=-4:f=150,equalizer=f=2200:t=q:w=0.9:g=-4")
     stereo = np.repeat(stimme[:, None], 2, axis=1)
     stereo *= db(-16 - lautheit(stereo)[0])
     maske = redemaske(saetze, len(stimme))
@@ -126,7 +126,7 @@ def main():
     musik = ducken(musik, saetze)
 
     g = db(ZIEL - lautheit(stereo + musik)[0])
-    mix = filtern((stereo + musik) * g, "alimiter=limit=0.80:attack=4:release=60:level=false:latency=true")
+    mix = filtern((stereo + musik) * g, "alimiter=limit=0.74:attack=4:release=60:level=false:latency=true")
     stereo, musik = stereo * g, musik * g
 
     ziel = arg.probe or os.path.join(ordner, "ton")

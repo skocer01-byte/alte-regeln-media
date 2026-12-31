@@ -40,8 +40,17 @@ async def _sprechen(text, cfg):
     return dekodieren(audio), marken
 
 
-def sprechen(text, cfg):
-    return asyncio.run(_sprechen(text, cfg))
+def vorab(zeilen, cfg):
+    """Alle Zeilen holen, vier zugleich. Gibt einen Sprecher fuer spur() zurueck."""
+    async def alle():
+        tor = asyncio.Semaphore(4)
+
+        async def eine(z):
+            async with tor:
+                return await _sprechen(z, cfg)
+        return await asyncio.gather(*(eine(z) for z in zeilen))
+    fertig = dict(zip(zeilen, asyncio.run(alle())))
+    return lambda text, _cfg: fertig[text]
 
 
 def _glatt(s):
@@ -81,14 +90,16 @@ def beschneiden(ton, woerter):
     n = min(len(ton) // 2, int(0.01 * RATE))
     ton[:n] *= np.linspace(0, 1, n)
     ton[-n:] *= np.linspace(1, 0, n)
-    v, ende = a / RATE, len(ton) / RATE
+    # Die Marken von edge-tts liegen rund 0,1 s vor dem hoerbaren Ton. Darum wird
+    # das erste Wort auf den gemessenen Einsatz gelegt, der Rest zieht mit.
+    v, ende = woerter[0]["start"] - (laut[0] - a) / RATE, len(ton) / RATE
     for w in woerter:
         w["start"] = min(max(0.0, w["start"] - v), ende)
         w["ende"] = min(max(0.0, w["ende"] - v), ende)
     return ton, woerter
 
 
-def spur(zeilen, beat_von, cfg, sprecher=sprechen):
+def spur(zeilen, beat_von, cfg, sprecher):
     """Alle Zeilen sprechen und mit Pausen aneinanderlegen."""
     teile = [np.zeros(int(0.15 * RATE))]
     t, saetze = len(teile[0]), []

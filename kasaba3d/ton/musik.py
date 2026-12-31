@@ -44,12 +44,26 @@ class Noten:
 
     def spiel(self, wer, note, t, d, v):
         k = KANAELE[wer][0]
-        self.ev.append((max(0, t), 1, mido.Message("note_on", channel=k, note=note, velocity=int(v))))
-        self.ev.append((max(0, t) + d, 0, mido.Message("note_off", channel=k, note=note)))
+        self.ev.append((max(0, t), d, k, note, int(v)))
 
     def akkord(self, wer, s, okt, t, d, v):
         for i in (0, 2, 4):
             self.spiel(wer, self.stufe(s + i, okt, s == 4), t, d, v)
+
+    def _meldungen(self):
+        """Noten als MIDI-Meldungen. Klingt derselbe Ton noch, wenn er neu
+        angeschlagen wird, endet der alte vorher. Sonst schaltet sein
+        verspaetetes note_off den neuen Ton stumm."""
+        je_ton = {}
+        for t, d, k, note, v in sorted(self.ev):
+            je_ton.setdefault((k, note), []).append([t, t + d, v])
+        for (k, note), liste in je_ton.items():
+            for i, (a, b, v) in enumerate(liste):
+                if i + 1 < len(liste):
+                    b = min(b, liste[i + 1][0] - 0.005)
+                if b > a:
+                    yield a, 1, mido.Message("note_on", channel=k, note=note, velocity=v)
+                    yield b, 0, mido.Message("note_off", channel=k, note=note)
 
     def schreiben(self, pfad):
         m = mido.MidiFile(ticks_per_beat=960)
@@ -62,7 +76,7 @@ class Noten:
         for (k, _), pan in zip(KANAELE.values(), (74, 54, 64, 64, 44, 58, 64, 84, 50, 64)):
             spur.append(mido.Message("control_change", channel=k, control=10, value=pan))
         jetzt = 0
-        for t, _, msg in sorted(self.ev, key=lambda e: (e[0], e[1])):
+        for t, _, msg in sorted(self._meldungen(), key=lambda e: (e[0], e[1])):
             tick = round(t * 960)
             spur.append(msg.copy(time=tick - jetzt))
             jetzt = tick
@@ -106,8 +120,8 @@ def _abschnitt(n, beat, a, b, takt, thema):
                 n.spiel("pauke", n.stufe(0, 2), a, 2.5, 112)
                 for x in (0, 7, 6):
                     n.spiel("klavier", n.stufe(x, 1), a, 5, 96)
-                n.spiel("bass", n.stufe(0, 1), a, b - a, 70)
-                n.spiel("zittern", n.stufe(4, 4), a, b - a, 34)
+                n.spiel("bass", n.stufe(0, 1), a, min(4, b - a), 58)
+                n.spiel("zittern", n.stufe(4, 4), a, b - a, 40)
                 n.spiel("zittern", n.stufe(5, 4), a + (b - a) / 2, (b - a) / 2, 42)
             n.spiel("pauke", n.stufe(0, 2), t + (T * .5 if i == 0 else 0), .4, 58)
             n.spiel("pauke", n.stufe(0, 2), t + (T * .5 if i == 0 else 0) + .28, .4, 42)
