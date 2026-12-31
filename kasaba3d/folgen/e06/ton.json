@@ -1,7 +1,4 @@
 {
-  "stimme": "en-US-ChristopherNeural",
-  "tempo": "-4%",
-  "tonhoehe": "-2Hz",
   "beats": [
     1,
     2,
@@ -24,13 +21,16 @@
     "28": 0.6
   },
   "musik": {
-    "grundton": "D",
-    "tempo": 96,
-    "thema": 0
+    "grundton": "Bb",
+    "tempo": 144,
+    "thema": 2
   },
   "sprecher": {
     "4": "gus",
     "8": "grandma",
     "25": "kevin"
-  }
+  },
+  "musik_stopp": [
+    10
+  ]
 }
