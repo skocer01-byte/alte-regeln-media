@@ -1,0 +1,8 @@
+{
+  "stimme": "en-US-ChristopherNeural",
+  "tempo": "-4%",
+  "tonhoehe": "-2Hz",
+  "beats": [1, 2, 8, 12, 18, 22, 28],
+  "pausen_nach": {"10": 0.7, "11": 1.5, "12": 0.9, "15": 1.0, "16": 0.8, "27": 0.9},
+  "musik": {"grundton": "A", "tempo": 88, "thema": 2}
+}
