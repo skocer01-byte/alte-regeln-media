@@ -19,7 +19,7 @@ Jede Einstellung gilt ab dem Satz mit diesen Worten bis zur nächsten.
 
 | Ab | Szene | Bild |
 |---|---|---|
-| "In this town" | `klassenzimmer` | alle Kinder drehen den Kopf gleichzeitig |
+| "There are thirty" | `klassenzimmer` | alle Kinder drehen den Kopf gleichzeitig |
 | "Boys. Girls" | `klassenzimmer` | Zwillinge nah |
 | "Sam?" | `klassenzimmer` | Lehrerin, dann dreißig offene Münder |
 | "When one mom" | `gasse`, hell | Kinderherde rennt hinterher |

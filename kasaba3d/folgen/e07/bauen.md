@@ -19,7 +19,7 @@ Jede Einstellung gilt ab dem Satz mit diesen Worten bis zur nächsten.
 
 | Ab | Szene | Bild |
 |---|---|---|
-| "In this town" | `schlafzimmer`, Tür von außen | Hand klopft, sehr ernst |
+| "My bedroom moved" | `feld` | leere Wiese mit Türrahmen, Oma daneben. Bei "Here" klopft eine Hand an die Tür, sehr ernst |
 | "Closets" | `kueche` | Schranktür, dann Zimmertür |
 | "You will hear" | `schlafzimmer`, Tür von außen | Tür wackelt, Rumpeln |
 | "And you always" | `schlafzimmer` | Sandwich auf der Kommode |

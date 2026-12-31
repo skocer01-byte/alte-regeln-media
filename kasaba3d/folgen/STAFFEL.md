@@ -3,6 +3,9 @@
 Die Stadt heißt Hush, der Kanal Rules of Hush. Ton: lustig, absurd, brainrot.
 Der Erzähler erzählt völligen Unsinn todernst, das ist der Witz. Kein Grusel.
 
+Folge 1 bis 4 beginnen mit "In this town", ab Folge 5 zieht jeweils der
+absurdeste Satz, die Regel folgt direkt danach.
+
 Jede Folge steht für sich. Der Haken ist immer die Regel der nächsten Folge.
 
 | Folge | Regel | Wer bricht sie | Was dahintersteckt | Schlupfloch |
