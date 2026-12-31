@@ -287,11 +287,12 @@ def rathaus(aktion="bestellung"):
             m.wurzel.scale.z *= 1 + 0.015 * B.welle(t, 0.5)
         tasten[7].location.z = 2.05 - 0.05 * max(k, B.weich(t, NULL - 0.06, NULL) - B.weich(t, NULL + 0.06, NULL + 0.12))
         # Stellen: erst "1", dann "10", ab dem Kopf laufen sie
-        n = 1 if t < NULL else 2 if t < KOPF else min(8, 3 + int((t - KOPF) / 0.16))
-        eins.hide_render = eins.hide_viewport = False
+        n = 1 if t < NULL else 2 if t < KOPF else min(7, 3 + int((t - KOPF) / 0.16))
+        voll = n == 7            # beim Einrasten steht da 4000000, wie im Skript
+        eins.hide_render = eins.hide_viewport = voll
         eins.location.x = 0.3 - (n - 1) * 0.24
         for i, o in enumerate(ziffern):
-            o.hide_render = o.hide_viewport = i == 0 or i >= n
+            o.hide_render = o.hide_viewport = (i == 0 and not voll) or i >= n
             o.location.x = 0.3 + (i - (n - 1) / 2) * 0.48
         gus.zuruecksetzen()
         B.leben(gus, t, 1.2)
