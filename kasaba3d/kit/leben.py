@@ -59,6 +59,9 @@ def fliesenboden(breite, tiefe, a=(0.78, 0.74, 0.68, 1), b=(0.42, 0.38, 0.36, 1)
     nx = int(breite * 2 / kachel) + 1
     y0 = -tiefe * 0.25 if vorn is None else vorn
     ny = int((tiefe * 1.65 - y0) / kachel) + 1
+    # Dunkler Grund, sonst leuchtet das Umgebungslicht durch die mittlere Fuge
+    t.append(klotz("grund", (0, y0 + ny * kachel / 2, -0.30), (breite, ny * kachel / 2, 0.04),
+                   tuple(z * 0.45 for z in b[:3]) + (1,), bevel=0))
     for ix in range(nx):
         for iy in range(ny):
             x = -breite + kachel * (ix + 0.5)

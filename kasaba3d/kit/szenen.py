@@ -25,7 +25,8 @@ KARTON = (0.84, 0.64, 0.34, 1)
 
 
 # Sprecher aus ton.json -> Name der Figur
-SPRECHER = {"sister": "schwester", "shopkeeper": "haendler", "dad": "papa"}
+SPRECHER = {"sister": "schwester", "shopkeeper": "haendler", "dad": "papa", "grandpa": "opa", "grandma": "oma",
+            "teacher": "lehrerin", "aunt": "tante", "chair": "stuhl"}
 
 
 class Szene(tuple):
