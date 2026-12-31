@@ -12,6 +12,8 @@ _SEITEN = [(0, 1, 3, 2), (2, 3, 7, 6), (6, 7, 5, 4), (4, 5, 1, 0), (2, 6, 4, 0),
 
 def einschalten():
     import figur
+    if hasattr(figur, "_ECKEN"):
+        return          # figur.klotz baut inzwischen selbst ohne bpy.ops
     alt = figur.klotz
 
     def klotz(name, loc, scale, farbe, bevel=0.035, seg=3, eltern=None, rot=None):

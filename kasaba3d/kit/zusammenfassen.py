@@ -35,6 +35,7 @@ def zusammenfassen(sc, zeiten, posieren=None):
     dg = bpy.context.evaluated_depsgraph_get()
     gruppe = [o for o in netze if o in ruhig and not o.hide_render
               and not o.data.shape_keys
+              and o.visible_shadow        # Birnen: das Licht sitzt darin, siehe raum.py
               and all(m.type in {'BEVEL', 'SOLIDIFY', 'MIRROR', 'SUBSURF'} for m in o.modifiers)]
     if len(gruppe) < 2:
         return len(netze)

@@ -19,6 +19,7 @@ HIER = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HIER)
 import bpy, sets                                      # sets setzt den kit-Pfad
 import rendern
+from zusammenfassen import zusammenfassen
 
 
 def kamera(sc, szene):
@@ -87,6 +88,8 @@ def main():
             else:
                 zeiten = a.zeiten or [szene.dauer * i / max(1, a.anzahl - 1)
                                       for i in range(a.anzahl)]
+            if a.licht or a.clip:
+                zusammenfassen(sc, zeiten, szene.posieren)
             for i, t in enumerate(zeiten):
                 bild(sc, szene, t, os.path.join(tmp, "%04d.png" % i))
             muster = os.path.join(tmp, "%04d.png")

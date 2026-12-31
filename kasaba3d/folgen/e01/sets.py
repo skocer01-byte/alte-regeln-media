@@ -428,7 +428,8 @@ def schatten():
                     bevel=0.03, eltern=schnur.parent)
     schnur.parent.location = (0.08, 3.0, 6.4)
     licht = Licht(lampe, ausser=[o for o in s.teile if o.type == 'MESH'])
-    licht.mondlicht((4.6, 0.5, 6.4), (0.4, 6.0, 1.6))
+    licht.mondlicht((4.6, 0.5, 6.4), (0.4, 6.0, 1.6), energie=110)
+    welt = bpy.context.scene.world.node_tree.nodes["Background"].inputs[1]
     M = dict(schalter=1.6, regen=2.6, aufstehen=3.6, augen=5.2, umdrehen=5.9)
 
     def posieren(t):
@@ -438,6 +439,7 @@ def schatten():
         if 0.10 < d < 0.17:
             w = 0.55
         licht.setzen(w)
+        welt.default_value = B.misch(0.45, 1.0, w)
         # Schwester
         kind.zuruecksetzen()
         B.leben(kind, t, 0.8, 1.0 if d < 0 else 0.5)
@@ -598,8 +600,9 @@ def stadt(dunkles_fenster=True, geht_aus=None):
                    tiefe=breit * 0.9, reihen=2 + (i % 2), seed=n,
                    dunkel=(DUNKLES[1],) if dunkles_fenster and geht_aus is None
                    and n == DUNKLES[0] else ())
-            if n == DUNKLES[0]:
+            if n == DUNKLES[0] and (dunkles_fenster or geht_aus is not None):
                 eins = next(o for o in teile if o.get("fenster") == DUNKLES[1])
+                eins.name = "dunkles_fenster"      # Ziel fuer die Kamera
                 quelle = teile[teile.index(eins) + 2] if geht_aus is not None else None
             n += 1
     for lx in (-9.0, 0.0, 9.0):
