@@ -33,6 +33,7 @@ YT = os.environ.get("HUSH_YT_API", "https://www.googleapis.com")
 YT_ZAHLEN = os.environ.get("HUSH_YT_ZAHLEN_API", "https://youtubeanalytics.googleapis.com")
 YT_LOGIN = os.environ.get("HUSH_YT_LOGIN", "https://oauth2.googleapis.com/token")
 IG = os.environ.get("HUSH_IG_API", "https://graph.instagram.com")
+FB = os.environ.get("HUSH_FB_API", "https://graph.facebook.com")
 IG_VERSION = os.environ.get("HUSH_IG_VERSION", "v26.0")
 WARTEN = float(os.environ.get("HUSH_WARTEN", "1"))  # nur Tests stellen das auf 0
 PLATTFORMEN = ("youtube", "instagram")
@@ -602,21 +603,44 @@ class Instagram:
     video_url = None  # aus --video-url, ersetzt den direkten Upload
 
     def __init__(self):
-        self.token, self.hinweis = ig_token()
-        ich = self.get("me", fields="user_id,username")
-        if "data" in ich:  # so zeigt es die Doku, in der Praxis kommt es auch ohne Liste
-            ich = ich["data"][0]
         soll = (os.environ.get("IG_NAME") or "rulesofhush").lower().lstrip("@")
+        if variable("IG_TOKEN").startswith("IG"):
+            self.basis = IG
+            self.token, self.hinweis = ig_token()
+            ich = self.get("me", fields="user_id,username")
+            if "data" in ich:  # so zeigt es die Doku, in der Praxis kommt es auch ohne Liste
+                ich = ich["data"][0]
+        else:
+            self.basis = FB
+            self.token, self.hinweis = variable("IG_TOKEN"), None
+            ich = self.unified_konto(soll)
         if ich["username"].lower() != soll:
             raise Fehler("Falsches Instagram-Konto: angemeldet ist @%s, erwartet @%s" % (ich["username"], soll))
         self.id, self.handle = str(ich["user_id"]), ich["username"].lower()
 
+    def unified_konto(self, soll):
+        """Neue Meta-Apps kennen nur noch Unified Login. Der Token gehoert dort einem
+        Systemnutzer, /me ist also nicht das Instagram-Konto."""
+        konten = self.get("me/assigned_instagram_accounts", fields="id,username", limit=100).get("data", [])
+        if not konten:
+            raise Fehler("Der Instagram-Token gilt, aber ihm ist kein Konto zugewiesen. Im Meta Business-"
+                         "Portfolio @%s dem Systemnutzer zuweisen und einen neuen Token erzeugen" % soll)
+        ich = next((k for k in konten if k.get("username", "").lower() == soll), konten[0])
+        try:
+            d = self.get("debug_token", input_token=self.token)["data"]
+            ende = d.get("expires_at") or 0  # 0 heisst: laeuft nie ab
+            if ende and ende - jetzt() < 14 * 86400:
+                self.hinweis = "Instagram-Token laeuft am %s ab, bitte neu erzeugen" % zeit(ende)[:10]
+        except (Fehler, KeyError, TypeError):
+            pass  # nur eine Vorwarnung
+        return {"user_id": ich["id"], "username": ich.get("username", "unbekannt")}
+
     def get(self, was, **p):
-        return lesen("%s/%s/%s?%s" % (IG, IG_VERSION, was, urlencode(dict(p, access_token=self.token))))
+        return lesen("%s/%s/%s?%s" % (self.basis, IG_VERSION, was, urlencode(dict(p, access_token=self.token))))
 
     def post(self, was, **p):
         """Jede Antwort muss eine id haben. Ohne ist offen, ob es geklappt hat."""
-        antwort = anfrage("POST", "%s/%s/%s" % (IG, IG_VERSION, was),
+        antwort = anfrage("POST", "%s/%s/%s" % (self.basis, IG_VERSION, was),
                           daten=urlencode(dict(p, access_token=self.token)).encode())[1]
         try:
             a = json.loads(antwort)

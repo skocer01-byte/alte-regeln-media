@@ -10,6 +10,7 @@ from urllib.parse import parse_qs, urlsplit
 
 HIER = os.path.dirname(os.path.abspath(__file__))
 TOKEN, NEU, TOKEN2 = "IGstartTOKEN111", "IGverlaengertTOKEN222", "IGandererTOKEN333"
+UNIFIED = "EAAunifiedTOKEN444"
 TEXTE = {"titel": "Rule 1", "beschreibung": "Never whistle at night. Größe & 100% + ☾",
          "hashtags": ["folklore", "#rules"], "ki_label": True}
 CAPTION = TEXTE["beschreibung"] + "\n\n#folklore #rules"
@@ -23,6 +24,8 @@ class Fake:
         self.container = {}       # id -> dict(status, p, daten)
         self.medien = {}          # id -> caption
         self.konto = "rulesofhush"
+        self.zugewiesen = None    # Konten beim Unified Login, None: nur self.konto
+        self.ende = 0             # expires_at von debug_token
         self.verlaengern = True
         self.publish = "ok"       # ok, verloren, abgelehnt, 403_aber_raus, kaputt
         self.upload = 200
@@ -68,8 +71,13 @@ class Handler(BaseHTTPRequestHandler):
                 return self.fehler(400, tok, "zu jung")
             return self.raus(200, {"access_token": NEU, "token_type": "bearer", "expires_in": 5183944})
         teile = u.path.strip("/").split("/")[1:]  # ohne Version
-        if tok not in (TOKEN, NEU, TOKEN2):
+        if tok not in (TOKEN, NEU, TOKEN2, UNIFIED):
             return self.fehler(401, tok)
+        if teile == ["me", "assigned_instagram_accounts"] and tok == UNIFIED:
+            namen = [f.konto] if f.zugewiesen is None else f.zugewiesen
+            return self.raus(200, {"data": [{"id": "777" if n == f.konto else "9", "username": n} for n in namen]})
+        if teile == ["debug_token"] and tok == UNIFIED:
+            return self.raus(200, {"data": {"expires_at": f.ende, "is_valid": True}})
         if teile == ["me"]:
             ich = {"user_id": "777", "username": f.konto}
             return self.raus(200, {"data": [ich]} if f.me_liste else ich)
@@ -113,7 +121,7 @@ class Handler(BaseHTTPRequestHandler):
         p = {k: v[0] for k, v in parse_qs(roh.decode()).items()}
         tok = p.pop("access_token", "")
         f.anfragen.append(("POST", u.path, p))
-        if tok not in (TOKEN, NEU, TOKEN2):
+        if tok not in (TOKEN, NEU, TOKEN2, UNIFIED):
             return self.fehler(401, tok)
         teile = u.path.strip("/").split("/")[1:]
         if teile == ["777", "media"]:
@@ -179,7 +187,7 @@ class InstagramTest(unittest.TestCase):
         self.env = {k: v for k, v in os.environ.items()
                     if not k.startswith(("HUSH_", "IG_", "YT_")) and k.lower() != "http_proxy"}
         self.env.update(HUSH_IG_API=self.server.basis, HUSH_IG_UPLOAD=self.server.basis + "/rupload/",
-                        HUSH_IG_VIDEO=self.server.basis, HUSH_YT_API="http://127.0.0.1:9",
+                        HUSH_FB_API=self.server.basis, HUSH_IG_VIDEO=self.server.basis, HUSH_YT_API="http://127.0.0.1:9",
                         HUSH_YT_LOGIN="http://127.0.0.1:9", HUSH_FERTIG=self.fertig,
                         HUSH_STAND=self.stand, HUSH_WARTEN="0", IG_TOKEN=TOKEN,
                         PYTHONDONTWRITEBYTECODE="1", no_proxy="127.0.0.1,localhost",
@@ -198,7 +206,7 @@ class InstagramTest(unittest.TestCase):
     def lauf(self, *args, code=0):
         r = subprocess.run([sys.executable, os.path.join(HIER, "posten.py"), *args],
                            env=self.env, capture_output=True, text=True, timeout=120)
-        for t in (TOKEN, NEU, TOKEN2):
+        for t in (TOKEN, NEU, TOKEN2, UNIFIED):
             self.assertNotIn(t, r.stdout + r.stderr)
         self.assertEqual(r.stderr, "")
         self.assertEqual(r.returncode, code, r.stdout)
@@ -448,6 +456,23 @@ class InstagramTest(unittest.TestCase):
         r = self.posten()
         self.assertEqual(r["status"], "gepostet")
         self.assertIn("Token", r["hinweis"])
+
+    def test_unified_login(self):
+        self.env["IG_TOKEN"] = UNIFIED
+        self.f.zugewiesen = ["ein_anderes", "rulesofhush"]
+        self.assertEqual(self.konto(), {"status": "ok", "konto": "@rulesofhush"})
+        r = self.posten("--video-url", self.server.basis + "/e01.mp4")
+        self.assertEqual((r["status"], r["link"]), ("gepostet", "https://ig/m1"))
+        self.assertFalse([p for _, p, _ in self.f.anfragen if "refresh" in p or p.endswith("/me")])
+        self.f.ende = int(time.time()) + 86400
+        self.assertIn("laeuft am", self.konto()["hinweis"])
+
+    def test_unified_login_falsches_oder_kein_konto(self):
+        self.env["IG_TOKEN"] = UNIFIED
+        for konten, text in (([], "kein Konto zugewiesen"), (["ein_anderes"], "ein_anderes")):
+            self.f.zugewiesen = konten
+            self.assertIn(text, self.posten(code=1)["fehler"])
+        self.assertFalse([1 for m, _, _ in self.f.anfragen if m == "POST"])
 
     def test_token_fehlt(self):
         del self.env["IG_TOKEN"]

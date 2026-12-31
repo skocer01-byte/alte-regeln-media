@@ -25,23 +25,38 @@ nach 7 Tagen ab. Hochladen darf ein ungeprüftes Projekt seit November 2026 auch
 
 ### 2. Meta (Instagram)
 
-1. In der Instagram-App @rulesofhush auf Creator oder Business stellen.
-2. Auf https://developers.facebook.com/apps eine App anlegen, Anwendungsfall
-   Instagram, mit Instagram Login.
-3. Alle nötigen Rechte hinzufügen: `instagram_business_basic`,
-   `instagram_business_content_publish`, `instagram_business_manage_comments`,
-   `instagram_business_manage_insights`.
-4. Unter "Generate access tokens" das Konto hinzufügen und einen Token erzeugen.
+Seit Ende Oktober 2026 bietet Meta neuen Apps nur noch **Unified Login** an
+([Quelle](https://developers.facebook.com/documentation/instagram-platform/instagram-api-with-unified-login/get-started)).
 
-Für das eigene Konto reicht Standard Access, eine App-Prüfung ist nicht nötig
+1. In der Instagram-App @rulesofhush auf Creator oder Business stellen.
+2. Auf https://developers.facebook.com/apps eine App mit dem Anwendungsfall
+   Instagram anlegen und ein Business-Portfolio verknüpfen.
+3. Im [Business-Portfolio](https://business.facebook.com/settings) unter Konten,
+   Instagram-Konten, @rulesofhush hinzufügen.
+4. In der App: Anwendungsfälle, Anpassen, **API setup with Unified login**. In
+   Schritt 1 eine Konfiguration anlegen: Token vom Typ Systemnutzer, Ablauf nie,
+   Rechte `instagram_basic`, `instagram_content_publish`,
+   `instagram_manage_comments`, `instagram_manage_insights`.
+5. In Schritt 2 @rulesofhush als Instagram Tester hinzufügen. Die Einladung auf
+   instagram.com annehmen: Einstellungen, Website-Berechtigungen, Apps und
+   Websites, Tester-Einladungen. Dann **Generate token** und sofort kopieren, er
+   wird nur einmal gezeigt.
+
+Klappt Schritt 5 nicht: im Business-Portfolio unter Nutzer, Systemnutzer einen
+anlegen, ihm die App und @rulesofhush zuweisen und dort den Token erzeugen.
+
+Fürs eigene Konto reicht Standard Access, eine App-Prüfung ist nicht nötig
 ([Quelle](https://developers.facebook.com/documentation/instagram-platform/overview)).
+Ältere Apps mit Instagram Login gehen weiterhin, das Tool erkennt den Token selbst.
 
 ### 3. Anmelden
 
 `Anmelden.bat` auf dem PC doppelklicken. Am Ende liegen die Zeilen mit den
 Zugängen in der Zwischenablage. Sie gehören in die Umgebungsvariablen der Claude
 Cloud Umgebung und gelten ab der nächsten neuen Sitzung. Dort muss außerdem der
-Host `graph.instagram.com` erlaubt sein. `rupload.facebook.com` braucht nur, wer
+Host `graph.facebook.com` erlaubt sein, bei alten Instagram-Login-Apps
+`graph.instagram.com`. Kommt nur Instagram neu dazu, reicht dort eine Zeile
+`IG_TOKEN=...`. `rupload.facebook.com` braucht nur, wer
 ohne `--video-url` postet.
 
 ## Benutzen
@@ -60,7 +75,7 @@ ohne `--video-url` postet.
 Instagram legt es nur einen Entwurf an, der nach 24 Stunden verfällt.
 
 `--video-url` ist die öffentliche Adresse derselben Datei. Instagram holt sich das
-Video dort ab, der direkte Upload ist laut Meta nur mit Facebook Login möglich.
+Video dort ab, der direkte Upload geht laut Meta nur mit Facebook Login.
 
 Das Ergebnis steht je Plattform im JSON. `gepostet` und `schon gepostet` sind gut,
 `fehler` heißt, dass die Folge dort nicht online ist, `unklar` heißt, dass sie es
@@ -104,7 +119,8 @@ Text aus und sagt, ob die Folge schon raus ist. Danach mit
 Der Stand liegt in `/mnt/project-files/posten/stand/`. `gepostet.json` ist der
 Schutz vor Doppelposts, also nicht löschen. `ig_token.json` enthält den
 verlängerten Instagram-Token verschlüsselt und ist ohne die Umgebungsvariable
-wertlos. Jeder Befehl, der sich bei Instagram anmeldet, verlängert ihn etwa einmal
+wertlos. Das betrifft nur alte Instagram-Login-Apps, der Token eines Systemnutzers
+läuft nicht ab. Jeder Befehl, der sich bei Instagram anmeldet, verlängert ihn etwa einmal
 die Woche. Läuft das Tool 60 Tage gar nicht, brauchst du einen neuen Token.
 
 ## Tests

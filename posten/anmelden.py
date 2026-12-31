@@ -19,6 +19,7 @@ YT = os.environ.get("HUSH_YT_API", "https://www.googleapis.com")
 YT_AUTH = os.environ.get("HUSH_YT_AUTH", "https://accounts.google.com/o/oauth2/v2/auth")
 YT_LOGIN = os.environ.get("HUSH_YT_LOGIN", "https://oauth2.googleapis.com/token")
 IG = os.environ.get("HUSH_IG_API", "https://graph.instagram.com")
+FB = os.environ.get("HUSH_FB_API", "https://graph.facebook.com")
 YT_HANDLE = os.environ.get("YT_HANDLE", "rulesofhush").lower().lstrip("@")
 IG_NAME = os.environ.get("IG_NAME", "rulesofhush").lower().lstrip("@")
 WARTEN = float(os.environ.get("HUSH_LOGIN_WARTEN", "600"))  # Sekunden fuer den Browser
@@ -330,7 +331,16 @@ def youtube():
 
 def instagram_pruefen(token):
     try:
-        a = abfrage(IG + "/me?" + urlencode({"fields": "user_id,username", "access_token": token}))
+        if token.startswith("IG"):
+            a = abfrage(IG + "/me?" + urlencode({"fields": "user_id,username", "access_token": token}))
+        else:  # neue Meta Apps mit Unified Login
+            a = abfrage(FB + "/v26.0/me/assigned_instagram_accounts?" + urlencode(
+                {"fields": "id,username", "limit": 100, "access_token": token}))
+            konten = a.get("data") or []
+            if not konten:
+                raise Fehler("Diesem Token ist kein Instagram Konto zugewiesen.\n"
+                             "Weise @%s im Business Portfolio zu und erzeuge einen neuen Token." % IG_NAME)
+            a = next((k for k in konten if str(k.get("username")).lower() == IG_NAME), konten[0])
     except Abgelehnt as e:
         if e.code >= 500 or e.code == 429:
             raise Fehler("Instagram ist gerade gestört (%s). Versuche es gleich noch einmal." % e) from None
@@ -348,7 +358,7 @@ def instagram_pruefen(token):
 def instagram():
     sag("\nSchritt 2 von 3: Instagram\n")
     sag("Öffne im Meta App Dashboard deine App und dort Instagram, dann")
-    sag("API Setup mit Instagram Business Login. Klicke neben @%s auf Token generieren" % IG_NAME)
+    sag("API setup with Unified login. Klicke neben @%s auf Token generieren" % IG_NAME)
     sag("und kopiere den Token.")
     sag("\nFüge ihn hier mit einem Rechtsklick ein und drücke Enter. Zur Sicherheit bleibt")
     sag("die Eingabe unsichtbar. Nur Enter überspringt Instagram.")

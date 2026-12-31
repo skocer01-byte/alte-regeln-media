@@ -67,6 +67,9 @@ class Dienst(BaseHTTPRequestHandler):
                 return self.antwort(400, {"error": {"message": "schlecht " + p.get("access_token", ""), "code": 190}})
             ich = {"user_id": "1", "username": s.ig_name}
             return self.antwort(200, {"data": [ich]} if s.ig_liste else ich)
+        if u.path == "/v26.0/me/assigned_instagram_accounts" and p.get("access_token") == "EAAgeheim456":
+            return self.antwort(200, {"data": [{"id": "9", "username": "anderer"}, {"id": "1", "username": s.ig_name}]
+                                      if s.ig_name else []})
         self.antwort(404, {})
 
 
@@ -263,6 +266,16 @@ class Test(unittest.TestCase):
         self.assertIn("Code 400, 190", aus)
         self.assertNotIn("IGfalschertoken", aus)
         self.assertIn("IG_TOKEN=" + IGTOKEN, self.kopien[0])
+
+    def test_instagram_unified_login(self):
+        with mock.patch.object(anmelden, "FB", "http://127.0.0.1:%d" % self.dienst.server_port):
+            code, aus = self.lauf(tokens=["EAAgeheim456"])
+            self.assertEqual(code, 0, aus)
+            self.assertIn("IG_TOKEN=EAAgeheim456", self.kopien[0])
+            self.assertNotIn("EAAgeheim456", aus)
+            self.dienst.ig_name = ""
+            code, aus = self.lauf(tokens=["EAAgeheim456", ""])
+            self.assertIn("kein Instagram Konto zugewiesen", aus)
 
     def test_instagram_falsches_konto(self):
         self.dienst.ig_name = "anderer"
