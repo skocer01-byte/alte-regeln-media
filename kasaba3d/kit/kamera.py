@@ -22,7 +22,7 @@ import bpy, math
 from mathutils import Vector
 
 # Sichtbare Hoehe in Einheiten. Eine erwachsene Figur ist 4.0 hoch.
-GROESSE = {"totale": 15.0, "halbtotal": 8.5, "halbnah": 5.4, "nah": 3.4, "detail": 1.7}
+GROESSE = {"totale": 15.0, "halbtotal": 8.5, "halbnah": 5.4, "nah": 4.3, "detail": 1.7}
 
 # (Faktor Abstand Anfang, Ende), (seitlich Anfang, Ende), (hoch Anfang, Ende),
 # die letzten beiden als Anteil der Bildhoehe.
@@ -120,7 +120,7 @@ class Kamera:
         zoom, wackeln = self._stoss(sek)
         zoom *= self.a.get("naeher", 1.0)
         # Nie enger als ein Gesicht, sonst fuellt eine Wange das ganze Bild
-        hoehe = max(self.hoehe * zoom, min(self.hoehe, 2.9))
+        hoehe = max(self.hoehe * zoom, min(self.hoehe, 3.4))
         dreh = (-self.richtung).to_track_quat('-Z', 'Y')
         rechts, oben = dreh @ Vector((1, 0, 0)), dreh @ Vector((0, 1, 0))
         abstand = hoehe / 2 / self.tan * lauf(d)

@@ -70,13 +70,15 @@ def plan(folge):
         with open(os.path.join(ordner, "ton", "zeiten.json"), encoding="utf-8") as f:
             ton = json.load(f)
     woerter, dauer = ton["woerter"], ton["dauer"]
+    schnitt["ersatzstimme"] = ton.get("stimme") == "ERSATZ"
     p = os.path.join(ordner, "ton.json")
     sprecher = {}
     if os.path.exists(p):
         with open(p, encoding="utf-8") as f:
             sprecher = json.load(f).get("sprecher", {})     # Zeilen ab 1
     for w in woerter:
-        w["wer"] = sprecher.get(str(w["zeile"] + 1), "")
+        wer = w.get("sprecher") or sprecher.get(str(w["zeile"] + 1), "")
+        w["wer"] = "" if wer == "erzaehler" else wer
     liste, i = [], 0
     for n, e in enumerate(schnitt["einstellungen"]):
         i = suche(woerter, e["ab"], i)
@@ -198,6 +200,13 @@ def rendern(folge, nr, profil, ziel, proben):
     def szenenzeit(i):
         return max(0.0, versatz + (i / fps - e["start"]) * tempo)
 
+    # Mundbewegung: jedes gesprochene Wort in Szenensekunden
+    sprechzeiten = {}
+    for w in woerter:
+        if w["wer"] and e["start"] - 0.1 <= w["start"] < e["ende"]:
+            sprechzeiten.setdefault(w["wer"], []).append(
+                tuple(max(0.0, versatz + (x - e["start"]) * tempo) for x in (w["start"], w["ende"])))
+    s.sprechzeiten = sprechzeiten
     bilder = list(range(a, z))
     if posieren:
         posieren(szenenzeit(a))
@@ -427,6 +436,8 @@ def main():
     if profil == "blatt":
         proben = proben or [0.5]
     ordner, schnitt, liste, woerter, dauer, einbl = plan(a.folge)
+    if profil == "final" and schnitt["ersatzstimme"] and not a.nur:
+        raise SystemExit("In ton/ liegt noch die Ersatzstimme, kein Endrender")
     basis = os.path.join(HIER, "arbeit", a.folge, profil + ("_eevee" if os.environ.get("EEVEE") else ""))
     os.makedirs(basis, exist_ok=True)
     wahl = liste
