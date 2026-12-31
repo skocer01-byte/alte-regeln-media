@@ -1,7 +1,4 @@
 {
-  "stimme": "en-US-ChristopherNeural",
-  "tempo": "-4%",
-  "tonhoehe": "-2Hz",
   "beats": [
     1,
     2,
@@ -23,8 +20,8 @@
     "30": 0.6
   },
   "musik": {
-    "grundton": "D",
-    "tempo": 96,
+    "grundton": "Bb",
+    "tempo": 152,
     "thema": 0
   },
   "sprecher": {
@@ -32,5 +29,9 @@
     "13": "monday",
     "16": "monday",
     "28": "gus"
-  }
+  },
+  "musik_stopp": [
+    10,
+    17
+  ]
 }

@@ -152,6 +152,8 @@ def bildnummern(e, fps):
 
 
 def fingerabdruck(e, profil, ordner):
+    # Ohne Nummer: wer vorn etwas einfuegt, soll hinten nichts neu rendern
+    e = {k: v for k, v in e.items() if k not in ("nr", "wort", "bilder", "versuch", "ersatz")}
     h = hashlib.sha1(json.dumps([e, profil, PROFILE[profil]], sort_keys=True).encode())
     for p in sorted(glob.glob(os.path.join(KIT, "*.py")) + glob.glob(os.path.join(ordner, "*.py"))):
         if os.path.basename(p) != "untertitel.py":
@@ -250,12 +252,7 @@ def einstellungen_rendern(folge, profil, liste, ordner, basis, prozesse, proben)
     """Mehrere Prozesse nebeneinander, Fehler landen im Protokoll."""
     offen, laufend, fehler = [], [], []
     for e in liste:
-        d = os.path.join(basis, "%02d_%s" % (e["nr"], fingerabdruck(e, profil, ordner)))
-        for alt in glob.glob(os.path.join(basis, "%02d_*" % e["nr"])):
-            if alt != d:                       # veraltete eigene Bilder
-                for p in glob.glob(os.path.join(alt, "*")):
-                    os.remove(p)
-                os.rmdir(alt)
+        d = os.path.join(basis, fingerabdruck(e, profil, ordner))
         os.makedirs(d, exist_ok=True)
         e["bilder"] = d
         a, z = bildnummern(e, PROFILE[profil][2])
@@ -330,6 +327,17 @@ def klangspur(ordner, basis, schnitt, dauer):
                    + ["-filter_complex", ";".join(filt), "-map", "[a]", "-t", "%.3f" % dauer,
                       "-ar", "48000", aus], check=True)
     return aus
+
+
+def aufraeumen(basis, liste):
+    """Bilder alter Fassungen loeschen, eine Folge sind mehrere Gigabyte."""
+    gueltig = {e["bilder"] for e in liste}
+    for d in glob.glob(os.path.join(basis, "*", "")):
+        d = d.rstrip("/\\")
+        if d not in gueltig:
+            for p in glob.glob(os.path.join(d, "*")):
+                os.remove(p)
+            os.rmdir(d)
 
 
 def zusammenbauen(folge, profil, liste, ordner, basis, woerter, dauer, einbl, schnitt):
@@ -452,6 +460,7 @@ def main():
         print("Nur Teile gerendert, kein Zusammenbau.")
         return
     video = zusammenbauen(a.folge, profil, liste, ordner, basis, woerter, dauer, einbl, schnitt)
+    aufraeumen(basis, liste)
     maengel = pruefen(video, dauer, woerter)
     print("Dauer insgesamt: %.1f Minuten" % ((time.time() - t0) / 60))
     print("Video:", video)
