@@ -1,18 +1,20 @@
 # Gus in Folge 6
 
 ## Sein Strang
-Gus soll für ein halbes Brot den vollen Preis zahlen. Er schreibt dem Bäcker mit Kreide seine Meinung an die Hauswand.
+Gus fährt seit Stunden um den letzten Parkplatz.
+Die Erzählstimme erwähnt ihn nie. Er brüllt höchstens eine Zeile.
 
 ## Seine Auftritte
-| Beat | Wo | Was er tut |
+| Ab | Wo | Was er tut |
 |---|---|---|
-| 2 | Bäckerei | shaking_fist mit einem halben Laib |
-| 3 | vor der Bäckerei | throwing, wirft die Kreide in den Schnee |
-| 5 | dunkle Straße | lurking, wischt mit dem Ärmel an der Wand herum |
-| Schluss | Bäckerei | Keilerei mit dem Bäcker, zwei Brothälften fliegen |
+| "We just drive" | `gasse` | fährt im Kreis |
+| "It's mine" | `gasse` | brüllt die Zeile |
+| "Then my grandma" | `kueche`, hinten | nimmt das vorletzte Stück Torte und geht |
+| "If you eat" | `gasse` | kreist immer noch |
+| "There is one" | `streit` | Keilerei mit einem anderen Fahrer |
 
 ## Sein Eingriff in die Haupthandlung
-Ein Gegenstand: die Kreide. Der Erzähler findet sie vor der Bäckerei.
+Ein Moment: Er nimmt das vorletzte Stück. Darum liegt nur noch eines da, als Oma kommt.
 
 ## Was NICHT passiert
-Er kommt nicht zu Oma und weiß nichts von dem Strich. Kleiner Rückgriff auf Folge 1: In seinem Fenster steht noch die letzte Kiste Glühbirnen. Wer das merkt, hat etwas zu kommentieren.
+Er redet nicht mit Oma und kennt die Regel nur vom Parkplatz.
