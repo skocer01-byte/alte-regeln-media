@@ -1,0 +1,71 @@
+"""Wort-fuer-Wort-Untertitel als ASS-Datei.
+
+Hoechstens drei Woerter je Karte, das gesprochene ist rot. Eine Karte endet
+am Satzzeichen und nie mitten ueber zwei Skriptzeilen.
+"""
+
+KOPF = """[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 0
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: wort,Montserrat Black,92,&H00FFFFFF,&H00FFFFFF,&H00101010,&H80000000,0,0,0,0,100,100,0,0,1,9,3,5,90,90,0,1
+Style: regel,Montserrat Black,70,&H00FFFFFF,&H00FFFFFF,&H00101010,&H80000000,0,0,0,0,100,100,0,0,1,8,3,8,110,110,250,1
+Style: frage,Montserrat Black,88,&H0030D8FF,&H00FFFFFF,&H00101010,&H80000000,0,0,0,0,100,100,0,0,1,9,3,8,100,100,300,1
+Style: klein,Montserrat Black,44,&H00FFFFFF,&H00FFFFFF,&H00101010,&H80000000,0,0,0,0,100,100,0,0,1,5,2,8,100,100,560,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+"""
+ROT = "&H3030FF&"       # ASS zaehlt Blau, Gruen, Rot
+HOEHE = 1270            # Mitte der Karte. Darunter liegt die Bedienleiste der Apps.
+
+
+def _zeit(s):
+    cs = max(0, int(round(s * 100)))
+    return "%d:%02d:%02d.%02d" % (cs // 360000, cs // 6000 % 60, cs // 100 % 60, cs % 100)
+
+
+def karten(woerter, je=3, zeichen=17):
+    """zeichen begrenzt die Karte auf eine Breite, die ohne Umbruch passt."""
+    karte = []
+    for i, w in enumerate(woerter):
+        if karte and (len(karte) >= je or karte[-1]["zeile"] != w["zeile"]
+                      or karte[-1]["text"][-1] in ".,!?"
+                      or sum(len(k["text"]) + 1 for k in karte) + len(w["text"]) > zeichen):
+            yield karte
+            karte = []
+        karte.append(w)
+    if karte:
+        yield karte
+
+
+def schreiben(pfad, woerter, dauer, einblendungen=()):
+    z = [KOPF]
+    alle = list(karten(woerter))
+    for n, karte in enumerate(alle):
+        # Kurze Pausen ueberbruecken, sonst flackert der Text zwischen Karten.
+        naechste = alle[n + 1][0]["start"] if n + 1 < len(alle) else dauer
+        schluss = naechste if naechste - karte[-1]["ende"] < 0.45 else karte[-1]["ende"] + 0.25
+        for i, w in enumerate(karte):
+            ab = w["start"]
+            bis = karte[i + 1]["start"] if i + 1 < len(karte) else schluss
+            if bis <= ab:
+                continue
+            teile = []
+            for j, k in enumerate(karte):
+                t = k["text"].upper()
+                teile.append("{\\c%s}%s{\\c&HFFFFFF&}" % (ROT, t) if j == i else t)
+            pop = "{\\fscx86\\fscy86\\t(0,80,\\fscx100\\fscy100)}" if i == 0 else ""
+            z.append("Dialogue: 1,%s,%s,wort,,0,0,0,,{\\pos(540,%d)}%s%s\n"
+                     % (_zeit(ab), _zeit(bis), HOEHE, pop, " ".join(teile)))
+    for e in einblendungen:
+        z.append("Dialogue: 0,%s,%s,%s,,0,0,0,,{\\fad(%d,150)}%s\n"
+                 % (_zeit(e["ab"]), _zeit(e["bis"]), e.get("stil", "regel"),
+                    0 if e["ab"] < 0.2 else 150, e["text"].replace("\n", "\\N")))
+    with open(pfad, "w", encoding="utf-8") as f:
+        f.writelines(z)

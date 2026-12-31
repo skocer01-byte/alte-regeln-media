@@ -1,0 +1,2692 @@
+{
+ "folge": "e01",
+ "dauer": 90.074,
+ "stimme": "en-US-ChristopherNeural",
+ "beats": [
+  {
+   "beat": 1,
+   "start": 0.0,
+   "ende": 6.381
+  },
+  {
+   "beat": 2,
+   "start": 6.381,
+   "ende": 25.663
+  },
+  {
+   "beat": 3,
+   "start": 25.663,
+   "ende": 36.121
+  },
+  {
+   "beat": 4,
+   "start": 36.121,
+   "ende": 48.604
+  },
+  {
+   "beat": 5,
+   "start": 48.604,
+   "ende": 59.44
+  },
+  {
+   "beat": 6,
+   "start": 59.44,
+   "ende": 78.32
+  },
+  {
+   "beat": 7,
+   "start": 78.32,
+   "ende": 90.074
+  }
+ ],
+ "saetze": [
+  {
+   "nr": 1,
+   "zeile": 0,
+   "beat": 1,
+   "text": "In this town, nobody turns the light off.",
+   "start": 0.15,
+   "ende": 2.859,
+   "woerter": [
+    {
+     "text": "In",
+     "start": 0.18,
+     "ende": 0.375
+    },
+    {
+     "text": "this",
+     "start": 0.388,
+     "ende": 0.61
+    },
+    {
+     "text": "town,",
+     "start": 0.623,
+     "ende": 1.013
+    },
+    {
+     "text": "nobody",
+     "start": 1.248,
+     "ende": 1.638
+    },
+    {
+     "text": "turns",
+     "start": 1.651,
+     "ende": 2.016
+    },
+    {
+     "text": "the",
+     "start": 2.029,
+     "ende": 2.146
+    },
+    {
+     "text": "light",
+     "start": 2.159,
+     "ende": 2.433
+    },
+    {
+     "text": "off.",
+     "start": 2.446,
+     "ende": 2.859
+    }
+   ]
+  },
+  {
+   "nr": 2,
+   "zeile": 1,
+   "beat": 1,
+   "text": "Not at night. Not ever.",
+   "start": 3.179,
+   "ende": 5.681,
+   "woerter": [
+    {
+     "text": "Not",
+     "start": 3.209,
+     "ende": 3.508
+    },
+    {
+     "text": "at",
+     "start": 3.521,
+     "ende": 3.612
+    },
+    {
+     "text": "night.",
+     "start": 3.625,
+     "ende": 4.055
+    },
+    {
+     "text": "Not",
+     "start": 4.956,
+     "ende": 5.268
+    },
+    {
+     "text": "ever.",
+     "start": 5.281,
+     "ende": 5.681
+    }
+   ]
+  },
+  {
+   "nr": 3,
+   "zeile": 2,
+   "beat": 2,
+   "text": "Every room has two bulbs. One burning, one spare.",
+   "start": 6.381,
+   "ende": 10.982,
+   "woerter": [
+    {
+     "text": "Every",
+     "start": 6.411,
+     "ende": 6.776
+    },
+    {
+     "text": "room",
+     "start": 6.789,
+     "ende": 7.075
+    },
+    {
+     "text": "has",
+     "start": 7.088,
+     "ende": 7.375
+    },
+    {
+     "text": "two",
+     "start": 7.388,
+     "ende": 7.609
+    },
+    {
+     "text": "bulbs.",
+     "start": 7.622,
+     "ende": 8.221
+    },
+    {
+     "text": "One",
+     "start": 9.122,
+     "ende": 9.447
+    },
+    {
+     "text": "burning,",
+     "start": 9.46,
+     "ende": 9.89
+    },
+    {
+     "text": "one",
+     "start": 10.176,
+     "ende": 10.437
+    },
+    {
+     "text": "spare.",
+     "start": 10.45,
+     "ende": 10.982
+    }
+   ]
+  },
+  {
+   "nr": 4,
+   "zeile": 3,
+   "beat": 2,
+   "text": "Kids here learn to change a bulb before they learn to read.",
+   "start": 11.302,
+   "ende": 14.416,
+   "woerter": [
+    {
+     "text": "Kids",
+     "start": 11.332,
+     "ende": 11.658
+    },
+    {
+     "text": "here",
+     "start": 11.671,
+     "ende": 11.905
+    },
+    {
+     "text": "learn",
+     "start": 11.918,
+     "ende": 12.139
+    },
+    {
+     "text": "to",
+     "start": 12.152,
+     "ende": 12.257
+    },
+    {
+     "text": "change",
+     "start": 12.27,
+     "ende": 12.608
+    },
+    {
+     "text": "a",
+     "start": 12.621,
+     "ende": 12.686
+    },
+    {
+     "text": "bulb",
+     "start": 12.699,
+     "ende": 13.051
+    },
+    {
+     "text": "before",
+     "start": 13.064,
+     "ende": 13.415
+    },
+    {
+     "text": "they",
+     "start": 13.428,
+     "ende": 13.546
+    },
+    {
+     "text": "learn",
+     "start": 13.559,
+     "ende": 13.845
+    },
+    {
+     "text": "to",
+     "start": 13.858,
+     "ende": 13.975
+    },
+    {
+     "text": "read.",
+     "start": 13.988,
+     "ende": 14.416
+    }
+   ]
+  },
+  {
+   "nr": 5,
+   "zeile": 4,
+   "beat": 2,
+   "text": "The power bill is the biggest in the county.",
+   "start": 14.736,
+   "ende": 17.012,
+   "woerter": [
+    {
+     "text": "The",
+     "start": 14.766,
+     "ende": 14.909
+    },
+    {
+     "text": "power",
+     "start": 14.922,
+     "ende": 15.313
+    },
+    {
+     "text": "bill",
+     "start": 15.326,
+     "ende": 15.599
+    },
+    {
+     "text": "is",
+     "start": 15.612,
+     "ende": 15.742
+    },
+    {
+     "text": "the",
+     "start": 15.755,
+     "ende": 15.873
+    },
+    {
+     "text": "biggest",
+     "start": 15.886,
+     "ende": 16.328
+    },
+    {
+     "text": "in",
+     "start": 16.341,
+     "ende": 16.393
+    },
+    {
+     "text": "the",
+     "start": 16.406,
+     "ende": 16.472
+    },
+    {
+     "text": "county.",
+     "start": 16.485,
+     "ende": 17.012
+    }
+   ]
+  },
+  {
+   "nr": 6,
+   "zeile": 5,
+   "beat": 2,
+   "text": "Nobody complains. Nobody even asks.",
+   "start": 17.332,
+   "ende": 21.087,
+   "woerter": [
+    {
+     "text": "Nobody",
+     "start": 17.362,
+     "ende": 17.843
+    },
+    {
+     "text": "complains.",
+     "start": 17.856,
+     "ende": 18.677
+    },
+    {
+     "text": "Nobody",
+     "start": 19.577,
+     "ende": 20.098
+    },
+    {
+     "text": "even",
+     "start": 20.111,
+     "ende": 20.385
+    },
+    {
+     "text": "asks.",
+     "start": 20.398,
+     "ende": 21.062
+    }
+   ]
+  },
+  {
+   "nr": 7,
+   "zeile": 6,
+   "beat": 2,
+   "text": "Strangers ask. We just smile at them.",
+   "start": 21.407,
+   "ende": 24.963,
+   "woerter": [
+    {
+     "text": "Strangers",
+     "start": 21.437,
+     "ende": 22.101
+    },
+    {
+     "text": "ask.",
+     "start": 22.114,
+     "ende": 22.635
+    },
+    {
+     "text": "We",
+     "start": 23.535,
+     "ende": 23.705
+    },
+    {
+     "text": "just",
+     "start": 23.718,
+     "ende": 24.03
+    },
+    {
+     "text": "smile",
+     "start": 24.043,
+     "ende": 24.473
+    },
+    {
+     "text": "at",
+     "start": 24.486,
+     "ende": 24.59
+    },
+    {
+     "text": "them.",
+     "start": 24.603,
+     "ende": 24.929
+    }
+   ]
+  },
+  {
+   "nr": 8,
+   "zeile": 7,
+   "beat": 3,
+   "text": "My little sister asked.",
+   "start": 25.663,
+   "ende": 27.251,
+   "woerter": [
+    {
+     "text": "My",
+     "start": 25.693,
+     "ende": 25.889
+    },
+    {
+     "text": "little",
+     "start": 25.902,
+     "ende": 26.188
+    },
+    {
+     "text": "sister",
+     "start": 26.201,
+     "ende": 26.67
+    },
+    {
+     "text": "asked.",
+     "start": 26.683,
+     "ende": 27.204
+    }
+   ]
+  },
+  {
+   "nr": 9,
+   "zeile": 8,
+   "beat": 3,
+   "text": "Then she did something worse. She flipped the switch.",
+   "start": 27.571,
+   "ende": 31.663,
+   "woerter": [
+    {
+     "text": "Then",
+     "start": 27.601,
+     "ende": 27.9
+    },
+    {
+     "text": "she",
+     "start": 27.913,
+     "ende": 28.109
+    },
+    {
+     "text": "did",
+     "start": 28.122,
+     "ende": 28.369
+    },
+    {
+     "text": "something",
+     "start": 28.382,
+     "ende": 28.799
+    },
+    {
+     "text": "worse.",
+     "start": 28.812,
+     "ende": 29.359
+    },
+    {
+     "text": "She",
+     "start": 30.259,
+     "ende": 30.52
+    },
+    {
+     "text": "flipped",
+     "start": 30.533,
+     "ende": 30.923
+    },
+    {
+     "text": "the",
+     "start": 30.936,
+     "ende": 31.028
+    },
+    {
+     "text": "switch.",
+     "start": 31.041,
+     "ende": 31.639
+    }
+   ]
+  },
+  {
+   "nr": 10,
+   "zeile": 9,
+   "beat": 3,
+   "text": "Just once. Just to see.",
+   "start": 32.263,
+   "ende": 34.921,
+   "woerter": [
+    {
+     "text": "Just",
+     "start": 32.293,
+     "ende": 32.606
+    },
+    {
+     "text": "once.",
+     "start": 32.619,
+     "ende": 33.166
+    },
+    {
+     "text": "Just",
+     "start": 34.066,
+     "ende": 34.353
+    },
+    {
+     "text": "to",
+     "start": 34.366,
+     "ende": 34.444
+    },
+    {
+     "text": "see.",
+     "start": 34.457,
+     "ende": 34.9
+    }
+   ]
+  },
+  {
+   "nr": 11,
+   "zeile": 10,
+   "beat": 4,
+   "text": "The dark came in.",
+   "start": 36.121,
+   "ende": 37.336,
+   "woerter": [
+    {
+     "text": "The",
+     "start": 36.151,
+     "ende": 36.307
+    },
+    {
+     "text": "dark",
+     "start": 36.32,
+     "ende": 36.645
+    },
+    {
+     "text": "came",
+     "start": 36.658,
+     "ende": 36.919
+    },
+    {
+     "text": "in.",
+     "start": 36.932,
+     "ende": 37.296
+    }
+   ]
+  },
+  {
+   "nr": 12,
+   "zeile": 11,
+   "beat": 4,
+   "text": "Not like night comes in. Night is slow.",
+   "start": 38.136,
+   "ende": 41.586,
+   "woerter": [
+    {
+     "text": "Not",
+     "start": 38.166,
+     "ende": 38.465
+    },
+    {
+     "text": "like",
+     "start": 38.478,
+     "ende": 38.7
+    },
+    {
+     "text": "night",
+     "start": 38.713,
+     "ende": 39.025
+    },
+    {
+     "text": "comes",
+     "start": 39.038,
+     "ende": 39.338
+    },
+    {
+     "text": "in.",
+     "start": 39.351,
+     "ende": 39.637
+    },
+    {
+     "text": "Night",
+     "start": 40.538,
+     "ende": 40.876
+    },
+    {
+     "text": "is",
+     "start": 40.889,
+     "ende": 41.032
+    },
+    {
+     "text": "slow.",
+     "start": 41.045,
+     "ende": 41.579
+    }
+   ]
+  },
+  {
+   "nr": 13,
+   "zeile": 12,
+   "beat": 4,
+   "text": "This came in like it had been waiting at the edge of the room.",
+   "start": 41.906,
+   "ende": 44.773,
+   "woerter": [
+    {
+     "text": "This",
+     "start": 41.936,
+     "ende": 42.209
+    },
+    {
+     "text": "came",
+     "start": 42.222,
+     "ende": 42.483
+    },
+    {
+     "text": "in",
+     "start": 42.496,
+     "ende": 42.613
+    },
+    {
+     "text": "like",
+     "start": 42.626,
+     "ende": 42.834
+    },
+    {
+     "text": "it",
+     "start": 42.847,
+     "ende": 42.913
+    },
+    {
+     "text": "had",
+     "start": 42.926,
+     "ende": 43.056
+    },
+    {
+     "text": "been",
+     "start": 43.069,
+     "ende": 43.225
+    },
+    {
+     "text": "waiting",
+     "start": 43.238,
+     "ende": 43.603
+    },
+    {
+     "text": "at",
+     "start": 43.616,
+     "ende": 43.707
+    },
+    {
+     "text": "the",
+     "start": 43.72,
+     "ende": 43.824
+    },
+    {
+     "text": "edge",
+     "start": 43.837,
+     "ende": 44.124
+    },
+    {
+     "text": "of",
+     "start": 44.137,
+     "ende": 44.215
+    },
+    {
+     "text": "the",
+     "start": 44.228,
+     "ende": 44.319
+    },
+    {
+     "text": "room.",
+     "start": 44.332,
+     "ende": 44.735
+    }
+   ]
+  },
+  {
+   "nr": 14,
+   "zeile": 13,
+   "beat": 4,
+   "text": "And her shadow stood up off the wall.",
+   "start": 45.093,
+   "ende": 47.104,
+   "woerter": [
+    {
+     "text": "And",
+     "start": 45.123,
+     "ende": 45.292
+    },
+    {
+     "text": "her",
+     "start": 45.305,
+     "ende": 45.462
+    },
+    {
+     "text": "shadow",
+     "start": 45.475,
+     "ende": 45.904
+    },
+    {
+     "text": "stood",
+     "start": 45.917,
+     "ende": 46.191
+    },
+    {
+     "text": "up",
+     "start": 46.204,
+     "ende": 46.36
+    },
+    {
+     "text": "off",
+     "start": 46.373,
+     "ende": 46.568
+    },
+    {
+     "text": "the",
+     "start": 46.581,
+     "ende": 46.673
+    },
+    {
+     "text": "wall.",
+     "start": 46.686,
+     "ende": 47.104
+    }
+   ]
+  },
+  {
+   "nr": 15,
+   "zeile": 14,
+   "beat": 5,
+   "text": "Here is what nobody tells you until you are old enough.",
+   "start": 48.604,
+   "ende": 51.493,
+   "woerter": [
+    {
+     "text": "Here",
+     "start": 48.634,
+     "ende": 48.869
+    },
+    {
+     "text": "is",
+     "start": 48.882,
+     "ende": 49.012
+    },
+    {
+     "text": "what",
+     "start": 49.025,
+     "ende": 49.207
+    },
+    {
+     "text": "nobody",
+     "start": 49.22,
+     "ende": 49.637
+    },
+    {
+     "text": "tells",
+     "start": 49.65,
+     "ende": 49.963
+    },
+    {
+     "text": "you",
+     "start": 49.976,
+     "ende": 50.106
+    },
+    {
+     "text": "until",
+     "start": 50.119,
+     "ende": 50.444
+    },
+    {
+     "text": "you",
+     "start": 50.457,
+     "ende": 50.588
+    },
+    {
+     "text": "are",
+     "start": 50.601,
+     "ende": 50.77
+    },
+    {
+     "text": "old",
+     "start": 50.783,
+     "ende": 50.991
+    },
+    {
+     "text": "enough.",
+     "start": 51.004,
+     "ende": 51.473
+    }
+   ]
+  },
+  {
+   "nr": 16,
+   "zeile": 15,
+   "beat": 5,
+   "text": "The lights are not keeping the dark out.",
+   "start": 51.813,
+   "ende": 53.889,
+   "woerter": [
+    {
+     "text": "The",
+     "start": 51.843,
+     "ende": 51.999
+    },
+    {
+     "text": "lights",
+     "start": 52.012,
+     "ende": 52.338
+    },
+    {
+     "text": "are",
+     "start": 52.351,
+     "ende": 52.429
+    },
+    {
+     "text": "not",
+     "start": 52.442,
+     "ende": 52.689
+    },
+    {
+     "text": "keeping",
+     "start": 52.702,
+     "ende": 53.041
+    },
+    {
+     "text": "the",
+     "start": 53.054,
+     "ende": 53.145
+    },
+    {
+     "text": "dark",
+     "start": 53.158,
+     "ende": 53.471
+    },
+    {
+     "text": "out.",
+     "start": 53.484,
+     "ende": 53.874
+    }
+   ]
+  },
+  {
+   "nr": 17,
+   "zeile": 16,
+   "beat": 5,
+   "text": "They are keeping our shadows flat.",
+   "start": 54.209,
+   "ende": 56.097,
+   "woerter": [
+    {
+     "text": "They",
+     "start": 54.239,
+     "ende": 54.421
+    },
+    {
+     "text": "are",
+     "start": 54.434,
+     "ende": 54.565
+    },
+    {
+     "text": "keeping",
+     "start": 54.578,
+     "ende": 54.968
+    },
+    {
+     "text": "our",
+     "start": 54.981,
+     "ende": 55.098
+    },
+    {
+     "text": "shadows",
+     "start": 55.111,
+     "ende": 55.593
+    },
+    {
+     "text": "flat.",
+     "start": 55.606,
+     "ende": 56.075
+    }
+   ]
+  },
+  {
+   "nr": 18,
+   "zeile": 17,
+   "beat": 5,
+   "text": "Flat on the wall, where they belong.",
+   "start": 56.417,
+   "ende": 58.54,
+   "woerter": [
+    {
+     "text": "Flat",
+     "start": 56.447,
+     "ende": 56.89
+    },
+    {
+     "text": "on",
+     "start": 56.903,
+     "ende": 57.007
+    },
+    {
+     "text": "the",
+     "start": 57.02,
+     "ende": 57.098
+    },
+    {
+     "text": "wall,",
+     "start": 57.111,
+     "ende": 57.463
+    },
+    {
+     "text": "where",
+     "start": 57.658,
+     "ende": 57.788
+    },
+    {
+     "text": "they",
+     "start": 57.801,
+     "ende": 57.931
+    },
+    {
+     "text": "belong.",
+     "start": 57.944,
+     "ende": 58.517
+    }
+   ]
+  },
+  {
+   "nr": 19,
+   "zeile": 18,
+   "beat": 6,
+   "text": "Two bulbs. That is the whole trick.",
+   "start": 59.44,
+   "ende": 62.643,
+   "woerter": [
+    {
+     "text": "Two",
+     "start": 59.47,
+     "ende": 59.756
+    },
+    {
+     "text": "bulbs.",
+     "start": 59.769,
+     "ende": 60.407
+    },
+    {
+     "text": "That",
+     "start": 61.308,
+     "ende": 61.581
+    },
+    {
+     "text": "is",
+     "start": 61.594,
+     "ende": 61.724
+    },
+    {
+     "text": "the",
+     "start": 61.737,
+     "ende": 61.829
+    },
+    {
+     "text": "whole",
+     "start": 61.842,
+     "ende": 62.089
+    },
+    {
+     "text": "trick.",
+     "start": 62.102,
+     "ende": 62.61
+    }
+   ]
+  },
+  {
+   "nr": 20,
+   "zeile": 19,
+   "beat": 6,
+   "text": "One can go out, if the other is already burning.",
+   "start": 62.963,
+   "ende": 65.92,
+   "woerter": [
+    {
+     "text": "One",
+     "start": 62.993,
+     "ende": 63.28
+    },
+    {
+     "text": "can",
+     "start": 63.293,
+     "ende": 63.462
+    },
+    {
+     "text": "go",
+     "start": 63.475,
+     "ende": 63.722
+    },
+    {
+     "text": "out,",
+     "start": 63.735,
+     "ende": 64.035
+    },
+    {
+     "text": "if",
+     "start": 64.282,
+     "ende": 64.4
+    },
+    {
+     "text": "the",
+     "start": 64.413,
+     "ende": 64.53
+    },
+    {
+     "text": "other",
+     "start": 64.543,
+     "ende": 64.842
+    },
+    {
+     "text": "is",
+     "start": 64.855,
+     "ende": 65.012
+    },
+    {
+     "text": "already",
+     "start": 65.025,
+     "ende": 65.402
+    },
+    {
+     "text": "burning.",
+     "start": 65.415,
+     "ende": 65.897
+    }
+   ]
+  },
+  {
+   "nr": 21,
+   "zeile": 20,
+   "beat": 6,
+   "text": "Two lights, one shadow, nothing stands up.",
+   "start": 66.24,
+   "ende": 69.465,
+   "woerter": [
+    {
+     "text": "Two",
+     "start": 66.27,
+     "ende": 66.531
+    },
+    {
+     "text": "lights,",
+     "start": 66.544,
+     "ende": 67.052
+    },
+    {
+     "text": "one",
+     "start": 67.182,
+     "ende": 67.468
+    },
+    {
+     "text": "shadow,",
+     "start": 67.481,
+     "ende": 68.028
+    },
+    {
+     "text": "nothing",
+     "start": 68.276,
+     "ende": 68.666
+    },
+    {
+     "text": "stands",
+     "start": 68.679,
+     "ende": 69.096
+    },
+    {
+     "text": "up.",
+     "start": 69.109,
+     "ende": 69.409
+    }
+   ]
+  },
+  {
+   "nr": 22,
+   "zeile": 21,
+   "beat": 6,
+   "text": "My sister's room only ever had one.",
+   "start": 69.785,
+   "ende": 72.128,
+   "woerter": [
+    {
+     "text": "My",
+     "start": 69.815,
+     "ende": 70.023
+    },
+    {
+     "text": "sister's",
+     "start": 70.036,
+     "ende": 70.596
+    },
+    {
+     "text": "room",
+     "start": 70.609,
+     "ende": 70.909
+    },
+    {
+     "text": "only",
+     "start": 70.922,
+     "ende": 71.221
+    },
+    {
+     "text": "ever",
+     "start": 71.234,
+     "ende": 71.508
+    },
+    {
+     "text": "had",
+     "start": 71.521,
+     "ende": 71.742
+    },
+    {
+     "text": "one.",
+     "start": 71.755,
+     "ende": 72.094
+    }
+   ]
+  },
+  {
+   "nr": 23,
+   "zeile": 22,
+   "beat": 6,
+   "text": "We leave a bulb burning in there anyway.",
+   "start": 72.448,
+   "ende": 74.544,
+   "woerter": [
+    {
+     "text": "We",
+     "start": 72.478,
+     "ende": 72.661
+    },
+    {
+     "text": "leave",
+     "start": 72.674,
+     "ende": 72.882
+    },
+    {
+     "text": "a",
+     "start": 72.895,
+     "ende": 72.986
+    },
+    {
+     "text": "bulb",
+     "start": 72.999,
+     "ende": 73.364
+    },
+    {
+     "text": "burning",
+     "start": 73.377,
+     "ende": 73.754
+    },
+    {
+     "text": "in",
+     "start": 73.767,
+     "ende": 73.845
+    },
+    {
+     "text": "there",
+     "start": 73.858,
+     "ende": 74.028
+    },
+    {
+     "text": "anyway.",
+     "start": 74.041,
+     "ende": 74.544
+    }
+   ]
+  },
+  {
+   "nr": 24,
+   "zeile": 23,
+   "beat": 6,
+   "text": "The light is for whatever is standing in it now.",
+   "start": 74.864,
+   "ende": 77.32,
+   "woerter": [
+    {
+     "text": "The",
+     "start": 74.894,
+     "ende": 75.05
+    },
+    {
+     "text": "light",
+     "start": 75.063,
+     "ende": 75.362
+    },
+    {
+     "text": "is",
+     "start": 75.375,
+     "ende": 75.506
+    },
+    {
+     "text": "for",
+     "start": 75.519,
+     "ende": 75.675
+    },
+    {
+     "text": "whatever",
+     "start": 75.688,
+     "ende": 76.092
+    },
+    {
+     "text": "is",
+     "start": 76.105,
+     "ende": 76.222
+    },
+    {
+     "text": "standing",
+     "start": 76.235,
+     "ende": 76.717
+    },
+    {
+     "text": "in",
+     "start": 76.73,
+     "ende": 76.808
+    },
+    {
+     "text": "it",
+     "start": 76.821,
+     "ende": 76.925
+    },
+    {
+     "text": "now.",
+     "start": 76.938,
+     "ende": 77.32
+    }
+   ]
+  },
+  {
+   "nr": 25,
+   "zeile": 24,
+   "beat": 7,
+   "text": "And Mom still sets a plate for her every night.",
+   "start": 78.32,
+   "ende": 81.069,
+   "woerter": [
+    {
+     "text": "And",
+     "start": 78.35,
+     "ende": 78.533
+    },
+    {
+     "text": "Mom",
+     "start": 78.546,
+     "ende": 78.884
+    },
+    {
+     "text": "still",
+     "start": 78.897,
+     "ende": 79.236
+    },
+    {
+     "text": "sets",
+     "start": 79.249,
+     "ende": 79.535
+    },
+    {
+     "text": "a",
+     "start": 79.548,
+     "ende": 79.613
+    },
+    {
+     "text": "plate",
+     "start": 79.626,
+     "ende": 79.952
+    },
+    {
+     "text": "for",
+     "start": 79.965,
+     "ende": 80.121
+    },
+    {
+     "text": "her",
+     "start": 80.134,
+     "ende": 80.33
+    },
+    {
+     "text": "every",
+     "start": 80.343,
+     "ende": 80.616
+    },
+    {
+     "text": "night.",
+     "start": 80.629,
+     "ende": 81.046
+    }
+   ]
+  },
+  {
+   "nr": 26,
+   "zeile": 25,
+   "beat": 7,
+   "text": "She has to. That is the second rule.",
+   "start": 81.389,
+   "ende": 84.538,
+   "woerter": [
+    {
+     "text": "She",
+     "start": 81.419,
+     "ende": 81.706
+    },
+    {
+     "text": "has",
+     "start": 81.719,
+     "ende": 82.018
+    },
+    {
+     "text": "to.",
+     "start": 82.031,
+     "ende": 82.305
+    },
+    {
+     "text": "That",
+     "start": 83.205,
+     "ende": 83.492
+    },
+    {
+     "text": "is",
+     "start": 83.505,
+     "ende": 83.635
+    },
+    {
+     "text": "the",
+     "start": 83.648,
+     "ende": 83.752
+    },
+    {
+     "text": "second",
+     "start": 83.765,
+     "ende": 84.13
+    },
+    {
+     "text": "rule.",
+     "start": 84.143,
+     "ende": 84.538
+    }
+   ]
+  },
+  {
+   "nr": 27,
+   "zeile": 26,
+   "beat": 7,
+   "text": "What is the rule in your town? Tell me below.",
+   "start": 84.858,
+   "ende": 88.274,
+   "woerter": [
+    {
+     "text": "What",
+     "start": 84.888,
+     "ende": 85.097
+    },
+    {
+     "text": "is",
+     "start": 85.11,
+     "ende": 85.227
+    },
+    {
+     "text": "the",
+     "start": 85.24,
+     "ende": 85.357
+    },
+    {
+     "text": "rule",
+     "start": 85.37,
+     "ende": 85.696
+    },
+    {
+     "text": "in",
+     "start": 85.709,
+     "ende": 85.8
+    },
+    {
+     "text": "your",
+     "start": 85.813,
+     "ende": 85.93
+    },
+    {
+     "text": "town?",
+     "start": 85.943,
+     "ende": 86.451
+    },
+    {
+     "text": "Tell",
+     "start": 87.351,
+     "ende": 87.586
+    },
+    {
+     "text": "me",
+     "start": 87.599,
+     "ende": 87.729
+    },
+    {
+     "text": "below.",
+     "start": 87.742,
+     "ende": 88.224
+    }
+   ]
+  }
+ ],
+ "woerter": [
+  {
+   "text": "In",
+   "start": 0.18,
+   "ende": 0.375,
+   "zeile": 0
+  },
+  {
+   "text": "this",
+   "start": 0.388,
+   "ende": 0.61,
+   "zeile": 0
+  },
+  {
+   "text": "town,",
+   "start": 0.623,
+   "ende": 1.013,
+   "zeile": 0
+  },
+  {
+   "text": "nobody",
+   "start": 1.248,
+   "ende": 1.638,
+   "zeile": 0
+  },
+  {
+   "text": "turns",
+   "start": 1.651,
+   "ende": 2.016,
+   "zeile": 0
+  },
+  {
+   "text": "the",
+   "start": 2.029,
+   "ende": 2.146,
+   "zeile": 0
+  },
+  {
+   "text": "light",
+   "start": 2.159,
+   "ende": 2.433,
+   "zeile": 0
+  },
+  {
+   "text": "off.",
+   "start": 2.446,
+   "ende": 2.859,
+   "zeile": 0
+  },
+  {
+   "text": "Not",
+   "start": 3.209,
+   "ende": 3.508,
+   "zeile": 1
+  },
+  {
+   "text": "at",
+   "start": 3.521,
+   "ende": 3.612,
+   "zeile": 1
+  },
+  {
+   "text": "night.",
+   "start": 3.625,
+   "ende": 4.055,
+   "zeile": 1
+  },
+  {
+   "text": "Not",
+   "start": 4.956,
+   "ende": 5.268,
+   "zeile": 1
+  },
+  {
+   "text": "ever.",
+   "start": 5.281,
+   "ende": 5.681,
+   "zeile": 1
+  },
+  {
+   "text": "Every",
+   "start": 6.411,
+   "ende": 6.776,
+   "zeile": 2
+  },
+  {
+   "text": "room",
+   "start": 6.789,
+   "ende": 7.075,
+   "zeile": 2
+  },
+  {
+   "text": "has",
+   "start": 7.088,
+   "ende": 7.375,
+   "zeile": 2
+  },
+  {
+   "text": "two",
+   "start": 7.388,
+   "ende": 7.609,
+   "zeile": 2
+  },
+  {
+   "text": "bulbs.",
+   "start": 7.622,
+   "ende": 8.221,
+   "zeile": 2
+  },
+  {
+   "text": "One",
+   "start": 9.122,
+   "ende": 9.447,
+   "zeile": 2
+  },
+  {
+   "text": "burning,",
+   "start": 9.46,
+   "ende": 9.89,
+   "zeile": 2
+  },
+  {
+   "text": "one",
+   "start": 10.176,
+   "ende": 10.437,
+   "zeile": 2
+  },
+  {
+   "text": "spare.",
+   "start": 10.45,
+   "ende": 10.982,
+   "zeile": 2
+  },
+  {
+   "text": "Kids",
+   "start": 11.332,
+   "ende": 11.658,
+   "zeile": 3
+  },
+  {
+   "text": "here",
+   "start": 11.671,
+   "ende": 11.905,
+   "zeile": 3
+  },
+  {
+   "text": "learn",
+   "start": 11.918,
+   "ende": 12.139,
+   "zeile": 3
+  },
+  {
+   "text": "to",
+   "start": 12.152,
+   "ende": 12.257,
+   "zeile": 3
+  },
+  {
+   "text": "change",
+   "start": 12.27,
+   "ende": 12.608,
+   "zeile": 3
+  },
+  {
+   "text": "a",
+   "start": 12.621,
+   "ende": 12.686,
+   "zeile": 3
+  },
+  {
+   "text": "bulb",
+   "start": 12.699,
+   "ende": 13.051,
+   "zeile": 3
+  },
+  {
+   "text": "before",
+   "start": 13.064,
+   "ende": 13.415,
+   "zeile": 3
+  },
+  {
+   "text": "they",
+   "start": 13.428,
+   "ende": 13.546,
+   "zeile": 3
+  },
+  {
+   "text": "learn",
+   "start": 13.559,
+   "ende": 13.845,
+   "zeile": 3
+  },
+  {
+   "text": "to",
+   "start": 13.858,
+   "ende": 13.975,
+   "zeile": 3
+  },
+  {
+   "text": "read.",
+   "start": 13.988,
+   "ende": 14.416,
+   "zeile": 3
+  },
+  {
+   "text": "The",
+   "start": 14.766,
+   "ende": 14.909,
+   "zeile": 4
+  },
+  {
+   "text": "power",
+   "start": 14.922,
+   "ende": 15.313,
+   "zeile": 4
+  },
+  {
+   "text": "bill",
+   "start": 15.326,
+   "ende": 15.599,
+   "zeile": 4
+  },
+  {
+   "text": "is",
+   "start": 15.612,
+   "ende": 15.742,
+   "zeile": 4
+  },
+  {
+   "text": "the",
+   "start": 15.755,
+   "ende": 15.873,
+   "zeile": 4
+  },
+  {
+   "text": "biggest",
+   "start": 15.886,
+   "ende": 16.328,
+   "zeile": 4
+  },
+  {
+   "text": "in",
+   "start": 16.341,
+   "ende": 16.393,
+   "zeile": 4
+  },
+  {
+   "text": "the",
+   "start": 16.406,
+   "ende": 16.472,
+   "zeile": 4
+  },
+  {
+   "text": "county.",
+   "start": 16.485,
+   "ende": 17.012,
+   "zeile": 4
+  },
+  {
+   "text": "Nobody",
+   "start": 17.362,
+   "ende": 17.843,
+   "zeile": 5
+  },
+  {
+   "text": "complains.",
+   "start": 17.856,
+   "ende": 18.677,
+   "zeile": 5
+  },
+  {
+   "text": "Nobody",
+   "start": 19.577,
+   "ende": 20.098,
+   "zeile": 5
+  },
+  {
+   "text": "even",
+   "start": 20.111,
+   "ende": 20.385,
+   "zeile": 5
+  },
+  {
+   "text": "asks.",
+   "start": 20.398,
+   "ende": 21.062,
+   "zeile": 5
+  },
+  {
+   "text": "Strangers",
+   "start": 21.437,
+   "ende": 22.101,
+   "zeile": 6
+  },
+  {
+   "text": "ask.",
+   "start": 22.114,
+   "ende": 22.635,
+   "zeile": 6
+  },
+  {
+   "text": "We",
+   "start": 23.535,
+   "ende": 23.705,
+   "zeile": 6
+  },
+  {
+   "text": "just",
+   "start": 23.718,
+   "ende": 24.03,
+   "zeile": 6
+  },
+  {
+   "text": "smile",
+   "start": 24.043,
+   "ende": 24.473,
+   "zeile": 6
+  },
+  {
+   "text": "at",
+   "start": 24.486,
+   "ende": 24.59,
+   "zeile": 6
+  },
+  {
+   "text": "them.",
+   "start": 24.603,
+   "ende": 24.929,
+   "zeile": 6
+  },
+  {
+   "text": "My",
+   "start": 25.693,
+   "ende": 25.889,
+   "zeile": 7
+  },
+  {
+   "text": "little",
+   "start": 25.902,
+   "ende": 26.188,
+   "zeile": 7
+  },
+  {
+   "text": "sister",
+   "start": 26.201,
+   "ende": 26.67,
+   "zeile": 7
+  },
+  {
+   "text": "asked.",
+   "start": 26.683,
+   "ende": 27.204,
+   "zeile": 7
+  },
+  {
+   "text": "Then",
+   "start": 27.601,
+   "ende": 27.9,
+   "zeile": 8
+  },
+  {
+   "text": "she",
+   "start": 27.913,
+   "ende": 28.109,
+   "zeile": 8
+  },
+  {
+   "text": "did",
+   "start": 28.122,
+   "ende": 28.369,
+   "zeile": 8
+  },
+  {
+   "text": "something",
+   "start": 28.382,
+   "ende": 28.799,
+   "zeile": 8
+  },
+  {
+   "text": "worse.",
+   "start": 28.812,
+   "ende": 29.359,
+   "zeile": 8
+  },
+  {
+   "text": "She",
+   "start": 30.259,
+   "ende": 30.52,
+   "zeile": 8
+  },
+  {
+   "text": "flipped",
+   "start": 30.533,
+   "ende": 30.923,
+   "zeile": 8
+  },
+  {
+   "text": "the",
+   "start": 30.936,
+   "ende": 31.028,
+   "zeile": 8
+  },
+  {
+   "text": "switch.",
+   "start": 31.041,
+   "ende": 31.639,
+   "zeile": 8
+  },
+  {
+   "text": "Just",
+   "start": 32.293,
+   "ende": 32.606,
+   "zeile": 9
+  },
+  {
+   "text": "once.",
+   "start": 32.619,
+   "ende": 33.166,
+   "zeile": 9
+  },
+  {
+   "text": "Just",
+   "start": 34.066,
+   "ende": 34.353,
+   "zeile": 9
+  },
+  {
+   "text": "to",
+   "start": 34.366,
+   "ende": 34.444,
+   "zeile": 9
+  },
+  {
+   "text": "see.",
+   "start": 34.457,
+   "ende": 34.9,
+   "zeile": 9
+  },
+  {
+   "text": "The",
+   "start": 36.151,
+   "ende": 36.307,
+   "zeile": 10
+  },
+  {
+   "text": "dark",
+   "start": 36.32,
+   "ende": 36.645,
+   "zeile": 10
+  },
+  {
+   "text": "came",
+   "start": 36.658,
+   "ende": 36.919,
+   "zeile": 10
+  },
+  {
+   "text": "in.",
+   "start": 36.932,
+   "ende": 37.296,
+   "zeile": 10
+  },
+  {
+   "text": "Not",
+   "start": 38.166,
+   "ende": 38.465,
+   "zeile": 11
+  },
+  {
+   "text": "like",
+   "start": 38.478,
+   "ende": 38.7,
+   "zeile": 11
+  },
+  {
+   "text": "night",
+   "start": 38.713,
+   "ende": 39.025,
+   "zeile": 11
+  },
+  {
+   "text": "comes",
+   "start": 39.038,
+   "ende": 39.338,
+   "zeile": 11
+  },
+  {
+   "text": "in.",
+   "start": 39.351,
+   "ende": 39.637,
+   "zeile": 11
+  },
+  {
+   "text": "Night",
+   "start": 40.538,
+   "ende": 40.876,
+   "zeile": 11
+  },
+  {
+   "text": "is",
+   "start": 40.889,
+   "ende": 41.032,
+   "zeile": 11
+  },
+  {
+   "text": "slow.",
+   "start": 41.045,
+   "ende": 41.579,
+   "zeile": 11
+  },
+  {
+   "text": "This",
+   "start": 41.936,
+   "ende": 42.209,
+   "zeile": 12
+  },
+  {
+   "text": "came",
+   "start": 42.222,
+   "ende": 42.483,
+   "zeile": 12
+  },
+  {
+   "text": "in",
+   "start": 42.496,
+   "ende": 42.613,
+   "zeile": 12
+  },
+  {
+   "text": "like",
+   "start": 42.626,
+   "ende": 42.834,
+   "zeile": 12
+  },
+  {
+   "text": "it",
+   "start": 42.847,
+   "ende": 42.913,
+   "zeile": 12
+  },
+  {
+   "text": "had",
+   "start": 42.926,
+   "ende": 43.056,
+   "zeile": 12
+  },
+  {
+   "text": "been",
+   "start": 43.069,
+   "ende": 43.225,
+   "zeile": 12
+  },
+  {
+   "text": "waiting",
+   "start": 43.238,
+   "ende": 43.603,
+   "zeile": 12
+  },
+  {
+   "text": "at",
+   "start": 43.616,
+   "ende": 43.707,
+   "zeile": 12
+  },
+  {
+   "text": "the",
+   "start": 43.72,
+   "ende": 43.824,
+   "zeile": 12
+  },
+  {
+   "text": "edge",
+   "start": 43.837,
+   "ende": 44.124,
+   "zeile": 12
+  },
+  {
+   "text": "of",
+   "start": 44.137,
+   "ende": 44.215,
+   "zeile": 12
+  },
+  {
+   "text": "the",
+   "start": 44.228,
+   "ende": 44.319,
+   "zeile": 12
+  },
+  {
+   "text": "room.",
+   "start": 44.332,
+   "ende": 44.735,
+   "zeile": 12
+  },
+  {
+   "text": "And",
+   "start": 45.123,
+   "ende": 45.292,
+   "zeile": 13
+  },
+  {
+   "text": "her",
+   "start": 45.305,
+   "ende": 45.462,
+   "zeile": 13
+  },
+  {
+   "text": "shadow",
+   "start": 45.475,
+   "ende": 45.904,
+   "zeile": 13
+  },
+  {
+   "text": "stood",
+   "start": 45.917,
+   "ende": 46.191,
+   "zeile": 13
+  },
+  {
+   "text": "up",
+   "start": 46.204,
+   "ende": 46.36,
+   "zeile": 13
+  },
+  {
+   "text": "off",
+   "start": 46.373,
+   "ende": 46.568,
+   "zeile": 13
+  },
+  {
+   "text": "the",
+   "start": 46.581,
+   "ende": 46.673,
+   "zeile": 13
+  },
+  {
+   "text": "wall.",
+   "start": 46.686,
+   "ende": 47.104,
+   "zeile": 13
+  },
+  {
+   "text": "Here",
+   "start": 48.634,
+   "ende": 48.869,
+   "zeile": 14
+  },
+  {
+   "text": "is",
+   "start": 48.882,
+   "ende": 49.012,
+   "zeile": 14
+  },
+  {
+   "text": "what",
+   "start": 49.025,
+   "ende": 49.207,
+   "zeile": 14
+  },
+  {
+   "text": "nobody",
+   "start": 49.22,
+   "ende": 49.637,
+   "zeile": 14
+  },
+  {
+   "text": "tells",
+   "start": 49.65,
+   "ende": 49.963,
+   "zeile": 14
+  },
+  {
+   "text": "you",
+   "start": 49.976,
+   "ende": 50.106,
+   "zeile": 14
+  },
+  {
+   "text": "until",
+   "start": 50.119,
+   "ende": 50.444,
+   "zeile": 14
+  },
+  {
+   "text": "you",
+   "start": 50.457,
+   "ende": 50.588,
+   "zeile": 14
+  },
+  {
+   "text": "are",
+   "start": 50.601,
+   "ende": 50.77,
+   "zeile": 14
+  },
+  {
+   "text": "old",
+   "start": 50.783,
+   "ende": 50.991,
+   "zeile": 14
+  },
+  {
+   "text": "enough.",
+   "start": 51.004,
+   "ende": 51.473,
+   "zeile": 14
+  },
+  {
+   "text": "The",
+   "start": 51.843,
+   "ende": 51.999,
+   "zeile": 15
+  },
+  {
+   "text": "lights",
+   "start": 52.012,
+   "ende": 52.338,
+   "zeile": 15
+  },
+  {
+   "text": "are",
+   "start": 52.351,
+   "ende": 52.429,
+   "zeile": 15
+  },
+  {
+   "text": "not",
+   "start": 52.442,
+   "ende": 52.689,
+   "zeile": 15
+  },
+  {
+   "text": "keeping",
+   "start": 52.702,
+   "ende": 53.041,
+   "zeile": 15
+  },
+  {
+   "text": "the",
+   "start": 53.054,
+   "ende": 53.145,
+   "zeile": 15
+  },
+  {
+   "text": "dark",
+   "start": 53.158,
+   "ende": 53.471,
+   "zeile": 15
+  },
+  {
+   "text": "out.",
+   "start": 53.484,
+   "ende": 53.874,
+   "zeile": 15
+  },
+  {
+   "text": "They",
+   "start": 54.239,
+   "ende": 54.421,
+   "zeile": 16
+  },
+  {
+   "text": "are",
+   "start": 54.434,
+   "ende": 54.565,
+   "zeile": 16
+  },
+  {
+   "text": "keeping",
+   "start": 54.578,
+   "ende": 54.968,
+   "zeile": 16
+  },
+  {
+   "text": "our",
+   "start": 54.981,
+   "ende": 55.098,
+   "zeile": 16
+  },
+  {
+   "text": "shadows",
+   "start": 55.111,
+   "ende": 55.593,
+   "zeile": 16
+  },
+  {
+   "text": "flat.",
+   "start": 55.606,
+   "ende": 56.075,
+   "zeile": 16
+  },
+  {
+   "text": "Flat",
+   "start": 56.447,
+   "ende": 56.89,
+   "zeile": 17
+  },
+  {
+   "text": "on",
+   "start": 56.903,
+   "ende": 57.007,
+   "zeile": 17
+  },
+  {
+   "text": "the",
+   "start": 57.02,
+   "ende": 57.098,
+   "zeile": 17
+  },
+  {
+   "text": "wall,",
+   "start": 57.111,
+   "ende": 57.463,
+   "zeile": 17
+  },
+  {
+   "text": "where",
+   "start": 57.658,
+   "ende": 57.788,
+   "zeile": 17
+  },
+  {
+   "text": "they",
+   "start": 57.801,
+   "ende": 57.931,
+   "zeile": 17
+  },
+  {
+   "text": "belong.",
+   "start": 57.944,
+   "ende": 58.517,
+   "zeile": 17
+  },
+  {
+   "text": "Two",
+   "start": 59.47,
+   "ende": 59.756,
+   "zeile": 18
+  },
+  {
+   "text": "bulbs.",
+   "start": 59.769,
+   "ende": 60.407,
+   "zeile": 18
+  },
+  {
+   "text": "That",
+   "start": 61.308,
+   "ende": 61.581,
+   "zeile": 18
+  },
+  {
+   "text": "is",
+   "start": 61.594,
+   "ende": 61.724,
+   "zeile": 18
+  },
+  {
+   "text": "the",
+   "start": 61.737,
+   "ende": 61.829,
+   "zeile": 18
+  },
+  {
+   "text": "whole",
+   "start": 61.842,
+   "ende": 62.089,
+   "zeile": 18
+  },
+  {
+   "text": "trick.",
+   "start": 62.102,
+   "ende": 62.61,
+   "zeile": 18
+  },
+  {
+   "text": "One",
+   "start": 62.993,
+   "ende": 63.28,
+   "zeile": 19
+  },
+  {
+   "text": "can",
+   "start": 63.293,
+   "ende": 63.462,
+   "zeile": 19
+  },
+  {
+   "text": "go",
+   "start": 63.475,
+   "ende": 63.722,
+   "zeile": 19
+  },
+  {
+   "text": "out,",
+   "start": 63.735,
+   "ende": 64.035,
+   "zeile": 19
+  },
+  {
+   "text": "if",
+   "start": 64.282,
+   "ende": 64.4,
+   "zeile": 19
+  },
+  {
+   "text": "the",
+   "start": 64.413,
+   "ende": 64.53,
+   "zeile": 19
+  },
+  {
+   "text": "other",
+   "start": 64.543,
+   "ende": 64.842,
+   "zeile": 19
+  },
+  {
+   "text": "is",
+   "start": 64.855,
+   "ende": 65.012,
+   "zeile": 19
+  },
+  {
+   "text": "already",
+   "start": 65.025,
+   "ende": 65.402,
+   "zeile": 19
+  },
+  {
+   "text": "burning.",
+   "start": 65.415,
+   "ende": 65.897,
+   "zeile": 19
+  },
+  {
+   "text": "Two",
+   "start": 66.27,
+   "ende": 66.531,
+   "zeile": 20
+  },
+  {
+   "text": "lights,",
+   "start": 66.544,
+   "ende": 67.052,
+   "zeile": 20
+  },
+  {
+   "text": "one",
+   "start": 67.182,
+   "ende": 67.468,
+   "zeile": 20
+  },
+  {
+   "text": "shadow,",
+   "start": 67.481,
+   "ende": 68.028,
+   "zeile": 20
+  },
+  {
+   "text": "nothing",
+   "start": 68.276,
+   "ende": 68.666,
+   "zeile": 20
+  },
+  {
+   "text": "stands",
+   "start": 68.679,
+   "ende": 69.096,
+   "zeile": 20
+  },
+  {
+   "text": "up.",
+   "start": 69.109,
+   "ende": 69.409,
+   "zeile": 20
+  },
+  {
+   "text": "My",
+   "start": 69.815,
+   "ende": 70.023,
+   "zeile": 21
+  },
+  {
+   "text": "sister's",
+   "start": 70.036,
+   "ende": 70.596,
+   "zeile": 21
+  },
+  {
+   "text": "room",
+   "start": 70.609,
+   "ende": 70.909,
+   "zeile": 21
+  },
+  {
+   "text": "only",
+   "start": 70.922,
+   "ende": 71.221,
+   "zeile": 21
+  },
+  {
+   "text": "ever",
+   "start": 71.234,
+   "ende": 71.508,
+   "zeile": 21
+  },
+  {
+   "text": "had",
+   "start": 71.521,
+   "ende": 71.742,
+   "zeile": 21
+  },
+  {
+   "text": "one.",
+   "start": 71.755,
+   "ende": 72.094,
+   "zeile": 21
+  },
+  {
+   "text": "We",
+   "start": 72.478,
+   "ende": 72.661,
+   "zeile": 22
+  },
+  {
+   "text": "leave",
+   "start": 72.674,
+   "ende": 72.882,
+   "zeile": 22
+  },
+  {
+   "text": "a",
+   "start": 72.895,
+   "ende": 72.986,
+   "zeile": 22
+  },
+  {
+   "text": "bulb",
+   "start": 72.999,
+   "ende": 73.364,
+   "zeile": 22
+  },
+  {
+   "text": "burning",
+   "start": 73.377,
+   "ende": 73.754,
+   "zeile": 22
+  },
+  {
+   "text": "in",
+   "start": 73.767,
+   "ende": 73.845,
+   "zeile": 22
+  },
+  {
+   "text": "there",
+   "start": 73.858,
+   "ende": 74.028,
+   "zeile": 22
+  },
+  {
+   "text": "anyway.",
+   "start": 74.041,
+   "ende": 74.544,
+   "zeile": 22
+  },
+  {
+   "text": "The",
+   "start": 74.894,
+   "ende": 75.05,
+   "zeile": 23
+  },
+  {
+   "text": "light",
+   "start": 75.063,
+   "ende": 75.362,
+   "zeile": 23
+  },
+  {
+   "text": "is",
+   "start": 75.375,
+   "ende": 75.506,
+   "zeile": 23
+  },
+  {
+   "text": "for",
+   "start": 75.519,
+   "ende": 75.675,
+   "zeile": 23
+  },
+  {
+   "text": "whatever",
+   "start": 75.688,
+   "ende": 76.092,
+   "zeile": 23
+  },
+  {
+   "text": "is",
+   "start": 76.105,
+   "ende": 76.222,
+   "zeile": 23
+  },
+  {
+   "text": "standing",
+   "start": 76.235,
+   "ende": 76.717,
+   "zeile": 23
+  },
+  {
+   "text": "in",
+   "start": 76.73,
+   "ende": 76.808,
+   "zeile": 23
+  },
+  {
+   "text": "it",
+   "start": 76.821,
+   "ende": 76.925,
+   "zeile": 23
+  },
+  {
+   "text": "now.",
+   "start": 76.938,
+   "ende": 77.32,
+   "zeile": 23
+  },
+  {
+   "text": "And",
+   "start": 78.35,
+   "ende": 78.533,
+   "zeile": 24
+  },
+  {
+   "text": "Mom",
+   "start": 78.546,
+   "ende": 78.884,
+   "zeile": 24
+  },
+  {
+   "text": "still",
+   "start": 78.897,
+   "ende": 79.236,
+   "zeile": 24
+  },
+  {
+   "text": "sets",
+   "start": 79.249,
+   "ende": 79.535,
+   "zeile": 24
+  },
+  {
+   "text": "a",
+   "start": 79.548,
+   "ende": 79.613,
+   "zeile": 24
+  },
+  {
+   "text": "plate",
+   "start": 79.626,
+   "ende": 79.952,
+   "zeile": 24
+  },
+  {
+   "text": "for",
+   "start": 79.965,
+   "ende": 80.121,
+   "zeile": 24
+  },
+  {
+   "text": "her",
+   "start": 80.134,
+   "ende": 80.33,
+   "zeile": 24
+  },
+  {
+   "text": "every",
+   "start": 80.343,
+   "ende": 80.616,
+   "zeile": 24
+  },
+  {
+   "text": "night.",
+   "start": 80.629,
+   "ende": 81.046,
+   "zeile": 24
+  },
+  {
+   "text": "She",
+   "start": 81.419,
+   "ende": 81.706,
+   "zeile": 25
+  },
+  {
+   "text": "has",
+   "start": 81.719,
+   "ende": 82.018,
+   "zeile": 25
+  },
+  {
+   "text": "to.",
+   "start": 82.031,
+   "ende": 82.305,
+   "zeile": 25
+  },
+  {
+   "text": "That",
+   "start": 83.205,
+   "ende": 83.492,
+   "zeile": 25
+  },
+  {
+   "text": "is",
+   "start": 83.505,
+   "ende": 83.635,
+   "zeile": 25
+  },
+  {
+   "text": "the",
+   "start": 83.648,
+   "ende": 83.752,
+   "zeile": 25
+  },
+  {
+   "text": "second",
+   "start": 83.765,
+   "ende": 84.13,
+   "zeile": 25
+  },
+  {
+   "text": "rule.",
+   "start": 84.143,
+   "ende": 84.538,
+   "zeile": 25
+  },
+  {
+   "text": "What",
+   "start": 84.888,
+   "ende": 85.097,
+   "zeile": 26
+  },
+  {
+   "text": "is",
+   "start": 85.11,
+   "ende": 85.227,
+   "zeile": 26
+  },
+  {
+   "text": "the",
+   "start": 85.24,
+   "ende": 85.357,
+   "zeile": 26
+  },
+  {
+   "text": "rule",
+   "start": 85.37,
+   "ende": 85.696,
+   "zeile": 26
+  },
+  {
+   "text": "in",
+   "start": 85.709,
+   "ende": 85.8,
+   "zeile": 26
+  },
+  {
+   "text": "your",
+   "start": 85.813,
+   "ende": 85.93,
+   "zeile": 26
+  },
+  {
+   "text": "town?",
+   "start": 85.943,
+   "ende": 86.451,
+   "zeile": 26
+  },
+  {
+   "text": "Tell",
+   "start": 87.351,
+   "ende": 87.586,
+   "zeile": 26
+  },
+  {
+   "text": "me",
+   "start": 87.599,
+   "ende": 87.729,
+   "zeile": 26
+  },
+  {
+   "text": "below.",
+   "start": 87.742,
+   "ende": 88.224,
+   "zeile": 26
+  }
+ ]
+}
