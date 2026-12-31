@@ -18,7 +18,7 @@ def marken(pfad, text):
     pcm = subprocess.run(["ffmpeg", "-v", "error", "-i", pfad, "-f", "s16le", "-ac", "1", "-ar", "16000", "pipe:1"],
                          stdout=subprocess.PIPE, check=True).stdout
     woerter = [w for w in (re.sub(r"[^a-z']", "", x.lower().replace("\u2019", "'")).strip("'")
-                           for x in text.split()) if w]
+                           for x in re.split(r"[\s\-]+", text)) if w]
     d = Decoder(samprate=16000, bestpath=False, beam=1e-80, wbeam=1e-60, pbeam=1e-80, loglevel="FATAL")
     for w in set(woerter):
         if d.lookup_word(w) is None:

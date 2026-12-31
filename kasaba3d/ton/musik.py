@@ -179,7 +179,7 @@ def komponieren(beats, dauer, cfg, arbeit):
     roh = subprocess.run(["ffmpeg", "-v", "error", "-i", wav, "-f", "f32le", "-ac", "2",
                           "-ar", str(RATE), "pipe:1"], stdout=subprocess.PIPE, check=True).stdout
     m = np.frombuffer(roh, np.float32).reshape(-1, 2).astype(np.float64)
-    laenge = int(dauer * RATE)
+    laenge = round(dauer * RATE)
     m = np.pad(m, ((0, max(0, laenge - len(m))), (0, 0)))[:laenge].copy()
     aus = int(0.3 * RATE)
     m[-aus:] *= np.linspace(1, 0, aus)[:, None]
