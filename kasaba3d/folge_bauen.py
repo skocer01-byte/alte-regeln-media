@@ -16,7 +16,7 @@ sys.path.insert(0, KIT)
 
 PROFILE = {
     #            breite, hoehe, bilder/s, crf
-    "vorschau": (720, 1280, 15, 21),
+    "vorschau": (540, 960, 15, 21),
     "blatt":    (360, 640, 30, 21),
     "final":    (1080, 1920, 30, 17),
 }
@@ -131,7 +131,7 @@ def rendern(folge, nr, profil, ziel, proben):
         R.final(sc, b, h, samples=int(os.environ.get("SAMPLES", schnitt.get("samples", 32))))
         licht.setzen(sc, hinter_kamera=k.o, **dict(schnitt.get("licht", {}), **e.get("licht", {})))
     else:
-        R.vorschau(sc, b, h, schatten=True, aa='5')
+        R.vorschau(sc, b, h, schatten=profil == "blatt", aa='5')
     if proben:
         bilder = [a + int((z - a) * p) for p in proben]
     n = zusammenfassen(sc, [szenenzeit(i) for i in bilder], posieren)
