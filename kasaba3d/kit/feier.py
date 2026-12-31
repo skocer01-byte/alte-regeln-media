@@ -53,9 +53,10 @@ def kueche_party(aktion="torte"):
     fragt      Oma nah am Stueck (spricht als grandma), alle schuetteln
                langsam den Kopf
     isst       Oma kaut in Zeitlupe, bei "platzt" platzt ein Ballon
+    kaut       wie isst, aber extrem nah, fuer den ersten Satz der Folge
     leer       leerer Teller, sonst nichts"""
     return {"torte": _torte, "letztes": _letztes, "oma": _oma, "fragt": lambda: _omanah("fragt"),
-            "isst": lambda: _omanah("isst"), "leer": _leerteller}[aktion]()
+            "isst": lambda: _omanah("isst"), "kaut": lambda: _omanah("kaut"), "leer": _leerteller}[aktion]()
 
 
 def _torte():
@@ -142,6 +143,7 @@ def _oma():
 
 
 def _omanah(aktion):
+    nah, aktion = aktion == "kaut", "isst" if aktion == "kaut" else aktion
     d, _, to, st, bal = _feier((0,), baby=False, thron=False)
     to.rotation_euler.z = -math.pi / 8
     o = F.figur(name="oma", pos=(TX_, 4.75, 0.35), ausdruck="froh", **leute.OMA)
@@ -191,6 +193,8 @@ def _omanah(aktion):
             r_ = max(0, r)
             f.location = (kopf0[0] + a * min(1.2, r_ * 6), kopf0[1] - 0.5 + b * 0.4, kopf0[2] + c * min(1.0, r_ * 5) - 2.6 * r_ * r_)
             f.rotation_euler = (a * 9 * r_, b * 9 * r_, c * 5)
+    if nah:                                    # faengt schon mit vollem Mund an
+        return Szene((0.25, -0.35, 4.0), 36, (1.52, 0, 0), lambda t: posieren(t + 0.75), 3.0)
     return Szene((0.25, -4.0, 4.3), 36, (1.42, 0, 0), posieren, 3.5, dict(platzt=PLATZT) if aktion == "isst" else None)
 
 

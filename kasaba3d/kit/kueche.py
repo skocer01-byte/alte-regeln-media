@@ -225,6 +225,12 @@ def _kevin():
     BISS, SALZ, SCHOCK = 1.0, 2.3, 3.6
     im_mund = R.lasagne((0.0, -0.84, -0.50), k.kopf, foto=True, s=1.05)
     im_mund.rotation_euler = (0.15, 0, 0)
+    # Mama rueckt ab, sonst ragt ihr Glotzauge in Kevins Gesicht
+    d["mom"].wurzel.location.x += 0.40
+    d["mom"].grundstellung()
+    for o in bpy.data.objects:
+        if o.name.split(".")[0] in ("stuhl", "lehne") and abs(o.location.x - PLATZ["mom"]) < 0.01:
+            o.location.x += 0.40
 
     def posieren(t):
         _sitzen(d, t)

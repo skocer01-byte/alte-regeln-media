@@ -92,10 +92,13 @@ def schlange(aktion="baeckerei"):
 
 
 def messer(aktion="teilen"):
-    """keks    ein einziger Keks auf dem Teller, sechs Leute schauen weg
+    """stuhl   der letzte freie Stuhl, fuenf Leute stehen lieber
+       keks    ein einziger Keks auf dem Teller, sechs Leute schauen weg
        klein   alle halten ein winziges Messer hoch, bei "hoch"
        teilen  das Messer halbiert das Stueck, bei "eins", "zwei", "drei",
                "vier", die Haelften werden absurd klein"""
+    if aktion == "stuhl":
+        return _stuhl()
     from kueche import raum, tafelrunde, _sitzen, OBEN, PLATZ, TISCH
     raum()
     d = tafelrunde(extra=None, erzaehler=False)
@@ -162,3 +165,26 @@ def messer(aktion="teilen"):
     if aktion == "klein":
         return S.Szene((-0.2, -4.6, 4.2), 36, (1.44, 0, 0), posieren, 3.0, dict(hoch=HOCH))
     return S.Szene((0.0, -5.6, 4.4), 36, (1.42, 0, 0), posieren, 3.0)
+
+
+def _stuhl():
+    from besprechung import stuhl
+    S._leer(S.RAUMLICHT)
+    S._waende(13, 9, 7.2, (0.74, 0.70, 0.94, 1), seed=21)
+    L.fliesenboden(13, 9, a=(0.96, 0.92, 0.82, 1), b=(0.62, 0.56, 0.80, 1), seed=21, kachel=1.2, vorn=-7.0)
+    R.deckenlampe(x=-2.7, y=4.6, z=6.4, an=True)
+    R.deckenlampe(x=2.7, y=4.6, z=6.4, an=True)
+    stuhl(0, 3.0, 0.15, farbe=(0.98, 0.72, 0.22, 1), hoehe=1.1)
+    fs = [F.figur(name=n, pos=(x, y, 0), drehung=-0.12 * x, ausdruck="platt", **kw) for n, x, y, kw in
+          (("papa", -2.3, 3.6, leute.PAPA), ("mom", 2.3, 3.6, leute.MAMA), ("tante", -1.1, 5.6, leute.TANTE), ("haendler", 1.1, 5.6, leute.HAENDLER))]
+
+    def posieren(t):
+        for i, f in enumerate(fs):
+            f.zuruecksetzen()
+            B.leben(f, t, i * 1.1)
+            # Beine tun weh, aber niemand setzt sich
+            f.wurzel.rotation_euler.y += 0.05 * B.welle(t, 1.6, i)
+            s = 1 if f.wurzel.location.x < 0 else -1
+            schiel = B.weich((t + i * 0.5) % 2.0, 0.6, 0.7) - B.weich((t + i * 0.5) % 2.0, 1.1, 1.2)
+            B.kopf_drehen(f, s * (-0.7 + 1.2 * schiel), 0.15 - 0.4 * schiel)
+    return S.Szene((0.0, -6.2, 3.7), 36, (1.48, 0, 0), posieren, 3.0)

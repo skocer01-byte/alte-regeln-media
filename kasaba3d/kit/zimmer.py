@@ -447,6 +447,7 @@ class Wanderzimmer:
 def feld(aktion="leer"):
     """leer       Wiese, wo das Zimmer war. Nur der Tuerrahmen steht noch. Der
                   Erzaehler von hinten
+       oma        dasselbe, Oma steht daneben, zuckt mit den Schultern
        postkarte  Postkarte aus Spanien: das Zimmer mit Sonnenbrille am Strand
        lasagne    Oma stellt eine ganze Lasagne hin, bei "steht" (grandma)
        heim       Abendsonne, ab "kommt" laeuft das Zimmer braun gebrannt mit
@@ -475,7 +476,8 @@ def feld(aktion="leer"):
     F.klotz("schwelle", (0, 5.4, 0.05), (1.3, 0.2, 0.06), R.HOLZ, bevel=0.02)
     F.klotz("schalterplatte", (1.3, 5.20, 2.5), (0.11, 0.03, 0.17), (0.95, 0.94, 0.90, 1), bevel=0.02)
     KAM = ((0.0, -6.4, 3.4), 36, (1.505, 0, 0))
-    if aktion == "leer":
+    if aktion in ("leer", "oma"):
+        o_ = leute.handtasche(F.figur(name="oma", pos=(1.15, 2.7, 0), drehung=-0.15, ausdruck="platt", **leute.OMA)) if aktion == "oma" else None
         e = F.figur(name="erzaehler", pos=(-0.9, 2.6, 0), drehung=math.pi - 0.2, **leute.ERZAEHLER)
         kuh = F.leer("schmetterling", (0, 0, 0))
         fl = [F.klotz("schmetterling", (sx * 0.16, 0, 0), (0.15, 0.01, 0.12), (0.98, 0.52, 0.80, 1), bevel=0.02, eltern=kuh) for sx in (-1, 1)]
@@ -484,6 +486,14 @@ def feld(aktion="leer"):
             e.zuruecksetzen()
             B.leben(e, t, 0.4)
             B.arm(e, 1, (0.9, 0.0, 0.7), (-0.9, 0.2, 0.55), B.weich(t, 0.8, 1.0))      # kratzt sich am Kopf
+            if o_:
+                o_.zuruecksetzen()
+                B.leben(o_, t, 1.2)
+                z_ = B.weich(t, 0.9, 1.05) * (1 - B.weich(t, 1.9, 2.1))
+                for i in (0, 1):
+                    B.arm(o_, i, (0.6, -0.2, -0.7), (0.9, -0.4, 0.35), z_)
+                o_.wurzel.location.z += 0.05 * z_
+                B.kopf_drehen(o_, -0.5 * (B.weich(t, 0.4, 0.6) - B.weich(t, 1.1, 1.3)))
             kuh.location = (0.8 * B.welle(t, 0.3), 5.0 - 0.6 * B.welle(t, 0.2), 3.0 + 0.5 * B.welle(t, 0.6))
             for sx, o in zip((-1, 1), fl):
                 o.rotation_euler.z = sx * 0.9 * abs(B.welle(t, 4))
