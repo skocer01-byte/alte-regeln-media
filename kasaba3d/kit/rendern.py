@@ -73,7 +73,14 @@ def final(sc, x=1080, y=1920, samples=48):
             setattr(ee, attr, wert)
     sc.render.resolution_x, sc.render.resolution_y = x, y
     sc.render.film_transparent = False
-    sc.view_settings.look = 'AgX - Medium Contrast' if hasattr(sc, "view_settings") else 'None'
+    # Die Namen der Looks wechseln zwischen Blender-Versionen, ein falscher
+    # bricht den Render ab. Also der Reihe nach probieren.
+    for look in ('AgX - Medium High Contrast', 'AgX - Base Contrast', 'None'):
+        try:
+            sc.view_settings.look = look
+            break
+        except TypeError:
+            continue
     return sc
 
 
