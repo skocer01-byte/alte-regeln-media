@@ -1,0 +1,260 @@
+"""Raeume, Moebel und Aussenkulissen.
+
+Konvention wie im Figurenbaukasten: Kamera steht bei -Y und schaut nach +Y.
+Die Rueckwand liegt also bei +Y, der Betrachter sieht sie frontal. Masse in
+denselben Einheiten wie figur.py, eine erwachsene Figur ist 4.0 hoch.
+
+Alles ohne Elter, also in Weltkoordinaten, ausser es steht ausdruecklich
+anders dabei.
+"""
+import bpy, math, random
+from figur import klotz, mat
+from leben import streu, schief, ziegeldach, schornstein
+
+# ------------------------------------------------------------------ Farben
+HOLZ      = (0.52, 0.34, 0.20, 1)
+HOLZ_HELL = (0.72, 0.52, 0.32, 1)
+PUTZ      = (0.80, 0.74, 0.64, 1)
+TAPETE    = (0.62, 0.68, 0.72, 1)
+DIELE     = (0.58, 0.40, 0.26, 1)
+STEIN     = (0.56, 0.54, 0.52, 1)
+DUNKEL    = (0.16, 0.15, 0.16, 1)
+GLAS      = (0.72, 0.84, 0.88, 1)
+MESSING   = (0.78, 0.62, 0.26, 1)
+BIRNE_AN  = (1.00, 0.80, 0.30, 1)   # kraeftig. Workbench hat kein Leuchten,
+                                     # die Saettigung muss es allein tragen.
+BIRNE_AUS = (0.52, 0.50, 0.48, 1)
+NACHT     = (0.10, 0.13, 0.22, 1)
+
+
+def mix_hell(c, f=1.22):
+    """Hellere Variante einer Wandfarbe, fuer die Decke.
+
+    Die Decke zeigt nach unten. Workbench beleuchtet aus der oberen
+    Halbkugel, eine nach unten gerichtete Flaeche bekommt dort gar kein
+    Licht und rendert fast schwarz, egal welche Farbe gesetzt ist. Deshalb
+    wird sie bewusst hell eingefaerbt, damit sie in der Vorschau als
+    Flaeche lesbar bleibt. In EEVEE beleuchten die Deckenlampen sie von
+    unten, dort ist der helle Ton ebenfalls richtig."""
+    return (min(1.0, c[0] * f), min(1.0, c[1] * f), min(1.0, c[2] * f), 1)
+
+
+# ------------------------------------------------------------------ Raum
+def zimmer(breite=14.0, tiefe=10.0, hoehe=7.0, wand=TAPETE, boden=DIELE,
+           sockel=True):
+    """Kasten mit Rueckwand und zwei Seitenwaenden. Keine Decke, die wuerde
+    das Licht abschneiden und ist im Hochformat ohnehin nie im Bild."""
+    t = []
+    t.append(klotz("boden", (0, 0, -0.15), (breite, tiefe, 0.15), boden, bevel=0))
+    t.append(klotz("rueckwand", (0, tiefe, hoehe * 0.5),
+                   (breite, 0.25, hoehe * 0.5), wand, bevel=0))
+    for sx in (-1, 1):
+        t.append(klotz("seitenwand", (sx * breite, tiefe * 0.4, hoehe * 0.5),
+                       (0.25, tiefe * 0.6, hoehe * 0.5), wand, bevel=0))
+    # Decke. Ohne sie steht ueber der Wandkante der leere Hintergrund, das
+    # las sich als schwarzer Balken quer durchs obere Bilddrittel.
+    t.append(klotz("decke", (0, tiefe * 0.4, hoehe + 0.2),
+                   (breite, tiefe * 0.7, 0.2), mix_hell(wand), bevel=0))
+    if sockel:
+        t.append(klotz("sockel", (0, tiefe - 0.22, 0.22),
+                       (breite, 0.09, 0.22), HOLZ, bevel=0.03))
+    return t
+
+
+def fenster(x=0.0, y=None, z=3.6, b=1.5, h=1.9, tiefe=10.0, vorhang=None,
+            nacht=True):
+    """Fenster in der Rueckwand. y wird aus tiefe bestimmt, damit es in der
+    Wand sitzt und nicht davor schwebt."""
+    y = tiefe - 0.26 if y is None else y
+    t = []
+    # Scheibe: nachts dunkelblau, sonst hell
+    t.append(klotz("scheibe", (x, y + 0.06, z), (b, 0.05, h),
+                   NACHT if nacht else (0.78, 0.86, 0.92, 1), bevel=0.02))
+    # Rahmen aussen
+    for dx, dz, sb, sh in ((0, h + 0.12, b + 0.12, 0.12), (0, -h - 0.12, b + 0.12, 0.12),
+                           (b + 0.12, 0, 0.12, h + 0.24), (-b - 0.12, 0, 0.12, h + 0.24)):
+        t.append(klotz("rahmen", (x + dx, y, z + dz), (sb, 0.09, sh),
+                       HOLZ_HELL, bevel=0.03))
+    # Kreuzsprossen
+    t.append(klotz("sprosse", (x, y - 0.01, z), (b, 0.07, 0.05), HOLZ_HELL, bevel=0.02))
+    t.append(klotz("sprosse", (x, y - 0.01, z), (0.05, 0.07, h), HOLZ_HELL, bevel=0.02))
+    if vorhang:
+        for sx in (-1, 1):
+            t.append(klotz("vorhang", (x + sx * (b + 0.38), y - 0.22, z + 0.15),
+                           (0.36, 0.10, h + 0.45), vorhang, bevel=0.06))
+    return t
+
+
+def tuer(x=0.0, y=None, b=1.1, h=2.4, tiefe=10.0, offen=0.0, farbe=HOLZ):
+    """Tuer in der Rueckwand. offen 0 ist zu, 1 ist weit auf."""
+    y = tiefe - 0.26 if y is None else y
+    t = [klotz("tuerrahmen", (x, y, h), (b + 0.14, 0.11, h + 0.12), HOLZ_HELL, bevel=0.03),
+         klotz("tuerloch", (x, y + 0.10, h), (b, 0.06, h), DUNKEL, bevel=0)]
+    blatt = klotz("tuerblatt", (x - b * (1 - offen * 0.9), y - 0.14, h),
+                  (b, 0.07, h), farbe, bevel=0.04,
+                  rot=(0, 0, -offen * 1.1))
+    t.append(blatt)
+    t.append(klotz("klinke", (x + b * 0.7, y - 0.24, h * 0.95),
+                   (0.13, 0.05, 0.05), MESSING, bevel=0.02))
+    return t
+
+
+# -------------------------------------------------------------- Beleuchtung
+def deckenlampe(x=0.0, y=5.0, z=6.2, an=True, kabel=1.3, schirm=False):
+    """Nackte Gluehbirne an einem Kabel. Das Leitmotiv der Reihe."""
+    t = [klotz("kabel", (x, y, z + kabel * 0.5), (0.035, 0.035, kabel * 0.5),
+               DUNKEL, bevel=0)]
+    t.append(klotz("fassung", (x, y, z + 0.16), (0.12, 0.12, 0.14),
+                   (0.30, 0.28, 0.26, 1), bevel=0.03))
+    t.append(klotz("birne", (x, y, z - 0.09), (0.19, 0.19, 0.22),
+                   BIRNE_AN if an else BIRNE_AUS, bevel=0.14, seg=4))
+    if schirm:
+        t.append(klotz("schirm", (x, y, z + 0.30), (0.52, 0.52, 0.22),
+                       (0.86, 0.80, 0.62, 1), bevel=0.08))
+    if an:
+        bpy.ops.object.light_add(type='POINT', location=(x, y, z - 0.09))
+        L = bpy.context.object
+        L.data.energy = 320
+        L.data.color = (1.0, 0.86, 0.62)
+        L.data.shadow_soft_size = 0.5
+        t.append(L)
+    return t
+
+
+def tischlampe(x, y, z=0.0, an=True):
+    t = [klotz("lampenfuss", (x, y, z + 0.10), (0.22, 0.22, 0.10), DUNKEL, bevel=0.04),
+         klotz("lampenhals", (x, y, z + 0.42), (0.05, 0.05, 0.32), DUNKEL, bevel=0.02),
+         klotz("lampenschirm", (x, y, z + 0.92), (0.40, 0.40, 0.30),
+               (0.92, 0.84, 0.60, 1) if an else (0.70, 0.68, 0.64, 1), bevel=0.08)]
+    if an:
+        bpy.ops.object.light_add(type='POINT', location=(x, y, z + 0.84))
+        L = bpy.context.object
+        L.data.energy = 140
+        L.data.color = (1.0, 0.84, 0.58)
+        L.data.shadow_soft_size = 0.4
+        t.append(L)
+    return t
+
+
+# ------------------------------------------------------------------ Moebel
+def bett(x=0.0, y=7.0, breit=1.5, lang=3.0, decke=(0.42, 0.52, 0.66, 1)):
+    t = [klotz("bettgestell", (x, y, 0.42), (breit, lang, 0.42), HOLZ, bevel=0.05),
+         klotz("matratze", (x, y, 0.92), (breit - 0.06, lang - 0.06, 0.16),
+               (0.88, 0.86, 0.80, 1), bevel=0.07),
+         klotz("bettdecke", (x, y - lang * 0.22, 1.08),
+               (breit - 0.02, lang * 0.72, 0.12), decke, bevel=0.08),
+         klotz("kissen", (x, y + lang * 0.66, 1.14), (breit * 0.62, 0.42, 0.14),
+               (0.94, 0.92, 0.88, 1), bevel=0.09),
+         klotz("kopfteil", (x, y + lang, 1.25), (breit, 0.12, 1.25), HOLZ, bevel=0.06)]
+    return t
+
+
+def nachttisch(x, y, hoehe=1.05):
+    return [klotz("nachttisch", (x, y, hoehe * 0.5), (0.5, 0.45, hoehe * 0.5),
+                  HOLZ, bevel=0.05),
+            klotz("schublade", (x, y - 0.46, hoehe * 0.62), (0.42, 0.04, 0.16),
+                  HOLZ_HELL, bevel=0.03),
+            klotz("griff", (x, y - 0.52, hoehe * 0.62), (0.10, 0.04, 0.04),
+                  MESSING, bevel=0.02)]
+
+
+def teppich(x, y, b=2.4, t_=1.8, farbe=(0.62, 0.30, 0.26, 1)):
+    return [klotz("teppich", (x, y, 0.02), (b, t_, 0.02), farbe, bevel=0.01),
+            klotz("teppichrand", (x, y, 0.015), (b + 0.14, t_ + 0.14, 0.015),
+                  (0.80, 0.74, 0.62, 1), bevel=0.01)]
+
+
+def bild(x, z, y=None, b=0.7, h=0.55, tiefe=10.0, motiv=(0.46, 0.54, 0.50, 1)):
+    y = tiefe - 0.26 if y is None else y
+    return [klotz("bildrahmen", (x, y - 0.04, z), (b + 0.07, 0.05, h + 0.07),
+                  HOLZ, bevel=0.02),
+            klotz("bildmotiv", (x, y - 0.09, z), (b, 0.02, h), motiv, bevel=0.01)]
+
+
+def regal(x, y, b=1.6, h=3.2, boeden=4, farbe=HOLZ):
+    """Ladenregal. Die Boeden sind leer, Ware kommt mit kiste() dazu."""
+    t = [klotz("regalwand", (x, y + 0.34, h * 0.5), (b, 0.08, h * 0.5), farbe, bevel=0.03)]
+    for sx in (-1, 1):
+        t.append(klotz("regalseite", (x + sx * b, y, h * 0.5), (0.08, 0.34, h * 0.5),
+                       farbe, bevel=0.03))
+    for i in range(boeden):
+        z = h * (i + 0.5) / boeden
+        t.append(klotz("regalboden", (x, y, z), (b, 0.34, 0.06), farbe, bevel=0.02))
+    return t
+
+
+def kiste(x, y, z, s=0.34, farbe=(0.74, 0.58, 0.34, 1)):
+    return [klotz("kiste", (x, y, z + s), (s, s * 0.8, s), farbe, bevel=0.03),
+            klotz("kistenband", (x, y - s * 0.81, z + s), (s * 0.7, 0.02, s * 0.3),
+                  (0.86, 0.80, 0.68, 1), bevel=0.01)]
+
+
+def theke(x=0.0, y=3.0, b=3.2, h=1.25):
+    return [klotz("theke", (x, y, h * 0.5), (b, 0.65, h * 0.5), HOLZ, bevel=0.05),
+            klotz("thekenplatte", (x, y, h + 0.06), (b + 0.12, 0.76, 0.07),
+                  HOLZ_HELL, bevel=0.03)]
+
+
+# ------------------------------------------------------------- Aussen
+def haus(x, y, b=2.2, h=4.5, tiefe=2.0, wand=PUTZ, dach=(0.44, 0.26, 0.22, 1),
+         fenster_an=None, reihen=2, seed=0, kamin=True, streuen=True):
+    """Haus mit Ziegeldach und beleuchteten Fenstern.
+
+    fenster_an ist die Zahl der brennenden Fenster, None heisst alle. In
+    dieser Stadt brennt ueberall Licht, das ist die Praemisse der Reihe.
+
+    streuen gibt Wandfarbe, Dachfarbe und jedem Fenster eine eigene leichte
+    Abweichung. Ohne das steht da eine Reihe identischer Kloetze."""
+    rnd = random.Random(500 + seed)
+    wf = streu(wand, rnd, h=0.03, v=0.10) if streuen else wand
+    t = [klotz("hauswand", (x, y, h * 0.5), (b, tiefe, h * 0.5), wf, bevel=0.05)]
+    t += ziegeldach(x, y, b, h, tiefe, dach, seed=seed)
+    if kamin:
+        t += schornstein(x + b * rnd.uniform(-0.45, 0.45), y + tiefe * 0.3,
+                         h + b * 0.26, rnd, h=rnd.uniform(0.45, 0.78))
+    pro_reihe = 2
+    n = reihen * pro_reihe
+    an = list(range(n)) if fenster_an is None else rnd.sample(range(n), min(fenster_an, n))
+    for i in range(n):
+        r, c = divmod(i, pro_reihe)
+        fx = x + (c - (pro_reihe - 1) / 2) * b * 0.95
+        fz = h * (0.30 + (0.60 / max(1, reihen - 1) if reihen > 1 else 0) * r) + h * 0.06
+        brennt = i in an
+        fc = streu(BIRNE_AN, rnd, h=0.05, v=0.12) if brennt else (0.09, 0.10, 0.14, 1)
+        t.append(klotz("hausfenster", (fx, y - tiefe - 0.03, fz), (0.30, 0.04, 0.38),
+                       fc, bevel=0.02))
+        t.append(klotz("fensterkreuz", (fx, y - tiefe - 0.07, fz), (0.32, 0.03, 0.035),
+                       wf, bevel=0.01))
+        if brennt:
+            bpy.ops.object.light_add(type='POINT', location=(fx, y - tiefe - 0.6, fz))
+            L = bpy.context.object
+            L.data.energy = 26
+            L.data.color = (1.0, 0.85, 0.58)
+            t.append(L)
+    return t
+
+
+def laterne(x, y, h=4.2, an=True):
+    t = [klotz("mast", (x, y, h * 0.5), (0.08, 0.08, h * 0.5), DUNKEL, bevel=0.02),
+         klotz("laternenkopf", (x, y, h + 0.22), (0.28, 0.28, 0.26),
+               BIRNE_AN if an else BIRNE_AUS, bevel=0.06),
+         klotz("laternenhut", (x, y, h + 0.52), (0.36, 0.36, 0.07), DUNKEL, bevel=0.03)]
+    if an:
+        bpy.ops.object.light_add(type='POINT', location=(x, y, h + 0.18))
+        L = bpy.context.object
+        L.data.energy = 220
+        L.data.color = (1.0, 0.86, 0.60)
+        L.data.shadow_soft_size = 0.6
+        t.append(L)
+    return t
+
+
+def pflaster(breite=30, tiefe=24, farbe=STEIN):
+    return [klotz("pflaster", (0, tiefe * 0.3, -0.15), (breite, tiefe, 0.15),
+                  farbe, bevel=0)]
+
+
+def nachthimmel(hoehe=26, farbe=NACHT):
+    """Grosse Platte weit hinten. Workbench kennt keinen Welthintergrund mit
+    Verlauf, also wird der Himmel als Flaeche gestellt."""
+    return [klotz("himmel", (0, 34, hoehe * 0.4), (44, 0.4, hoehe), farbe, bevel=0)]
