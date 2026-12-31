@@ -26,7 +26,7 @@ KARTON = (0.84, 0.64, 0.34, 1)
 
 # Sprecher aus ton.json -> Name der Figur
 SPRECHER = {"sister": "schwester", "shopkeeper": "haendler", "dad": "papa", "grandpa": "opa", "grandma": "oma",
-            "teacher": "lehrerin", "aunt": "tante", "chair": "stuhl"}
+            "teacher": "lehrerin", "aunt": "tante", "baby": "chair"}
 
 
 class Szene(tuple):
@@ -1118,7 +1118,14 @@ def tasse(loc=(0, 0, 0), s=1.0, eltern=None, farbe=(0.98, 0.97, 0.94, 1), schrif
     return h
 
 
+def _sessel(**k):
+    import zimmer
+    return zimmer.sesselfigur(ausdruck="wut", **k)
+
+
 STREITER = {
+    "sessel": dict(wer=_sessel, farben=((0.72, 0.24, 0.30, 1), (0.86, 0.34, 0.38, 1)), ding=lambda: sandwich((0, 0, 0), s=2.6, halb=True),
+                   fetzen=((0.12, 0.06, 0.10), (0.98, 0.96, 0.92, 1))),
     "dale": dict(wer=lambda **k: leute.dale(ausdruck="wut", **k),
                  farben=(F.HAUT["mittel"], leute.DALE["hemd"]), ding=lambda: _schild((0.98, 0.76, 0.16, 1), _buszeichen),
                  fetzen=((0.035, 0.02, 0.26), (0.74, 0.72, 0.68, 1))),
@@ -1137,7 +1144,7 @@ def streit(gegner="haendler"):
     """Schluss jeder Folge: Gus geraet aneinander, mit dem Haendler oder mit
     gegner="gans" (Salzstreuer, Federn), "dale" (Haltestellenschild,
     Barthaare), "monday" (Laptop, Papier), "postbote" (Tasse, Briefe),
-    "fahrer" (Parkschild, Strafzettel).
+    "fahrer" (Parkschild, Strafzettel), "sessel" (Sandwich, Polsterwatte).
 
     Bis "los" bruellen sie sich an, dann stuerzen sie aufeinander zu und
     verschwinden in der Staubwolke. Comicraufe ohne Treffer. Bei "ende" ist

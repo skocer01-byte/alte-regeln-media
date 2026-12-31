@@ -484,3 +484,264 @@ strasse.__doc__ = _ALT.__doc__ + """
     sandwich   alle halten ein Sandwich und starren in die Kamera
     kauen      dieselben Leute kauen im Takt
     laptop     Monday sucht, alle verstecken sich, Gus isst. Marke "guckt" """
+
+
+# ----------------------------------------------------------- Folge 5
+def _kinderherde():
+    """Eine Mutter ruft Sam, bei "ruft" rennt der ganze Spielplatz mit ihr
+    heim. Der Postbote gibt Gus hinten ein Paeckchen."""
+    from besprechung import kind
+    tag(seed=11)
+    hausreihe(seed=4)
+    m = F.figur(name="mom", pos=(-0.4, 2.6, 0), ausdruck="froh", **leute.MAMA)
+    herde = [kind(i, pos=(0, 0, 0), ausdruck="froh") for i in range(12)]
+    post = leute.postbote(pos=(-3.0, 6.0, 0), drehung=0.9)
+    gus = G.bauen(pos=(-1.4, 6.2, 0), tun="lurking", drehung=-0.9)
+    paket = F.klotz("paket", (-2.2, 5.9, 2.1), (0.34, 0.30, 0.28), (0.80, 0.60, 0.36, 1), bevel=0.03)
+    RUFT = 0.9
+
+    def posieren(t):
+        a = max(0.0, t - RUFT)
+        lauf = 2.2 * a
+        m.zuruecksetzen()
+        if a > 0.25:
+            m.wurzel.rotation_euler.z = -1.35
+            m.wurzel.location.x -= lauf - 0.55
+            B.gehen(m, t, 1.8)
+        else:
+            B.leben(m, t, 0.3)
+            for i in (0, 1):
+                B.arm(m, i, (0.6, -0.6, 0.2), (-0.65, -0.35, 0.7))
+            B.bruellen(m, t, 0.7)
+        for i, k in enumerate(herde):
+            k.zuruecksetzen()
+            x = 3.2 + (i % 4) * 1.15 + 0.3 * (i // 4) - max(0.0, a - 0.05 * (i % 5)) * 3.6
+            halt = m.wurzel.location.x + 1.5 + (i % 4) * 1.05 + 0.25 * (i // 4)
+            k.wurzel.location = (max(x, halt), 1.5 + (i // 4) * 1.15, 0)
+            k.wurzel.rotation_euler.z = -1.35 if a > 0 else 0.4 * (i % 3 - 1)
+            if a > 0:
+                B.gehen(k, t + i * 0.13, 2.6)
+                for j in (0, 1):
+                    B.arm(k, j, (0.6, -0.2, 0.9), w=0.9)
+                B.huepfen(k, t + i * 0.1, 2.6, 0.15)
+            else:
+                B.leben(k, t, i)
+        post.zuruecksetzen()
+        B.leben(post, t, 0.8)
+        gus.zuruecksetzen()
+        B.leben(gus, t, 0.2)
+        ueber = B.weich(t, 0.5, 0.8)
+        paket.location.x = B.misch(-2.4, -2.0, ueber)
+        B.arm(post, 1, (0.0, -1.0, -0.2), w=1 - ueber)
+        for i in (0, 1):
+            B.arm(gus, i, (0.0, -1.0, -0.2), w=ueber)
+        B.arm(post, 0, (0.2, -1.0, -0.2), w=1 - ueber)
+    return Szene(*KAMERA, posieren, 4.0, dict(ruft=RUFT))
+
+
+def _veranda(aktion):
+    """tasse  Gus wirft hinten seine Tasse ueber den Zaun, bei "landet" steht
+              sie bei der Tante vor der Tuer und wackelt aus
+       berg   die Tante oeffnet, Tassen bis zum Dach, bei "mehr" doppelt so viele"""
+    import klasse, szenen
+    tag(seed=12)
+    F.klotz("hausfront", (0, 8.0, 3.2), (3.4, 0.3, 3.2), (0.72, 0.56, 0.90, 1), bevel=0.04)
+    for i in range(9):
+        F.klotz("latte", (0, 7.68, 0.5 + i * 0.70), (3.4, 0.03, 0.03), (0.62, 0.46, 0.80, 1), bevel=0)
+    F.klotz("vordach", (0, 6.9, 6.5), (3.8, 1.5, 0.14), (0.88, 0.38, 0.34, 1), bevel=0.04, rot=(0.12, 0, 0))
+    for sx in (-1, 1):
+        F.klotz("verandapfosten", (sx * 3.2, 5.8, 3.1), (0.13, 0.13, 3.1), (1, 1, 1, 1), bevel=0.03)
+    F.klotz("veranda", (0, 6.4, 0.12), (3.6, 1.4, 0.14), R.HOLZ_HELL, bevel=0.03)
+    F.klotz("tuerrahmen", (0, 7.62, 2.35), (1.12, 0.08, 2.3), (1, 1, 1, 1), bevel=0.04)
+    F.klotz("tuerloch", (0, 7.56, 2.25), (0.96, 0.05, 2.1), (0.98, 0.72, 0.36, 1) if aktion == "berg" else (0.30, 0.62, 0.58, 1), bevel=0.02)
+    if aktion != "berg":
+        F.kugel("tuerknauf", (0.72, 7.42, 2.1), 0.09, R.MESSING)
+    F.klotz("fussmatte", (0, 6.2, 0.29), (0.95, 0.45, 0.03), (0.50, 0.66, 0.36, 1), bevel=0.02)
+    for x in (-2.2, 2.2):
+        F.klotz("fensterchen", (x, 7.6, 3.4), (0.62, 0.05, 0.80), (0.55, 0.80, 0.98, 1), bevel=0.02)
+        F.klotz("fensterkreuz", (x, 7.52, 3.4), (0.66, 0.03, 0.04), (1, 1, 1, 1), bevel=0)
+    for i in range(16):
+        x = -7.6 + i * 0.62
+        if abs(x) > 3.7:
+            F.klotz("zaun", (x if x < 0 else x + 1, 6.6, 1.0), (0.22, 0.05, 1.0), (1, 1, 1, 1), bevel=0.03)
+    if aktion == "tasse":
+        import szenen
+        gus = G.bauen(pos=(-1.75, 3.0, 0), tun="lurking", drehung=2.3)
+        tas = szenen.tasse(s=1.7)
+        WURF, LANDET = 0.4, 1.0
+
+        def posieren(t):
+            gus.zuruecksetzen()
+            B.leben(gus, t, 0.1)
+            aus = B.weich(t, 0.05, WURF - 0.1)
+            los = B.weich(t, WURF - 0.08, WURF + 0.03)
+            B.arm(gus, 1, (0.4, 0.5, 0.8), w=aus * (1 - los))
+            B.arm(gus, 1, (0.1, -0.9, 0.5), w=los * (1 - B.weich(t, 1.0, 1.4)))
+            a = min(1.0, max(0.0, (t - WURF) / (LANDET - WURF)))
+            weg_ = B.weich(t, 1.3, 1.5)
+            if t > 1.3:
+                B.weg(gus, (-1.75, 3.0), (-6.5, 1.0), min(1.0, (t - 1.3) / 1.4))
+                B.gehen(gus, t, 2.2, stampfen=0.8)
+            tas.location = (B.misch(-1.6, 0.0, a), B.misch(3.4, 6.0, a), B.misch(4.0, 0.33, a) + 4 * 1.3 * a * (1 - a))
+            r = t - LANDET
+            tas.rotation_euler = (0, a * math.tau if a < 1 else 0.35 * math.exp(-r * 3.5) * math.sin(r * 22), 0)
+        return Szene((0.0, -5.4, 3.2), 36, (1.51, 0, 0), posieren, 3.0, dict(wurf=WURF, landet=LANDET))
+
+    n = klasse.tassennetz()
+    tante = F.figur(name="tante", pos=(0, 6.9, 0.2), ausdruck="schreck", **leute.TANTE)
+    rnd = random.Random(400)
+    tassen = []
+    # Zwei Haufen links und rechts der Tuer, bis unters Dach, Schicht um Schicht
+    for sx in (-1, 1):
+        for lage in range(13):
+            breite = 5 - lage // 4
+            for i in range(breite):
+                for j in range(2):
+                    if rnd.random() < 0.08:
+                        continue
+                    x = sx * (1.15 + i * 0.44 + 0.2 * (lage % 2)) + rnd.uniform(-0.04, 0.04)
+                    tassen.append((formen_kopie(n, (x, 5.6 + j * 0.62 + rnd.uniform(-0.05, 0.05), 0.27 + lage * 0.41),
+                                                (0, 0, rnd.uniform(-0.6, 0.6)), 1.02), lage, rnd.random()))
+    for i in range(40):
+        x = rnd.uniform(-3.3, 3.3)
+        tassen.append((formen_kopie(n, (x, rnd.uniform(2.2, 4.6), 0.0), (0, 0, rnd.uniform(-0.8, 0.8)), 1.1), i / 4, rnd.random()))
+    MEHR = 0.8
+
+    def posieren(t):
+        tante.zuruecksetzen()
+        B.leben(tante, t, 0.3)
+        B.kopf_drehen(tante, 0.7 * B.welle(t, 0.7), 0.1)
+        B.glotzen(tante, B.weich(t, MEHR, MEHR + 0.15))
+        B.bruellen(tante, t, B.weich(t, MEHR, MEHR + 0.15))
+        for i in (0, 1):
+            B.arm(tante, i, (0.7, -0.4, 0.2), (-0.4, -0.3, 1.0), B.weich(t, MEHR, MEHR + 0.2))
+        for o, lage, z in tassen:
+            da = B.weich(t, MEHR + lage * 0.045 + z * 0.05, MEHR + lage * 0.045 + z * 0.05 + 0.10) if lage > 2 else 1.0
+            o.scale = [max(0.001, da)] * 3
+            o.hide_render = da <= 0.01
+    return Szene((0.0, -5.6, 3.9), 34, (1.490, 0, 0), posieren, 3.5, dict(mehr=MEHR))
+
+
+def formen_kopie(*a):
+    import formen
+    return formen.kopie(*a)
+
+
+def _tassenauto():
+    """Eine Tasse am Steuer. Sie faehrt vorbildlich."""
+    import verkehr, szenen
+    tag(seed=13)
+    hausreihe(16.0, seed=2)
+    a = verkehr.auto((0.96, 0.50, 0.62, 1), (0, 3.8, 0), drehung=0.22, offen=True)
+    szenen.tasse((0, 0.10, 1.40), s=3.3, eltern=a)
+    lenk = F.leer("lenkrad", (0, -0.90, 1.75), a, rot=(0.9, 0, 0))
+    for i in range(10):
+        w = i * math.tau / 10
+        F.klotz("lenkrad", (0.36 * math.cos(w), 0.36 * math.sin(w), 0), (0.05, 0.13, 0.05), (0.16, 0.16, 0.18, 1), bevel=0.02, eltern=lenk, rot=(0, 0, w))
+    streifen = [F.klotz("strassenstrich", (x, 0, 0.02), (0.10, 0.75, 0.01), (1, 1, 1, 1), bevel=0) for x in (-2.7, 2.7) for _ in range(5)]
+    F.beweglich(streifen)
+
+    def posieren(t):
+        a.location.z = 0.06 * abs(B.welle(t, 2.6))
+        a.rotation_euler.y = 0.025 * B.welle(t, 1.7)
+        a.location.x = 0.25 * B.welle(t, 0.5)
+        lenk.rotation_euler.z = 0.5 * B.welle(t, 0.5)
+        verkehr.rollen(a, -t * 7)
+        for i, o in enumerate(streifen):
+            o.location.y = -4 + ((i % 5) * 3.0 + t * 7) % 15.0
+    return Szene((0.0, -5.6, 4.2), 36, (1.45, 0, 0), posieren, 3.0)
+
+
+def _gustasse():
+    """Gus zeigt seine Tasse her. Darauf steht SAM. Er heisst Gus."""
+    import szenen
+    tag(seed=14)
+    hausreihe(seed=1)
+    gus = G.bauen(pos=(0, 2.6, 0), tun="lurking", drehung=0.0)
+    tas = szenen.tasse(s=1.9)
+
+    def posieren(t):
+        gus.zuruecksetzen()
+        B.leben(gus, t, 0.1)
+        B.bruellen(gus, t, 0.35 + 0.65 * abs(B.welle(t, 0.9)))
+        B.huepfen(gus, t, 2.2, 0.22)
+        B.arm(gus, 1, (0.25, -0.9, -0.25), (0.0, -1.0, 0.25))
+        B.arm(gus, 0, (0.1, -0.6, -0.4), (-0.75, -0.75, 0.15 + 0.15 * B.welle(t, 3.0)))      # zeigt auf die Schrift
+        bpy.context.view_layer.update()
+        h = gus.ellenbogen[1].matrix_world @ B.Vector((0, 0, -1.0))
+        tas.location = (h.x + 0.05, h.y - 0.28, h.z - 0.35)
+        tas.rotation_euler = (0, 0.06 * B.welle(t, 3.0), 0)
+    return Szene((0.0, -4.4, 3.4), 36, (1.50, 0, 0), posieren, 3.0)
+
+
+_ALT5 = strasse
+
+
+def strasse(aktion="stopp", **kw):
+    neu = {"herde": _kinderherde, "tasse": lambda: _veranda("tasse"), "berg": lambda: _veranda("berg"),
+           "tassenauto": _tassenauto, "gustasse": _gustasse}
+    return neu[aktion](**kw) if aktion in neu else _ALT5(aktion, **kw)
+
+
+strasse.__doc__ = _ALT5.__doc__ + """
+
+    herde       Folge 5: der ganze Spielplatz rennt mit heim, Marke "ruft"
+    tasse       eine Tasse vor der Tuer, Marken "wurf", "landet"
+    berg        Tassen bis zum Dach, Marke "mehr"
+    tassenauto  eine Tasse am Steuer
+    gustasse    Gus mit seiner SAM Tasse"""
+
+
+def lawine():
+    """Vier Millionen Tassen rollen in die Stadt, bei "kommt"."""
+    import klasse
+    rnd = tag(seed=15)
+    for i in range(6):
+        x = (i - 2.5) * 4.4
+        R.haus(x + (1.4 if x > 0 else -1.4), 9.0 + (i % 2) * 0.8, b=1.9, h=rnd.uniform(4.6, 6.2), tiefe=1.7, reihen=2 + i % 2, seed=80 + i,
+               wand=HAUSFARBEN[i], fenster_an=0, glas=(0.55, 0.80, 0.98, 1))
+    n = klasse.tassennetz()
+    m = leute.buergermeister(pos=(0, 0.4, 0), ausdruck="schreck")
+    KOMMT = 0.7
+    ts = []
+    for i in range(420):
+        reihe = i / 420
+        ts.append((formen_kopie(n, (0, 0, 0), (0, 0, 0), rnd.uniform(1.6, 2.3)), rnd.uniform(-1, 1), reihe, rnd.uniform(0, 1), rnd.uniform(-1, 1)))
+
+    def posieren(t):
+        a = t - KOMMT
+        m.zuruecksetzen()
+        B.leben(m, t, 0.2)
+        dreh = B.weich(a, 0.1, 0.3) - B.weich(a, 0.8, 0.95)
+        B.kopf_drehen(m, 1.2 * dreh)
+        rennt = max(0.0, a - 1.0)
+        B.glotzen(m, B.weich(a, 0.25, 0.4))
+        if rennt > 0:
+            m.wurzel.location.y -= rennt * 3.2
+            m.wurzel.location.x += rennt * 2.6
+            m.wurzel.rotation_euler.z += 0.6
+            B.gehen(m, t, 3.0)
+            B.bruellen(m, t, 1)
+            for i in (0, 1):
+                B.arm(m, i, (0.6, -0.1, 1.0))
+        for o, x, r, h, d in ts:
+            # Front kommt nach vorn, hinten tuermt es sich
+            s = a * 9.5 - r * 13
+            y = 16.0 - max(0.0, s)
+            o.hide_render = s <= 0
+            tief = max(0.0, s)
+            hoch = 0.2 + h * min(4.2, 0.62 * (a * 6.5) * (1 - max(0, (12 - y)) / 22))
+            o.location = (x * (2.2 + 0.32 * max(0.0, 14 - y)), max(y, -7.0), hoch + 0.35 * abs(B.welle(t, 1.6, h * 9)))
+            o.rotation_euler = (d * 6 * t, tief * 0.9 * d, d * 3)
+    return Szene((0.0, -10.5, 5.2), 32, (1.460, 0, 0), posieren, 3.5, dict(kommt=KOMMT))
+
+
+_STADTTAG = stadttag
+
+
+def stadttag(aktion="glocke"):
+    return lawine() if aktion == "lawine" else _STADTTAG(aktion)
+
+
+stadttag.__doc__ = _STADTTAG.__doc__ + """
+    lawine  Folge 5: vier Millionen Tassen, Marke "kommt" """

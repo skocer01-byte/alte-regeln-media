@@ -97,3 +97,26 @@ def postbote(**kw):
     f = F.figur(name="postbote", **{**POSTBOTE, **kw})
     kappe(f, (0.24, 0.42, 0.78, 1))
     return f
+
+
+def handtasche(f):
+    c = (0.62, 0.22, 0.34, 1)
+    t = [F.klotz("tasche", (0, -0.05, -1.08), (0.10, 0.30, 0.21), c, bevel=0.06, eltern=f.ellenbogen[0])]
+    t.append(F.klotz("schnalle", (-0.11, -0.05, -1.02), (0.02, 0.07, 0.05), (0.95, 0.76, 0.26, 1), bevel=0.01, eltern=f.ellenbogen[0]))
+    f.teile.extend(t)
+    return f
+
+
+def baby(pos=(0, 0, 0), name="chair", **kw):
+    """Das Baby aus Folge 5, spricht mit der Stimme "chair". Riesenkopf, eine
+    Locke, Schnuller gibt es keinen, es hat etwas zu sagen."""
+    f = F.figur(name=name, pos=pos, **{**dict(haut="hell", haar_stil="glatze", hemd=(0.62, 0.86, 0.98, 1),
+                                              hose=(0.98, 0.98, 0.96, 1), gross=0.46, ausdruck="platt"), **kw})
+    t = [F.klotz("locke", (0.05 + 0.05 * i, -0.1, 0.70 + i * 0.13), (0.07, 0.07, 0.09), (0.50, 0.30, 0.16, 1), bevel=0.03,
+                 eltern=f.kopf, rot=(0, 0.3 * i, 0)) for i in range(3)]
+    t.append(F.klotz("laetzchen", (0, -0.35, 2.35), (0.34, 0.03, 0.26), (1, 1, 1, 1), bevel=0.08, eltern=f.wurzel))
+    f.teile.extend(t)
+    f.kopf.scale = (1.32, 1.32, 1.32)
+    f.kopf.location.z += 0.20
+    f.grundstellung()
+    return f
