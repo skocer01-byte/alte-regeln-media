@@ -3,6 +3,12 @@ import random
 from regie import *
 import formen, party, zimmer, gegner, winken, kueche as KU, gusgegen as GG
 
+def _zeigen(o, an):
+    """Wie GG._zeigen, blendet aber auch einzelne Teile ohne Kinder aus."""
+    GG._zeigen(o, an)
+    if o.type != 'EMPTY':
+        o.hide_render = o.hide_viewport = not an
+
 WOLKE, DUNKEL = (0.58, 0.62, 0.74, 1), (0.46, 0.50, 0.62, 1)
 LILA = (0.52, 0.34, 0.66, 1)
 WASSER = (0.34, 0.66, 0.98, 1)
@@ -104,7 +110,7 @@ def _regen(n=130):
     def setzen(t, an=1.0, wind=0.0):
         for i, (o, x, y, ph) in enumerate(st):
             k = (t * 1.9 + ph) % 1
-            GG._zeigen(o, i < n * an)
+            _zeigen(o, i < n * an)
             o.location = (x + wind * 6 * (k - 0.5), y, 7.5 * (1 - k))
             o.rotation_euler = (0, -math.atan(wind * 0.8), 0)
     return setzen
@@ -291,7 +297,7 @@ def _seil():
         fu = g.hueften[0].matrix_world @ B.Vector((0.2, 0, -1.3))
         for i, o in enumerate(sp):
             k = (t * 2.2 + i / 22) % 1
-            GG._zeigen(o, hops < 0.4)
+            _zeigen(o, hops < 0.4)
             o.location = (fu.x - 1.6 * k, fu.y - 0.4 + 0.1 * (i % 7), 0.1 + (1.5 + 0.4 * (i % 4)) * k - 2.0 * k * k)
         for i, o in enumerate(wi):
             k = (t * 1.8 + i * 0.37) % 1
@@ -316,9 +322,9 @@ def _gary():
         hell = 0.0
         for i, a in enumerate(T_):
             r = t - a
-            GG._zeigen(bu[i], r > 0)
+            _zeigen(bu[i], r > 0)
             bu[i].scale = (1 + 0.5 * math.exp(-max(0, r) * 9),) * 3
-            GG._zeigen(bl[i], -0.02 < r < 0.18)
+            _zeigen(bl[i], -0.02 < r < 0.18)
             bl[i].location = (-2.25 + 1.5 * i, 6.8, 7.4)
             if r > 0:
                 hell = max(hell, math.exp(-r * 8))
@@ -389,13 +395,13 @@ def _weint():
         bpy.context.view_layer.update()
         for o, i in tr:
             k = (t * 1.5 + i / 44) % 1
-            GG._zeigen(o, h > 0.5)
+            _zeigen(o, h > 0.5)
             sx = (-1, 1)[i % 2]
             p = e.kopf.matrix_world @ B.Vector((sx * 0.45, -0.85, 0.0))
             o.location = p + B.Vector((sx * 1.5 * k + 0.08 * math.sin(i), -0.9 * k, 0.9 * k - 5.5 * k * k))
         wa.location.z = -0.62 + fl
         en.location = (2.6 - 0.9 * t, 2.2, -0.05 + fl + 0.05 * B.welle(t, 1.4))
-        GG._zeigen(en, fl > 0.3)
+        _zeigen(en, fl > 0.3)
     return Szene(*kam(0, -5.8, 4.0, 1.50, 34), posieren, 3.0, dict(boxt=BO, heult=HE))
 
 
@@ -430,7 +436,7 @@ def _tanz(aktion):
         for o, e in zip(so, kr):
             o.data.energy = e * (1 + 1.9 * s + 1.0 * s * math.exp(-max(0, t - SO) * 4))
         wl[1].default_value = w0 * (1 + 0.4 * s)
-        GG._zeigen(bo, s > 0.02)
+        _zeigen(bo, s > 0.02)
         bo.scale = (1, 1, max(0.01, s))
         if aktion == "still":
             w = B.weich(t, ID, ID + 0.1)
@@ -502,7 +508,7 @@ def _jubel(aktion):
             beide(f, (0.25, -0.8, 0.0), (-0.25 - 0.35 * k, -0.7, 0.55))
             blick(f, 0.15, 5.0, 0.8 if aktion == "hund" else 0.3)
             B.huepfen(f, t + 0.1 * i, 2.0, 0.15)
-        GG._zeigen(hu.wurzel, aktion == "hund")
+        _zeigen(hu.wurzel, aktion == "hund")
         hu.leben(t)
         # Handstand auf den Vorderpfoten
         kipp = 1.45 + 0.08 * B.welle(t, 1.3)

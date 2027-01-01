@@ -3,6 +3,12 @@ import random
 from regie import *
 import formen, zimmer, gegner, kueche as KU, anrufe, gusgegen as GG
 
+def _zeigen(o, an):
+    """Wie GG._zeigen, blendet aber auch einzelne Teile ohne Kinder aus."""
+    GG._zeigen(o, an)
+    if o.type != 'EMPTY':
+        o.hide_render = o.hide_viewport = not an
+
 SCHAUM = (0.97, 0.99, 1.0, 1)
 
 
@@ -78,7 +84,7 @@ def _ruft():
     """In der Zelle: er waehlt, es tutet, bei "dran" geht jemand ran."""
     _stadt(81)
     h, ho = X.telefonzelle((0, 3.9, 0), 0.0, 1.08)
-    GG._zeigen(ho, False)
+    _zeigen(ho, False)
     g = _gus(0, 3.5, 0.0, 0.14)
     hr = _hoerer()
     tu = [formen.text(w, (0, 0, 0), 0.42, c) for w, c in (("RING", (0.90, 0.24, 0.30, 1)), ("RING", (1.0, 0.72, 0.16, 1)), ("RING", (0.24, 0.52, 0.92, 1)))]
@@ -96,7 +102,7 @@ def _ruft():
         h.rotation_euler.y = 0.02 * B.welle(t, 11) * (1 - w)
         for i, o in enumerate(tu):
             r = (t - 0.15 - 0.55 * i) / 0.5
-            GG._zeigen(o, 0 < r < 1 and t < DR)
+            _zeigen(o, 0 < r < 1 and t < DR)
             k = max(0.01, min(1.0, r))
             o.location = ((1.55, -1.55, 1.6)[i], 2.2, 4.4 + 0.6 * k)
             o.scale = (0.5 + 0.7 * math.sin(PI * k * 0.6),) * 3
@@ -161,7 +167,7 @@ def _klettert():
         hr.rotation_euler = (0, 1.57 + 0.15 * B.welle(t, 8) * (KO - 0.3 < t < LA), 0)
         aus = B.Vector((p.x + 0.42, p.y, p.z + 0.1))
         k, l = B.weich(t, KO, LA - 0.1), B.weich(t, LA - 0.15, LA + 0.05)
-        GG._zeigen(z.wurzel, k > 0.01)
+        _zeigen(z.wurzel, k > 0.01)
         # erst duenn und quer, dann ploppt er auf volle Groesse
         q = 0.10 + 0.28 * k + 0.62 * l
         wab = 0.18 * B.welle(t, 5) * (1 - l) * k
@@ -175,7 +181,7 @@ def _klettert():
         r = max(0.0, t - LA)
         for i, o in enumerate(st):
             a = i * 2.4
-            GG._zeigen(o, 0 < r < 0.5)
+            _zeigen(o, 0 < r < 0.5)
             o.location = (1.45 + math.cos(a) * 4 * r, 2.8, 2.2 + math.sin(a) * 4 * r)
     return Szene(*kam(0, -5.4, 3.7, 1.50, 35), posieren, 2.7, dict(kommt=KO, steht=LA))
 
@@ -203,7 +209,7 @@ def _schlag():
             d = max(d, an_aus(t, a - 0.28, a + 0.22, 0.12))     # duckt sich vorher
             for j, o in enumerate(wi[i * 3:i * 3 + 3]):
                 r = (t - a) / 0.25
-                GG._zeigen(o, 0 < r < 1)
+                _zeigen(o, 0 < r < 1)
                 o.location = (0.3 + 1.3 * max(0, r), 2.6, 2.55 + 0.18 * (j - 1))
         z.wurzel.location.z -= 1.15 * d
         for q in z.hueften:
@@ -289,7 +295,7 @@ def _neunzig(aktion):
         B.huepfen(g, u, 2.3, 0.3 * v)
         B.arm(g, 1, (0.9, -0.3, 0.6), (0.25, -0.1, 1.0), w)
         B.glotzen(g, w)
-        GG._zeigen(bi, w > 0.1)
+        _zeigen(bi, w > 0.1)
         bi.scale = (max(0.01, w),) * 3
     return Szene(*(kam(0, -6.4, 6.2, 1.36, 33)), posieren, 2.6, dict(still=ST, finger=FI) if st else None)
 
@@ -320,7 +326,7 @@ def _kueche(aktion):
     def posieren(t):
         ruhe([g] + an, t)
         if aktion == "turm":
-            GG._zeigen(te_, False)
+            _zeigen(te_, False)
             B.arm(g, 1, (0.55, -0.5, 0.45), (0.1 * B.welle(t, 2), -0.15, 1.0))
             B.arm(g, 0, (0.75, -0.6, 0.05), (0.5, -0.5, 0.35 + 0.2 * B.welle(t, 1.5)))
             B.bruellen(g, t, 1)
@@ -336,7 +342,7 @@ def _kueche(aktion):
                 a.scale.z *= 0.75
         for i, f in enumerate(an):
             r = t - P_[i]
-            GG._zeigen(f.wurzel, r < 0.02)
+            _zeigen(f.wurzel, r < 0.02)
             B.glotzen(f, B.weich(r, -0.25, -0.1))
             beide(f, (0.8, -0.2, 0.4), (0.3, -0.2, 1.0), B.weich(r, -0.25, -0.1))
             f.wurzel.scale.z *= 1 + 0.15 * B.weich(r, -0.12, 0)
@@ -344,14 +350,14 @@ def _kueche(aktion):
             x, y = ((-1.9, 6.6), (1.9, 6.6), (-0.75, 7.6), (0.85, 7.6))[i]
             for j in range(10):
                 o = st[i * 10 + j]
-                GG._zeigen(o, 0 < r < 0.35)
+                _zeigen(o, 0 < r < 0.35)
                 a = j * 0.628
                 k = min(1.0, max(0.0, r) / 0.35)
                 o.location = (x + math.cos(a) * (0.4 + 1.1 * k), y - 0.8, 2.3 + math.sin(a) * (0.7 + 1.2 * k))
                 o.scale = (1.3 * (1 - k ** 3),) * 3
         if not an:
             for o in st:
-                GG._zeigen(o, False)
+                _zeigen(o, False)
         for i, o in enumerate(bl):
             k = (t * 0.45 + i / 12) % 1
             o.location = (1.6 * math.sin(i * 2.4) + 0.15 * B.welle(t, 0.8, i), 2.3, 2.0 + 2.8 * k)
@@ -422,6 +428,66 @@ def _sofa(aktion):
     return Szene(*kam(0, -4.6, 3.7, 1.47, 35), posieren, 2.6, dict(klingelt=KL))
 
 
+def _knopf():
+    """Handy gross mit drei Knoepfen. Papas Finger zittert und drueckt bei
+    "drueckt" den lila Knopf."""
+    wohnzimmer(fernseher=False)
+    p = P("papa", 0.0, 5.0, 0, "schreck", z=1.75)
+    h = F.leer("grosshandy", (0, 2.6, 2.55))
+    F.klotz("gehaeuse", (0, 0, 0), (1.34, 0.12, 2.12), (0.14, 0.15, 0.20, 1), bevel=0.14, seg=4, eltern=h)
+    F.klotz("schirm", (0, -0.12, 0), (1.22, 0.02, 1.98), (0.30, 0.62, 0.98, 1), bevel=0.02, eltern=h, glut=0.55)
+    formen.text("ME", (0, -0.16, 1.28), 0.95, (0.04, 0.07, 0.24, 1), h)
+    formen.text("IS CALLING", (0, -0.16, 0.68), 0.30, (0.04, 0.07, 0.24, 1), h)
+    for sx, c, tx in ((-1, (0.20, 0.80, 0.34, 1), "ACCEPT"), (1, (0.92, 0.18, 0.20, 1), "DECLINE")):
+        formen.prisma("rundknopf", formen.scheibe(0.34, 28), 0, 0.10, c, h, 0.03).matrix_local = B.Matrix.Translation((sx * 0.58, -0.13, -0.02)) @ B.Matrix.Rotation(PI / 2, 4, 'X')
+        formen.text(tx, (sx * 0.58, -0.16, -0.53), 0.24, (1, 1, 1, 1), h)
+    lila = F.leer("lilaknopf", (0, -0.20, -1.25), h)
+    F.klotz("lilaknopf", (0, 0, 0), (1.05, 0.08, 0.36), (0.58, 0.18, 0.90, 1), bevel=0.07, seg=4, eltern=lila, glut=0.35)
+    formen.text("SICNORP", (-0.12, -0.10, 0), 0.40, (1, 1, 1, 1), lila, breit=1.5)
+    # Papas Hand kommt von rechts ums Handy, Zeigefinger nach links
+    ha = F.leer("zeigehand")
+    hk = F.HAUT[leute.PAPA["haut"]] if isinstance(leute.PAPA.get("haut"), str) else F.HAUT["mittel"]
+    F.klotz("zeigefinger", (0.34, 0, 0), (0.34, 0.11, 0.11), hk, bevel=0.06, seg=3, eltern=ha)
+    F.klotz("fingernagel", (0.09, -0.10, 0.02), (0.07, 0.02, 0.07), (1.0, 0.88, 0.82, 1), bevel=0.02, eltern=ha)
+    F.klotz("faust", (0.92, 0, -0.10), (0.30, 0.24, 0.30), hk, bevel=0.10, seg=3, eltern=ha)
+    F.klotz("daumen", (0.80, -0.05, 0.24), (0.22, 0.10, 0.10), hk, bevel=0.05, eltern=ha, rot=(0, 0.5, 0))
+    F.klotz("aermel", (1.85, 0, -0.12), (0.68, 0.32, 0.36), leute.PAPA["hemd"], bevel=0.10, eltern=ha)
+    R.lichtquelle((0, -1.5, 3.4), 160, (1.0, 0.96, 0.92))
+    st = [F.klotz("druckstrich", (0, 0, 0), (0.16, 0.01, 0.035), (1.0, 0.88, 0.24, 1), bevel=0, glut=1.2) for _ in range(12)]
+    sw = [F.kugel("schweiss", (0, 0, 0), 0.08, (0.40, 0.74, 1.0, 1), 2, p.kopf) for _ in range(4)]
+    DR = 1.7
+
+    def posieren(t):
+        ruhe([p], t)
+        beide(p, (0.2, 0.1, -1.0))
+        B.glotzen(p, 1)
+        p.kopf.rotation_euler.x += 0.22
+        d = B.weich(t, DR - 0.10, DR)
+        los = B.weich(t, DR + 0.12, DR + 0.30)
+        ein = B.weich(t, 0.0, 0.25)
+        kl = 1 - d
+        h.rotation_euler.y = 0.025 * B.welle(t, 12) * kl * (B.welle(t, 0.9) > -0.4)
+        # gruen, rot, dann lila
+        ziel = B.Vector((-0.45, 0, 2.50)).lerp(B.Vector((0.68, 0, 2.50)), B.weich(t, 0.55, 0.75)).lerp(B.Vector((0.74, 0, 1.30)), B.weich(t, 1.05, 1.3))
+        zi = (0.045 * B.welle(t, 11), 0.035 * B.welle(t, 13, 1))
+        ha.location = (ziel.x + 2.6 * (1 - ein) + zi[0] * kl, 2.02 + 0.20 * d - 0.15 * los, ziel.z + zi[1] * kl)
+        ha.rotation_euler = (0, 0.10, 0.10 * kl)
+        lila.location.y = -0.20 + 0.09 * d * (1 - 0.5 * los)
+        q = (t - DR) / 0.35
+        for i, o in enumerate(st):
+            _zeigen(o, 0 < q < 1)
+            a = i * math.tau / 12
+            k = max(0.0, min(1.0, q))
+            o.location = (math.cos(a) * (1.15 + 0.5 * k), 2.1, 1.30 + math.sin(a) * (0.5 + 0.5 * k))
+            o.rotation_euler = (0, -a, 0)
+        p.wurzel.location.z = 1.95 + 0.30 * math.sin(PI * max(0.0, min(1.0, q)))
+        B.bruellen(p, t, B.weich(t, DR, DR + 0.1))
+        for i, o in enumerate(sw):
+            a = (t * 1.3 + i / 4) % 1
+            o.location = ((-1, 1)[i % 2] * (0.72 + 0.35 * a), -0.5, 0.35 + 0.4 * a - a * a)
+    return Szene(*kam(0, -4.3, 3.5, 1.52, 35), posieren, 2.6, dict(drueckt=DR))
+
+
 def gus12(aktion="platzt"):
     """platzt    die Wand, Telefonzelle auf dem Ruecken, Gegner ein Handy (gus)
     ruft      er ruft sich an, es klingelt, bei "dran" geht jemand ran (gus)
@@ -435,6 +501,7 @@ def gus12(aktion="platzt"):
     spuelt    er schrubbt, bei plopp1 bis plopp4 verschwinden die anderen
     sofa      er sinkt aufs Sofa, ab "klingelt" klingelt das Handy
     past      Handy gross, PAST GUS, Gus starrt
-    nah       er bruellt ins Handy (gus)"""
-    return dict(platzt=_platzt, ruft=_ruft, schreien=_schreien, klettert=_klettert, schlag=_schlag, neunzig=lambda: _neunzig("neunzig"),
+    nah       er bruellt ins Handy (gus)
+    knopf     Handy mit ACCEPT, DECLINE und SICNORP, bei "drueckt" lila"""
+    return dict(knopf=_knopf, platzt=_platzt, ruft=_ruft, schreien=_schreien, klettert=_klettert, schlag=_schlag, neunzig=lambda: _neunzig("neunzig"),
                 erstarrt=lambda: _neunzig("erstarrt"), turm=lambda: _kueche("turm"), spuelt=lambda: _kueche("spuelt")).get(aktion, lambda: _sofa(aktion))()
