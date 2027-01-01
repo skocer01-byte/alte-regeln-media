@@ -48,3 +48,6 @@ Jede Einstellung gilt ab dem Satz mit diesen Worten bis zur nächsten.
 - Torte als Gegner in `gusgegen`, mit Fäusten aus Sahne, auch als Riese
 - Gus alt mit langem Bart
 - Gus klein, gross 0.7, Schnauzer bleibt
+
+## Meme
+Zeile 22, "He is six, seven, we don't know. He is in my class." Dazu: Gus wiegt beide Hände abwechselnd auf und ab.

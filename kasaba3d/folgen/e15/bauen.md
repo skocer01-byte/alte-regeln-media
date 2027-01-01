@@ -47,3 +47,6 @@ Jede Einstellung gilt ab dem Satz mit diesen Worten bis zur nächsten.
 - Hausdach, das abhebt
 - Tunnel: dunkler Gang mit Kabel
 - Fass, Briefkasten, Boot und Bildschirmwand sind schon gebaut
+
+## Meme
+Zeile 14, "It was mayonnaise. Not fat. Just fluffy." Dazu: Gus streicht sich stolz über den Mayonnaiseschnauzer.
