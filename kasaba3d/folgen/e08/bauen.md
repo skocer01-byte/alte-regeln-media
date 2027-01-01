@@ -39,7 +39,7 @@ Jede Einstellung gilt ab dem Satz mit diesen Worten bis zur nächsten.
 | "Do you want" | `zimmer`, viele Türen | Gus hält ihm eine Tür hin |
 | "The salesman's lip" | `zimmer`, viele Türen | Vertreter nah, Lippe zittert |
 | "Nobody had" | `strasse` | er trägt alle Türen davon und winkt |
-| "Gus won" | `stadttag` | riesiges Haus, Gus mit Sonnenbrille auf dem Dach |
+| "Gus got so" | `stadttag` | riesiges Haus, Gus mit Sonnenbrille auf dem Dach |
 | "It has no" | `stadttag` | Kamera umrundet das Haus, nur Wände |
 | "Let me" | `gusfenster` | Gus hinter der Scheibe |
 | "Somebody is" | `flur` | die Tür vom Anfang, es klopft wieder |
