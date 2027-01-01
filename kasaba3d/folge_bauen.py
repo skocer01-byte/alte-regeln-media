@@ -383,7 +383,7 @@ def pruefen(video, dauer, woerter):
     ist = int(std) * 3600 + int(mi) * 60 + float(sek)
     if ist <= 60.5:
         maengel.append("nur %.1f s lang, TikTok verlangt ueber 60" % ist)
-    if ist > 65.5:
+    if ist > 65.0:
         maengel.append("%.1f s lang, Selim will hoechstens 65" % ist)
     if abs(ist - dauer) > 0.2:
         maengel.append("Laenge %.1f s passt nicht zum Ton (%.1f s)" % (ist, dauer))
