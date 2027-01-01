@@ -6,4 +6,10 @@ import szenen, zimmer
 from draussen import stadttag
 from tueren import neuetuer, stubentuer, strasse8
 
-SETS = dict(szenen.SETS, stadttag=stadttag, moebel=zimmer.moebel, neuetuer=neuetuer, stubentuer=stubentuer, strasse=strasse8)
+from zimmer import flur
+from gusgegen import gusgegen
+from gansfolge import kueche2
+from gustuer import tuer8
+
+SETS = dict(szenen.SETS, stadttag=stadttag, moebel=zimmer.moebel, neuetuer=neuetuer, stubentuer=stubentuer, strasse=strasse8,
+            flur=flur, gusgegen=gusgegen, kueche2=kueche2, tuer8=tuer8)
