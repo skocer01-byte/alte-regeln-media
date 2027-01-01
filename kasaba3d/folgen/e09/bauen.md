@@ -7,12 +7,12 @@ Wer spricht, steht in `ton.json` unter `sprecher`, Zeilen ab 1 gezählt.
 | Beat | Zeilen |
 |---|---|
 | 1 das verrückte Problem | 1 |
-| 2 Alltag damit | 2 bis 4 |
-| 3 jemand löst es aus | 5 bis 9 |
-| 4 Gus tritt auf | 10 bis 13 |
-| 5 Gus geht es selbst an | 14 bis 19 |
-| 6 Wendung | 20 bis 22 |
-| 7 Ergebnis und Frage | 23 bis 26 |
+| 2 Alltag damit | 2 bis 3 |
+| 3 jemand löst es aus | 4 bis 8 |
+| 4 Gus tritt auf | 9 bis 12 |
+| 5 Gus geht es selbst an | 13 bis 18 |
+| 6 Wendung | 19 bis 21 |
+| 7 Ergebnis und Frage | 22 bis 25 |
 
 ## Einstellungen
 Jede Einstellung gilt ab dem Satz mit diesen Worten bis zur nächsten.
@@ -21,7 +21,6 @@ Jede Einstellung gilt ab dem Satz mit diesen Worten bis zur nächsten.
 |---|---|---|
 | "If you win" | `rathaus` | alle schieben einen Pokal panisch von sich weg |
 | "Every soccer" | `feld` | Anzeigetafel 0 zu 0, Spieler weichen dem Ball aus |
-| "The runners" | `feld` | alle knien vor der Ziellinie |
 | "Our chess" | `klassenzimmer` | zwei Kinder heulen vor dem Brett |
 | "Then my sister" | `zimmer` | zwei Hände nah |
 | "Ha! I win" | `zimmer` | Schwester jubelt, Musik weg |
@@ -33,7 +32,7 @@ Jede Einstellung gilt ab dem Satz mit diesen Worten bis zur nächsten.
 | "He came through" | `gusgegen`, platzt, Gegner schwester | Rathauswand fällt |
 | "I like broccoli" | `gusgegen`, platzt | Gus nah, Brokkoli im Arm |
 | "To stop her" | `rathaus` | Ring wird aufgebaut |
-| "Arm wrestling" | `gusgegen`, tauziehen, Gegner schwester | Gus fliegt zweimal vom Stuhl |
+| "Arm wrestling" | `gusgegen`, tauziehen, Gegner schwester | Gus fliegt vom Stuhl |
 | "Sumo" | `gusgegen`, Gegner schwester | Gus schießt durch die Decke |
 | "Best of three" | Himmel | Gus im Flug |
 | "He landed" | Mondboden, dann `rathaus` | Tritt, der Mond kracht durchs Dach |

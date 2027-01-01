@@ -24,7 +24,7 @@ Jede Einstellung gilt ab dem Satz mit diesen Worten bis zur nächsten.
 | "At weddings" | `kapelle` | Pfarrer mit Lupe |
 | "But my grandma got" | `zimmer` | blaues Licht in Omas Gesicht |
 | "Ooh! I won" | `zimmer` | Konfetti auf dem Bildschirm, Musik weg |
-| "She sent the" | `strasse` | Auto und Dach verschwinden im Briefkasten |
+| "She sent a" | `strasse` | das Dach verschwindet im Briefkasten |
 | "This is Gus" | `gusgegen`, vorstellung | kracht vor Comicstrahlen ins Bild, sein Name fällt herunter |
 | "Gus does not" | `gusgegen`, helm | setzt ganz langsam den Helm auf |
 | "He came through" | `gusgegen`, platzt | setzt sich mit Helm an den Rechner |
@@ -36,8 +36,8 @@ Jede Einstellung gilt ab dem Satz mit diesen Worten bis zur nächsten.
 | "He stood" | `strasse` | weit weg, Gus allein im Fass |
 | "Then he got mad" | Tunnel | Gus im Fass rennt am Kabel entlang |
 | "Doctors hate" | Bildschirmwand | Gans dreht sich auf dem Stuhl um |
-| "It was a goose" | Bildschirmwand | Gans in Gus' Hose |
-| "She had no" | Bildschirmwand, dann `strasse` | Dach, Auto und Tür fliegen zurück |
+| "The whole internet" | Bildschirmwand | Gans in Gus' Hose |
+| "She gave everything" | Bildschirmwand, dann `strasse` | Dach und Tür fliegen zurück |
 | "And then, the" | `strasse` | riesiger Schatten eines Schiffs |
 | "It was four" | `strasse` | Boot auf Gus' Fingerspitze |
 | "One star" | `streit`, Gegner boot | Keilerei mit dem winzigen Boot, das Boot gewinnt |
