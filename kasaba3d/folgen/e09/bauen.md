@@ -1,52 +1,52 @@
 # Folge 9: Nobody Is Allowed To Win
 
-Ton: todernst erzählter Unsinn, schnelle Schnitte, große Gesichter. Kein Grusel.
+Fassung vom 1.1.2027: höchstens 65 Sekunden, erst das Problem, in der Mitte stellt der Erzähler Gus vor, dann geht Gus es selbst an. Die Folge steht für sich.
 Wer spricht, steht in `ton.json` unter `sprecher`, Zeilen ab 1 gezählt.
 
 ## Beats
 | Beat | Zeilen |
 |---|---|
-| 1 Regel | 1 |
-| 2 Alltag | 2 bis 6 |
-| 3 jemand bricht sie | 7 bis 8 |
-| 4 Preis | 9 bis 15 |
-| 5 Geheimnis | 16 bis 20 |
-| 6 Schlupfloch | 21 bis 26 |
-| 7 Haken und Frage | 27 bis 30 |
+| 1 das verrückte Problem | 1 |
+| 2 Alltag damit | 2 bis 4 |
+| 3 jemand löst es aus | 5 bis 9 |
+| 4 Gus tritt auf | 10 bis 13 |
+| 5 Gus geht es selbst an | 14 bis 19 |
+| 6 Wendung | 20 bis 22 |
+| 7 Ergebnis und Frage | 23 bis 26 |
 
 ## Einstellungen
 Jede Einstellung gilt ab dem Satz mit diesen Worten bis zur nächsten.
 
 | Ab | Szene | Bild |
 |---|---|---|
-| "My sister won" | `zimmer` | Schwester mit Faust in der Luft, der Zylinder fällt ihr auf den Kopf |
-| "Here, nobody is ever" | `klasse` | Pokalschrank, komplett leer |
-| "Every soccer game" | `feld` | Anzeigetafel 0 zu 0, alle Spieler weichen dem Ball aus |
-| "At the finish line" | `feld` | Läufer knien vor der Ziellinie und binden Schuhe |
-| "Our chess club" | `klasse` | zwei Kinder vor dem Brett, Tränen |
-| "And whatever happens" | `gasse`, hell | alle rufen gleichzeitig aus den Fenstern |
-| "Then my sister played" | `zimmer` | zwei Hände nah |
-| "Rock! Ha" | `zimmer` | Schwester jubelt, dann Totenstille |
-| "A man in a suit" | `gasse`, hell | Busch raschelt, Bürgermeister kommt heraus |
-| "He put his hat" | `gasse`, hell | Hut drauf, er rennt Richtung Bäume und wird winzig |
-| "Her first law" | `rathaus` | Schwester am riesigen Schreibtisch, nur der Hut ist zu sehen |
-| "Her second law" | Haltestelle | Brokkoli mit kleinem Koffer steigt in den Bus |
-| "Bring me the moon" | `rathaus` | sie zeigt nach oben, zwei Männer mit Leiter |
-| "Here is what" | `stadt` | kurz ernst |
-| "The last one guessed" | `rathaus` | Porträts an der Wand: Bohnenglas, Fisch |
-| "Nobody in charge" | `rathaus` | alle Porträts schauen traurig |
-| "But there is" | `gasse`, hell | alle rufen wieder aus den Fenstern |
-| "You only have to" | `gasse`, hell | lange Schlange, jeder verliert und freut sich |
-| "Then the goose" | `rathaus` | Tür geht auf, Gans im Gegenlicht |
-| "A goose foot" | `rathaus` | Fuß riesig im Bild |
-| "I want a recount" | `streit` | Keilerei an der Anzeigetafel |
-| "So the goose is" | `rathaus` | Gans mit Zylinder, unterschreibt mit dem Fuß |
-| "But she found out" | `kueche` | Torte, alle Köpfe drehen sich langsam zur Kamera |
-| "You are the mayor" | `rathaus` | leerer Stuhl, der Zylinder fliegt auf die Kamera zu |
+| "If you win" | `rathaus` | alle schieben einen Pokal panisch von sich weg |
+| "Every soccer" | `feld` | Anzeigetafel 0 zu 0, Spieler weichen dem Ball aus |
+| "The runners" | `feld` | alle knien vor der Ziellinie |
+| "Our chess" | `klassenzimmer` | zwei Kinder heulen vor dem Brett |
+| "Then my sister" | `zimmer` | zwei Hände nah |
+| "Ha! I win" | `zimmer` | Schwester jubelt, Musik weg |
+| "A hat fell" | `zimmer` | Zylinder fällt ihr bis über die Augen |
+| "Her first law" | `rathaus` | Brokkoli mit Koffer wird abgeführt |
+| "Bring me" | `rathaus` | sie zeigt nach oben |
+| "This is Gus" | `gusgegen`, vorstellung | kracht vor Comicstrahlen ins Bild, sein Name fällt herunter |
+| "Gus does not" | `gusgegen`, helm | setzt ganz langsam den Helm auf |
+| "He came through" | `gusgegen`, platzt, Gegner schwester | Rathauswand fällt |
+| "I like broccoli" | `gusgegen`, platzt | Gus nah, Brokkoli im Arm |
+| "To stop her" | `rathaus` | Ring wird aufgebaut |
+| "Arm wrestling" | `gusgegen`, tauziehen, Gegner schwester | Gus fliegt zweimal vom Stuhl |
+| "Sumo" | `gusgegen`, Gegner schwester | Gus schießt durch die Decke |
+| "Best of three" | Himmel | Gus im Flug |
+| "He landed" | Mondboden, dann `rathaus` | Tritt, der Mond kracht durchs Dach |
+| "Thank you" | `rathaus` | Schwester sitzt auf dem Mond |
+| "Then the door" | `rathaus` | Gans im Gegenlicht |
+| "She put down" | `rathaus` | Fuß riesig im Bild |
+| "A goose foot" | `rathaus` | Hut springt zur Gans hinüber |
+| "So the goose" | `rathaus` | Gans unterschreibt mit dem Fuß |
+| "Honestly" | `stadttag` | alles blitzsauber, alle glücklich |
+| "Best of fifty" | `gusgegen`, Gegner gans | Gus und Gans spielen, Strichliste an der Wand |
+| "You are the mayor" | `rathaus` | Zylinder fliegt auf die Kamera zu |
 
 ## Neu zu bauen
-- Zylinder als Amtshut
-- Anzeigetafel 0 : 0
-- Brokkoli mit Koffer
-- Busch
-- Gänsefuß groß
+- Schwester mit Zylinder als Gegnerin in `gusgegen`
+- Mondboden aus Folge 8, Mond als Kugel
+- Anzeigetafel und Brokkoli sind schon gebaut

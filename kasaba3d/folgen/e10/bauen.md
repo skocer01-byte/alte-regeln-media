@@ -1,50 +1,50 @@
 # Folge 10: Never Finish The Birthday Song
 
-Ton: todernst erzählter Unsinn, schnelle Schnitte, große Gesichter. Kein Grusel.
+Fassung vom 1.1.2027: höchstens 65 Sekunden, erst das Problem, in der Mitte stellt der Erzähler Gus vor, dann geht Gus es selbst an. Die Folge steht für sich.
 Wer spricht, steht in `ton.json` unter `sprecher`, Zeilen ab 1 gezählt.
 
 ## Beats
 | Beat | Zeilen |
 |---|---|
-| 1 Regel | 1 |
-| 2 Alltag | 2 bis 6 |
-| 3 jemand bricht sie | 7 bis 10 |
-| 4 Preis | 11 bis 14 |
-| 5 Geheimnis | 15 bis 18 |
-| 6 Schlupfloch | 19 bis 23 |
-| 7 Haken und Frage | 24 bis 27 |
+| 1 das verrückte Problem | 1 |
+| 2 Alltag damit | 2 bis 4 |
+| 3 jemand löst es aus | 5 bis 8 |
+| 4 Gus tritt auf | 9 bis 12 |
+| 5 Gus geht es selbst an | 13 bis 17 |
+| 6 Wendung | 18 bis 20 |
+| 7 Ergebnis und Frage | 21 bis 24 |
 
 ## Einstellungen
 Jede Einstellung gilt ab dem Satz mit diesen Worten bis zur nächsten.
 
 | Ab | Szene | Bild |
 |---|---|---|
-| "My grandpa is six" | `klasse` | winziger Opa mit grauen Haaren und Schulranzen, zu laut lachend |
-| "Here, you never sing" | `kueche` | Torte mit Kerzen, alle klappen den Mund zu |
-| "We stop right" | `kueche` | alle starren auf den Boden |
-| "My uncle has" | `kueche` | Onkel, auf elf Torten steht 39 |
-| "My teacher has" | `klasse` | Lehrerin lächelt mit einem sehr alten Kalender |
-| "And our choir" | `kapelle` | Chor mit dem Rücken zur Kamera, Münder gehen auf und zu |
-| "Then it was" | `kueche` | Mama pustet, Opa wischt sich die Augen |
-| "He kept going" | `kueche` | alle Köpfe fahren zu Opa herum |
-| "To youuuu" | `kueche` | Opa mit ausgebreiteten Armen, Bild friert ein |
-| "Every birthday" | `kueche`, Fenster | Torten fliegen durchs Fenster |
-| "Eleven cakes" | `kueche` | Karten und Socken regnen |
-| "Why does my knee" | `kueche` | Mama mit grauen Haaren fasst sich ans Knie |
-| "Here is what" | `stadt` | kurz ernst |
-| "It is a contract" | `kueche` | Torte mit Unterschriftenzeile |
-| "Time does nothing" | `uhrenladen` | eine Uhr mit Armen steht da und nickt stolz |
-| "But there is" | `kapelle` | Chor dreht sich um, dramatisches Licht |
-| "So we sang" | `kapelle` | Mamas Haare werden wieder braun |
-| "But Grandpa was" | `kapelle` | Opa schrumpft stufenweise |
-| "I want a juice" | `kapelle` | winziger Opa stampft auf |
-| "He is six. He" | `klasse` | er sitzt zwischen dreißig Sams |
-| "I am not that old" | `streit` | Keilerei mit dem Chorleiter |
-| "And on his first" | `flur` | kleine Füße an der Schwelle, der Boden glüht orange |
-| "What age" | `flur` | Opa schaut in die Kamera |
+| "Never sing" | `kueche`, feier | alle halten sich gegenseitig den Mund zu |
+| "We always stop" | `kueche`, feier | alle starren auf den Boden |
+| "My uncle" | `kueche`, feier | auf jeder Torte steht 39 |
+| "My teacher" | `klassenzimmer` | Lehrerin mit sehr altem Kalender |
+| "Then it was" | `kueche`, feier | Opa wischt sich die Augen |
+| "To youuuu" | `kueche`, feier | Opa mit ausgebreiteten Armen, Musik weg |
+| "Eleven birthdays" | `kueche`, feier | Torten und Socken fliegen durchs Fenster |
+| "Why does my" | `kueche`, feier | Mama mit grauen Haaren fasst sich ans Knie |
+| "This is Gus" | `gusgegen`, vorstellung | kracht vor Comicstrahlen ins Bild, sein Name fällt herunter |
+| "Gus does not" | `gusgegen`, helm | setzt ganz langsam den Helm auf |
+| "He jumped" | `gusgegen`, platzt, Gegner torte | Gus bricht aus einer Torte |
+| "Give her back" | `gusgegen`, platzt | Gus nah, Sahne im Schnauzer |
+| "He punched" | `gusgegen`, tauziehen | Tortenfaust trifft ihn |
+| "He blew" | `gusgegen` | Kerzen aus, Kerzen an, er wird rot |
+| "The cake got taller" | `gusgegen`, riese | Torte so hoch wie die Kirche |
+| "Now Gus got" | `gusgegen`, riese | Bart wächst bis zum Boden |
+| "Back in my" | `gusgegen` | alter Gus mit Stock |
+| "But old people" | `gusgegen` | nah, ein Auge geht langsam auf |
+| "So he sang" | `gusgegen`, riese | Zahlen fliegen aus ihm heraus, Torte schrumpft |
+| "My mom got" | `kueche`, feier | Mama tanzt, alle essen |
+| "Gus was so" | `kueche`, feier | Gus singt weiter und schrumpft unbemerkt |
+| "He is six" | `klassenzimmer` | winziger Gus mit Schnauzer am Pult |
+| "I want a juice" | `klassenzimmer` | er haut auf den Tisch |
+| "What age" | `klassenzimmer` | Gus nah, schlürft |
 
 ## Neu zu bauen
-- Opa klein: gleiche Haare und Hemd, gross 0.7
-- Torte mit Kerzen
-- Mama mit grauen Haaren
-- Chor aus kopierten Figuren
+- Torte als Gegner in `gusgegen`, mit Fäusten aus Sahne, auch als Riese
+- Gus alt mit langem Bart
+- Gus klein, gross 0.7, Schnauzer bleibt

@@ -1,55 +1,50 @@
 # Folge 13: Never Wave Back
 
-Ton: todernst erzählter Unsinn, schnelle Schnitte, große Gesichter. Kein Grusel.
+Fassung vom 1.1.2027: höchstens 65 Sekunden, erst das Problem, in der Mitte stellt der Erzähler Gus vor, dann geht Gus es selbst an. Die Folge steht für sich.
 Wer spricht, steht in `ton.json` unter `sprecher`, Zeilen ab 1 gezählt.
 
 ## Beats
 | Beat | Zeilen |
 |---|---|
-| 1 Regel | 1 |
-| 2 Alltag | 2 bis 6 |
-| 3 jemand bricht sie | 7 bis 9 |
-| 4 Preis | 10 bis 14 |
-| 5 Geheimnis | 15 bis 19 |
-| 6 Schlupfloch | 20 bis 24 |
-| 7 Haken und Frage | 25 bis 29 |
+| 1 das verrückte Problem | 1 |
+| 2 Alltag damit | 2 bis 3 |
+| 3 jemand löst es aus | 4 bis 7 |
+| 4 Gus tritt auf | 8 bis 11 |
+| 5 Gus geht es selbst an | 12 bis 16 |
+| 6 Wendung | 17 bis 19 |
+| 7 Ergebnis und Frage | 20 bis 23 |
 
 ## Einstellungen
 Jede Einstellung gilt ab dem Satz mit diesen Worten bis zur nächsten.
 
 | Ab | Szene | Bild |
 |---|---|---|
-| "My aunt waved" | `gasse`, hell | Tante mit Schnauzer schaut in die Kamera |
-| "Here, you never wave" | `gasse`, hell | jemand winkt, alle erstarren |
-| "First you look" | `gasse`, hell | ein Mann schaut sich um und zeigt auf sich |
-| "There are people" | `gasse`, hell | zehn Leute zeigen auf sich, Spinnweben |
-| "They are still" | `gasse`, hell | nah auf ein Gesicht, blinzelt |
-| "And for some reason" | `gasse`, hell | Zeitlupe, riesige Frisuren im Wind |
-| "But my aunt was" | `gasse`, hell | Tante hüpft |
-| "A man across" | `gasse`, hell | Mann winkt, Tante winkt mit beiden Armen |
-| "He was waving at" | Haltestelle | Bus hinter ihr, Musik weg |
-| "The sirens" | `gasse`, rotes Licht | Alarm, alle rennen |
-| "The bus driver" | Haltestelle | Fahrer nah, schüttelt den Kopf |
-| "They gave my aunt" | `rathaus` | Stempel, Schnauzer, Angelschein |
-| "Hi, Carl" | `kueche` | Mama nickt ihm sachlich zu |
-| "And then it" | `gasse`, grau | Regen nur über der Tante |
-| "Here is what" | `stadt` | kurz ernst |
-| "This place used" | `feld`, sandfarben | Wüste, Kellner, Bürgermeister sagt es, Donner |
-| "It rained for" | `feld` | See steigt, Ente |
-| "We grow corn" | `feld` | Mais, sehr stolzer Bauer |
-| "But there is" | `gasse`, grau | Hände gehen hoch |
-| "So you keep" | `gasse`, grau | Winken wird zur Haarbewegung, Zeitlupe |
-| "That is why everybody" | `gasse`, hell | alle Frisuren nochmal |
-| "So Carl went" | `gasse`, grau | Carl mit Föhn mitten auf der Straße |
-| "The rain stopped" | `gasse`, hell | Sonne knallt an, Schnauzer bleibt |
-| "I was not waving" | `streit` | Keilerei mit dem Busfahrer |
-| "Well, that could" | `kueche` | Mama zufrieden, alle anderen drehen sich langsam um |
-| "Nobody says" | `stadt` | etwas sehr Großes wirft einen Schatten |
-| "What is the most" | `schlafzimmer` | Kind liegt nachts wach, Augen weit offen |
+| "Never wave" | `strasse` | jemand hebt die Hand, alle werfen sich hin |
+| "First we" | `strasse` | Mann schaut sich um, zeigt auf sich |
+| "One guy has" | `strasse` | derselbe Mann mit Spinnweben |
+| "But my aunt" | `strasse` | Tante winkt mit beiden Armen |
+| "He was waving at" | `haltestelle` | Bus hinter ihr, Musik weg |
+| "The sky went" | `strasse`, grau | Regen nur über der Tante |
+| "Then came the" | `strasse`, grau | Tornado mit Tantenhaaren, winkt |
+| "This is Gus" | `gusgegen`, vorstellung | kracht vor Comicstrahlen ins Bild, sein Name fällt herunter |
+| "Gus does not" | `gusgegen`, helm | setzt ganz langsam den Helm auf |
+| "He ran" | `gusgegen`, Gegner wolke | Flipflops, Gegenwind |
+| "Hey! Cloud" | `gusgegen`, auge, Gegner wolke | Wolke macht ein Auge auf |
+| "He threw an" | `gusgegen`, tauziehen, Gegner wolke | Schirm hin, Schirm zurück |
+| "He caught" | `gusgegen`, reitet, Gegner tornado | Gus am Seil im Kreis |
+| "The lightning" | `strasse`, grau | am Himmel steht GARY |
+| "It is Gus" | `gusgegen` | Gus nah, klatschnass |
+| "So he punched" | `gusgegen`, riese, Gegner wolke | Wolke heult, Wasser steigt |
+| "Then Gus had" | `strasse`, grau | Gus steht still im Regen |
+| "If everybody" | `strasse`, grau | Gus tanzt furchtbar |
+| "It was so bad" | `strasse` | alle tanzen, Sonne knallt an |
+| "Gus won" | `strasse` | Jubel, Gus winkt groß |
+| "They were" | `strasse` | hinter ihm macht der Hund einen Handstand |
+| "Oh no" | `strasse` | eine kleine Wolke schiebt sich über Gus |
+| "What is the most" | `schlafzimmer` | Gus liegt nachts wach, Augen weit offen, es regnet |
 
 ## Neu zu bauen
-- Regen: dünne weiße Stäbe, nur über einer Figur
-- Große Frisuren als Aufsatz für vorhandene Köpfe
-- Angelschein
-- Föhn
-- Mais
+- Wolke mit Gesicht als Gegner in `gusgegen`
+- Tornado mit Tantenhaaren
+- Regen aus Stäben ist schon da
+- Flipflops, Seil

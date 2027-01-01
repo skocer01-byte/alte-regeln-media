@@ -2,65 +2,56 @@
   "beats": [
     1,
     2,
-    6,
-    10,
+    4,
+    9,
+    13,
     18,
-    23,
-    29
+    22
   ],
   "pausen_nach": {
     "5": 0.4,
-    "9": 0.4,
-    "10": 0.9,
-    "13": 0.4,
-    "14": 0.6,
-    "17": 0.6,
-    "26": 0.4,
-    "28": 0.6,
-    "30": 0.6
+    "6": 0.3,
+    "7": 0.4,
+    "17": 0.3,
+    "18": 0.4,
+    "23": 0.5,
+    "24": 0.4
   },
   "musik": {
-    "grundton": "Bb",
+    "grundton": "D",
     "tempo": 152,
     "thema": 0
   },
   "sprecher": {
-    "9": "grandpa",
-    "13": "monday",
+    "5": "grandpa",
+    "7": "monday",
+    "12": "gus",
     "16": "monday",
-    "28": "gus"
+    "24": "gus"
   },
   "musik_stopp": [
-    10,
-    17
+    7
   ],
   "gefuehl": {
-    "1": "laut",
-    "2": "schnell",
-    "3": "ausrasten",
-    "4": "laut",
-    "5": "geheim",
-    "6": "normal",
-    "7": "laut",
+    "1": "ausrasten",
+    "2": "laut",
+    "3": "schnell",
+    "4": "normal",
+    "6": "geheim",
     "8": "ausrasten",
-    "10": "trocken",
+    "9": "normal",
+    "10": "laut",
     "11": "ausrasten",
-    "12": "laut",
-    "14": "geheim",
+    "13": "laut",
+    "14": "schnell",
     "15": "ausrasten",
-    "17": "trocken",
+    "17": "ausrasten",
     "18": "geheim",
     "19": "laut",
     "20": "ausrasten",
-    "21": "schnell",
-    "22": "normal",
-    "23": "ausrasten",
-    "24": "laut",
-    "25": "normal",
-    "26": "laut",
-    "27": "ausrasten",
-    "29": "laut",
-    "30": "geheim",
-    "31": "laut"
+    "21": "normal",
+    "22": "laut",
+    "23": "trocken",
+    "25": "laut"
   }
 }

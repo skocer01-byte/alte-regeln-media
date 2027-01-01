@@ -1,51 +1,50 @@
-# Folge 4: Every Clock Is Wrong
+# Folge 4: We Are Hiding From Monday
 
-Ton: todernst erzählter Unsinn, schnelle Schnitte, große Gesichter. Kein Grusel.
+Fassung vom 1.1.2027: höchstens 65 Sekunden, erst das Problem, in der Mitte stellt der Erzähler Gus vor, dann geht Gus es selbst an. Die Folge steht für sich.
 Wer spricht, steht in `ton.json` unter `sprecher`, Zeilen ab 1 gezählt.
 
 ## Beats
 | Beat | Zeilen |
 |---|---|
-| 1 Regel | 1 |
-| 2 Alltag | 2 bis 5 |
-| 3 jemand bricht sie | 6 bis 9 |
-| 4 Preis | 10 bis 17 |
-| 5 Geheimnis | 18 bis 22 |
-| 6 Schlupfloch | 23 bis 28 |
-| 7 Haken und Frage | 29 bis 31 |
+| 1 das verrückte Problem | 1 |
+| 2 Alltag damit | 2 bis 3 |
+| 3 jemand löst es aus | 4 bis 8 |
+| 4 Gus tritt auf | 9 bis 12 |
+| 5 Gus geht es selbst an | 13 bis 17 |
+| 6 Wendung | 18 bis 21 |
+| 7 Ergebnis und Frage | 22 bis 25 |
 
 ## Einstellungen
 Jede Einstellung gilt ab dem Satz mit diesen Worten bis zur nächsten.
 
 | Ab | Szene | Bild |
 |---|---|---|
-| "In this town" | `uhrenladen` | Wand voller Uhren, jede anders |
-| "The bakery" | `gasse`, hell | Uhren an den Fassaden |
-| "The church bell" | `stadt` | Glocke zappelt |
-| "And everybody" | `gasse`, hell | alle halten ein Sandwich und schauen in die Kamera |
-| "My grandpa" | `uhrenladen` | Opa mit Hammer, sehr sanft |
-| "So he fixed" | `uhrenladen` | eine Uhr nah, Glanz |
-| "Still got it" | `uhrenladen` | Opa nah, stolz |
-| "Ding" | `uhrenladen` | alle Uhren stehen |
-| "The sky turned" | `stadt` | alles beige |
-| "The door opened" | `uhrenladen` | Monday tritt ein, Schlüsselband |
-| "He put the" | `besprechung` | ganze Straße sitzt im Stuhlkreis |
-| "Grandpa is still" | `besprechung` | Opa nah, leerer Blick, Spinnweben |
-| "Here is what" | `stadt` | kurz ernst, dann wieder beige |
-| "He walks around" | `gasse`, hell | Monday mit Laptop, alle verstecken sich |
-| "But there is" | `uhrenladen` | Sandwich nah, wie ein heiliger Gegenstand |
-| "This town has been" | `gasse`, hell | alle kauen im Takt |
-| "So I threw" | `besprechung` | Sandwich fliegt in Zeitlupe |
-| "That was my" | `besprechung` | Gus nah, leere Hand |
-| "Monday closed" | `besprechung` | Monday klappt den Laptop zu |
-| "And every single" | `besprechung` | Kinder heben alle gleichzeitig die Hand |
-| "Which day" | `streit` | Keilerei mit Monday, Papier fliegt |
+| "It has been" | `stadttag` | Straße im Liegestuhl, hinten schleicht Monday vorbei |
+| "Every clock" | `uhrenladen` | alle Uhren drehen verschieden schnell |
+| "The school is" | `strasse` | Glocke hüpft und schreit |
+| "Then my grandpa" | `uhrenladen` | Opa mit Schraubenzieher |
+| "Still got" | `uhrenladen` | Opa nah, sehr zufrieden |
+| "The sky" | `stadttag` | Himmel kippt auf beige |
+| "Monday found" | `besprechung` | Monday winkt, dann sitzt die ganze Straße im Stuhlkreis |
+| "This is Gus" | `gusfenster`, Vorstellung | Standbild mit Namen, Gus schaut genervt in die Kamera |
+| "Gus does not" | `gusfenster`, Vorstellung | setzt ganz langsam den Helm auf |
+| "He kicked" | `gusgegen`, platzt, Gegner monday | Wand des Besprechungsraums fällt um |
+| "This could" | `gusgegen`, platzt | Gus nah, Gesicht rot |
+| "He threw the" | `gusgegen`, tauziehen | Laptop fliegt, Monday zieht den nächsten heraus |
+| "He ate the" | `gusgegen` | Gus kaut Papier, sein Handy klingelt |
+| "They wrestled" | `gusgegen`, Kopierer | beide fallen hinein, Mondays kommen heraus |
+| "circle back" | `besprechung` | vierzig Mondays lächeln gleichzeitig |
+| "They put a tie" | `gusgegen`, Kopierer | Krawatte zieht sich zu, Gus brüllt |
+| "But then his" | `besprechung` | Gus nah, alle schauen auf seinen Bauch |
+| "And nobody can" | `besprechung` | Gus hält ein Sandwich hoch, Licht von oben |
+| "So Gus threw" | `strasse` | Sandwiches fliegen in Münder |
+| "Monday closed" | `besprechung` | vierzig Laptops klappen zu |
+| "Gus won" | `stadttag` | Jubel, Gus auf den Schultern |
+| "But he kept" | `besprechung` | Gus richtet die Krawatte, schaut komisch |
+| "Which day" | `besprechung` | Gus steht vor dem Stuhlkreis, alle sitzen wieder |
 
 ## Neu zu bauen
-- Set `uhrenladen` aus `laden` ableiten
-- Teil `uhr` mit Zeigern
-- `besprechung`: Stuhlkreis in einem leeren `zimmer`
-- Figur Monday, beiges Hemd, Schlüsselband, Laptop
-- Sandwich
-- Figur Opa
-- Beige Farbstimmung für `stadt`
+- Monday als Gegner in `gusgegen`
+- Kopierer: großer Klotz mit Schlitz
+- vierzig Mondays als Kopien
+- Krawatte und Schlüsselband für Gus

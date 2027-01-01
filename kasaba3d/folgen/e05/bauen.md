@@ -1,46 +1,50 @@
-# Folge 5: Every Child Is Called Sam
+# Folge 5: Everybody Is Called Sam
 
-Ton: todernst erzählter Unsinn, schnelle Schnitte, große Gesichter. Kein Grusel.
+Fassung vom 1.1.2027: höchstens 65 Sekunden, erst das Problem, in der Mitte stellt der Erzähler Gus vor, dann geht Gus es selbst an. Die Folge steht für sich.
 Wer spricht, steht in `ton.json` unter `sprecher`, Zeilen ab 1 gezählt.
 
 ## Beats
 | Beat | Zeilen |
 |---|---|
-| 1 Regel | 1 |
-| 2 Alltag | 2 bis 6 |
-| 3 jemand bricht sie | 7 bis 8 |
-| 4 Preis | 9 bis 14 |
-| 5 Geheimnis | 15 bis 19 |
-| 6 Schlupfloch | 20 bis 26 |
-| 7 Haken und Frage | 27 bis 30 |
+| 1 das verrückte Problem | 1 |
+| 2 Alltag damit | 2 bis 3 |
+| 3 jemand löst es aus | 4 bis 6 |
+| 4 Gus tritt auf | 7 bis 10 |
+| 5 Gus geht es selbst an | 11 bis 16 |
+| 6 Wendung | 17 bis 20 |
+| 7 Ergebnis und Frage | 21 bis 24 |
 
 ## Einstellungen
 Jede Einstellung gilt ab dem Satz mit diesen Worten bis zur nächsten.
 
 | Ab | Szene | Bild |
 |---|---|---|
-| "There are thirty" | `klassenzimmer` | alle Kinder drehen den Kopf gleichzeitig |
-| "Boys. Girls" | `klassenzimmer` | Zwillinge nah |
-| "Sam?" | `klassenzimmer` | Lehrerin, dann dreißig offene Münder |
-| "When one mom" | `gasse`, hell | Kinderherde rennt hinterher |
-| "Then my aunt" | `schlafzimmer` | Tante mit Baby, stolz |
-| "The next morning, there was a" | `gasse`, hell | eine Tasse vor der Tür, sehr nah |
-| "She threw it" | `gasse`, hell | Tassen bis zum Dach |
-| "They were in" | `schlafzimmer` | Tassen im Bett, dann Tasse am Steuer |
-| "By Friday" | `schlafzimmer` | Baby nah |
-| "Here is what" | `stadt` | kurz ernst |
-| "In nineteen" | `laden` | Bürgermeister am Bestellzettel, Kopf auf der Taste |
-| "Four million" | `stadt` | Tassenlawine |
-| "But there is" | `klassenzimmer` | Tafel mit viel zu langen Namen |
-| "I am Sam" | `klassenzimmer` | Erzähler von hinten, Schwester, Baby, je ein Schnitt |
-| "My name is Gus" | `gasse`, hell | Gus hält eine Tasse, auf der SAM steht |
-| "So we threw" | `kueche` aus Folge 2 | Torte, Hüte |
-| "And then there" | `kueche` | ein Stück, alle erstarrt |
-| "Your name is" | `streit` | Keilerei mit dem Postboten, Tassen fliegen |
+| "Every kid in" | `klassenzimmer` | dreißig Kinder, hinter dem Fenster stapeln sich Tassen |
+| "There are thirty" | `klassenzimmer` | alle heben gleichzeitig die Hand |
+| "When one mom" | `strasse` | Herde Kinder rennt einer Mutter hinterher |
+| "Then my aunt" | `babyzimmer` | Tante hält das Baby hoch |
+| "The next morning" | `strasse` | eine Tasse vor der Tür, Musik weg |
+| "She threw it" | `strasse` | Tassen überall, eine am Steuer |
+| "This is Gus" | `gusfenster`, Vorstellung | Standbild mit Namen, Gus schaut genervt in die Kamera |
+| "Gus does not" | `gusfenster`, Vorstellung | setzt ganz langsam den Helm auf |
+| "He came through" | `gusgegen`, platzt, Gegner tasse | Loch in der Wand, Hammer |
+| "My name is Gus" | `gusgegen`, platzt | Gus nah |
+| "And every mug" | `strasse` | alle Henkel drehen sich gleichzeitig |
+| "He smashed" | `gusgegen`, jagd | immer mehr Tassen |
+| "They stacked" | `gusgegen`, riese | Riesentasse mit Armen neben den Häusern |
+| "It dropped" | `gusgegen`, verschluckt | Gus kreist in der Tasse, Löffel |
+| "I don't even" | `gusgegen`, verschluckt | Gus nah im Kaffee |
+| "It added" | `gusgegen`, verschluckt | Milch von oben |
+| "But from inside" | `gusgegen`, verschluckt | Gus horcht an der Wand |
+| "A mayor ordered" | `rathaus` | Bürgermeister schläft auf der Taste |
+| "Four million mugs!" | `stadttag` | traurige Tassen bis zum Horizont |
+| "So Gus drank" | `gusgegen`, gewinnt | Gus trinkt, seine Augen werden riesig |
+| "The mugs were" | `klassenzimmer` | Kinder mit verrückten Namensschildern |
+| "Except one" | `rathaus` | Stempel auf einen Ausweis mit Foto von Gus |
+| "Who is Sam" | `gusgegen` | Gus nah mit dem Ausweis |
+| "Your name is" | `streit`, Gegner Tasse | Keilerei mit einer einzelnen Tasse |
 
 ## Neu zu bauen
-- Set `klassenzimmer`: Pulte, Tafel
-- Tasse mit Schrift SAM, viele Kopien
-- Baby und Figur Tante
-- Torte und Partyhüte
-- Postbote, Bürgermeister (umgefärbte Figuren)
+- Tasse als Gegner in `gusgegen`, auch als Riese mit Armen
+- Hammer, Löffel
+- Ausweis mit Foto von Gus

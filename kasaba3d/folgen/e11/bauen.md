@@ -1,54 +1,48 @@
 # Folge 11: The Floor Is Lava
 
-Ton: todernst erzählter Unsinn, schnelle Schnitte, große Gesichter. Kein Grusel.
+Fassung vom 1.1.2027: höchstens 65 Sekunden, erst das Problem, in der Mitte stellt der Erzähler Gus vor, dann geht Gus es selbst an. Die Folge steht für sich.
 Wer spricht, steht in `ton.json` unter `sprecher`, Zeilen ab 1 gezählt.
 
 ## Beats
 | Beat | Zeilen |
 |---|---|
-| 1 Regel | 1 |
-| 2 Alltag | 2 bis 6 |
-| 3 jemand bricht sie | 7 bis 9 |
-| 4 Preis | 10 bis 13 |
-| 5 Geheimnis | 14 bis 18 |
-| 6 Schlupfloch | 19 bis 21 |
-| 7 Haken und Frage | 22 bis 29 |
+| 1 das verrückte Problem | 1 |
+| 2 Alltag damit | 2 bis 3 |
+| 3 jemand löst es aus | 4 bis 6 |
+| 4 Gus tritt auf | 7 bis 10 |
+| 5 Gus geht es selbst an | 11 bis 15 |
+| 6 Wendung | 16 bis 19 |
+| 7 Ergebnis und Frage | 20 bis 23 |
 
 ## Einstellungen
 Jede Einstellung gilt ab dem Satz mit diesen Worten bis zur nächsten.
 
 | Ab | Szene | Bild |
 |---|---|---|
-| "On Wednesdays" | `gasse`, hell | Straße glüht orange, alle stehen auf Möbeln |
-| "We have couches" | `gasse`, hell | Sofas auf dem Gehweg, Bus voller Kissen |
-| "People buy" | `laden` | Oma paddelt auf dem Bürostuhl mit dem Besen vorbei |
-| "At weddings" | `kapelle` | Braut fliegt quer durchs Bild |
-| "She is usually" | `kapelle` | Braut steckt in der Torte, Daumen hoch |
-| "And everybody here" | `gasse`, hell | alle machen ein T mit den Händen |
-| "But my mom had" | `zimmer` | Mama mit Wischmopp, stolz |
-| "And she stepped" | `zimmer` | Fuß nah, ganz langsam nach unten |
-| "The floor ate" | `zimmer` | Hausschuhe versinken, blubb |
-| "Then it ate" | `zimmer` | Couchtisch weg, Lasagne weg |
-| "And then it burped" | `zimmer` | eine große Blase, alle starren |
-| "Those were my" | `zimmer` | Mama hängt an der Lampe |
-| "Here is what" | `stadt` | kurz ernst |
-| "A very long time" | `zimmer`, brauner Ton | Junge auf dem Stuhl, von hinten |
-| "And then his mom" | `zimmer`, brauner Ton | Junge weg, Stuhl leer |
-| "So it never" | `stadt` | Glühen läuft über die ganze Stadt |
-| "The floor has been" | `zimmer` | Boden trägt Krawatte |
-| "But there is" | `gasse`, hell | alle machen wieder das T |
-| "So Mom made" | `zimmer` | Glühen aus, Mama rennt, ein Hausschuh, Glühen an |
-| "But only one person" | `stadt` | alle Köpfe schauen sich um |
-| "Then my grandpa" | `gasse`, hell | kleiner Opa auf einem Hydranten |
-| "The whole town" | `gasse`, hell | alle springen von Möbel zu Möbel zu ihm |
-| "Five more" | `gasse`, hell | Opa verschränkt die Arme |
-| "Get off my chair" | `streit` | Keilerei auf einem rollenden Bürostuhl |
-| "And then my phone" | `zimmer` | Handy vibriert auf dem Sofa, Anzeige ME |
-| "The floor is lava. What" | `gasse`, hell | Kamera knapp über dem Glühen |
+| "On Wednesdays" | `strasse`, lava | Straße glüht, alle auf Möbeln |
+| "We have couches" | `strasse`, lava | Oma paddelt auf dem Bürostuhl vorbei |
+| "At weddings" | `kapelle`, lava | Braut fliegt durchs Bild, Daumen hoch |
+| "But my mom" | `zimmer` | Mama stolz mit Wischmopp |
+| "I am a grown" | `zimmer`, lava | Fuß langsam nach unten, Musik weg |
+| "The floor ate" | `zimmer`, lava | Hausschuhe, Tisch, eine große Blase |
+| "This is Gus" | `gusgegen`, vorstellung | kracht vor Comicstrahlen ins Bild, sein Name fällt herunter |
+| "Gus does not" | `gusgegen`, helm | setzt ganz langsam den Helm auf |
+| "He came through" | `gusgegen`, platzt, Gegner lava | Staubsauger voran |
+| "Spit it" | `gusgegen`, platzt | Gus nah |
+| "He poured" | `zimmer`, lava | Eimer, die Lava schmatzt |
+| "He surfed" | `gusgegen`, reitet, Gegner lava | erst Kühlschrank, dann Ofen |
+| "Then the floor" | `gusgegen`, riese, Gegner lava | Lavariese mit Teppich als Umhang |
+| "I have seen" | `gusgegen`, auge | Gus brüllt nach oben |
+| "So he bit" | `gusgegen`, riese | Gus am Knöchel, Qualm aus dem Mund |
+| "Then Gus remembered" | `gusgegen` | Gus nah, schwarz im Gesicht |
+| "So he made" | `gusgegen` | die Hände kommen langsam zusammen |
+| "Time out" | `gusgegen` | T im Bild, der Riese friert ein |
+| "And the lava" | `zimmer`, lava | Lavariese sitzt auf dem Sofa und isst Chips |
+| "Gus won" | `strasse` | alle laufen auf dem Boden, Hausschuhe hoch |
+| "But he can" | `strasse` | Gus steht allein da mit dem T |
+| "My nose" | `strasse` | Gus nah, Nase zuckt, eine Fliege landet |
+| "The floor is lava" | `strasse`, lava | das Glühen beginnt unter seinen Füßen |
 
 ## Neu zu bauen
-- Glühender Boden: orange Emission mit ein paar Blasen, für `zimmer`, `gasse`, `flur`
-- Sofa für die Straße
-- Bürostuhl mit Rollen
-- Hausschuhe
-- Handy, auch für Folge 12
+- Lava als Gegner in `gusgegen`: Riese mit Teppich als Umhang
+- Staubsauger, Ofen zum Surfen
