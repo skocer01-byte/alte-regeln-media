@@ -95,6 +95,9 @@ def plan(folge):
     klaenge = [dict(k, bei=woerter[suche(woerter, k["wort"])]["start"] + k.get("versatz", 0))
                for k in schnitt.get("klaenge", [])]
     schnitt["klaenge"] = klaenge
+    if schnitt.get("schild"):
+        schnitt["schild"]["bei"] = woerter[suche(woerter, schnitt["schild"]["ab"])]["start"] + 0.1
+        klaenge.append(dict(klang="boing", bei=schnitt["schild"]["bei"]))
     einbl = []
     for b in schnitt.get("einblendungen", []):
         k = suche(woerter, b["ab"])
@@ -372,13 +375,21 @@ def zusammenbauen(folge, profil, liste, ordner, basis, woerter, dauer, einbl, sc
     # Relative Pfade im Filter, ein Laufwerksbuchstabe mit Doppelpunkt
     # wuerde den Filter unter Windows zerlegen.
     schrift = os.path.relpath(os.path.join(KIT, "schriften"), basis).replace("\\", "/")
+    bild, lage = [], "[a]"
+    if schnitt.get("schild"):
+        # Gus faellt von oben ins Bild, wippt nach und wird wieder hochgezogen
+        ab, bis = schnitt["schild"]["bei"], schnitt["schild"]["bei"] + schnitt["schild"].get("dauer", 2.4)
+        t = "(t-%.3f)" % ab
+        y = ("if(lt(t,%.3f),-830*exp(-7*%s)*cos(11*%s),-830*pow((t-%.3f)/0.22,2))" % (bis - 0.22, t, t, bis - 0.22))
+        bild = ["-loop", "1", "-framerate", "30", "-i", os.path.abspath(os.path.join(ordner, "schild.png"))]
+        lage = ("[2:v]format=rgba[s];[a][s]overlay=x=(W-w)/2:y='%s-200':enable='between(t,%.3f,%.3f)':shortest=1:format=auto,format=yuv420p," % (y, ab, bis))
     p = subprocess.Popen(
         [ffmpeg(), "-y", "-loglevel", "error", "-f", "image2pipe", "-c:v", "mjpeg",
          "-framerate", str(fps), "-i", "-",
-         "-i", klangspur(ordner, basis, schnitt, dauer),
-         "-vf", "scale=1080:1920:flags=lanczos:in_range=pc:out_range=tv,format=yuv420p,fps=30,"
-                "ass=text.ass:fontsdir=" + schrift,
-         "-map", "0:v", "-map", "1:a", "-c:v", "libx264", "-preset", "medium",
+         "-i", klangspur(ordner, basis, schnitt, dauer)] + bild + [
+         "-filter_complex", "[0:v]scale=1080:1920:flags=lanczos:in_range=pc:out_range=tv,format=yuv420p,fps=30[a];"
+                + lage + "ass=text.ass:fontsdir=" + schrift + "[v]",
+         "-map", "[v]", "-map", "1:a", "-c:v", "libx264", "-preset", "medium",
          "-crf", str(crf), "-maxrate", "7500k", "-bufsize", "15000k",
          "-color_range", "tv", "-c:a", "aac", "-b:a", "192k", "-ar", "48000",
          "-t", "%.3f" % dauer, "-movflags", "+faststart", video],
