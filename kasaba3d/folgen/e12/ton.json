@@ -1,0 +1,62 @@
+{
+  "beats": [
+    1,
+    2,
+    7,
+    10,
+    14,
+    18,
+    24
+  ],
+  "pausen_nach": {
+    "5": 0.4,
+    "8": 0.4,
+    "9": 0.6,
+    "13": 0.5,
+    "17": 0.5,
+    "20": 0.6,
+    "23": 0.5,
+    "24": 0.3,
+    "25": 0.4,
+    "26": 0.5
+  },
+  "musik": {
+    "grundton": "F",
+    "tempo": 142,
+    "thema": 2
+  },
+  "sprecher": {
+    "8": "dad",
+    "9": "dad",
+    "23": "dad",
+    "24": "gus"
+  },
+  "musik_stopp": [
+    9
+  ],
+  "gefuehl": {
+    "1": "ausrasten",
+    "2": "laut",
+    "3": "normal",
+    "4": "schnell",
+    "5": "trocken",
+    "6": "normal",
+    "7": "laut",
+    "10": "laut",
+    "11": "normal",
+    "12": "schnell",
+    "13": "ausrasten",
+    "14": "geheim",
+    "15": "normal",
+    "16": "laut",
+    "17": "ausrasten",
+    "18": "laut",
+    "19": "normal",
+    "20": "trocken",
+    "21": "ausrasten",
+    "22": "schnell",
+    "25": "geheim",
+    "26": "laut",
+    "27": "normal"
+  }
+}

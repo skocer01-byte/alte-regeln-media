@@ -1,0 +1,64 @@
+{
+  "beats": [
+    1,
+    2,
+    7,
+    9,
+    16,
+    21,
+    27
+  ],
+  "pausen_nach": {
+    "5": 0.4,
+    "8": 0.7,
+    "10": 0.4,
+    "15": 0.6,
+    "20": 0.6,
+    "25": 0.6,
+    "26": 0.5,
+    "27": 0.4,
+    "29": 0.5
+  },
+  "musik": {
+    "grundton": "B",
+    "tempo": 146,
+    "thema": 2
+  },
+  "sprecher": {
+    "8": "sister",
+    "10": "mayor",
+    "14": "sister",
+    "27": "gus"
+  },
+  "musik_stopp": [
+    8
+  ],
+  "gefuehl": {
+    "1": "ausrasten",
+    "2": "laut",
+    "3": "normal",
+    "4": "schnell",
+    "5": "trocken",
+    "6": "normal",
+    "7": "laut",
+    "9": "geheim",
+    "11": "ausrasten",
+    "12": "laut",
+    "13": "laut",
+    "15": "trocken",
+    "16": "geheim",
+    "17": "laut",
+    "18": "normal",
+    "19": "schnell",
+    "20": "trocken",
+    "21": "laut",
+    "22": "ausrasten",
+    "23": "normal",
+    "24": "schnell",
+    "25": "geheim",
+    "26": "trocken",
+    "28": "normal",
+    "29": "geheim",
+    "30": "laut"
+  }
+}

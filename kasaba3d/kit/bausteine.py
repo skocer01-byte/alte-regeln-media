@@ -343,7 +343,7 @@ def handy(loc=(0, 0, 0), eltern=None, anzeige="ME", s=1.0):
     F.klotz("handygehaeuse", (0, 0, 0), (0.46, 0.05, 0.86), (0.14, 0.15, 0.20, 1), bevel=0.05, eltern=w)
     hell = F.klotz("handyschirm", (0, -0.05, 0.02), (0.40, 0.012, 0.76), (0.30, 0.62, 0.98, 1), bevel=0, eltern=w, glut=0.9)
     dunkel = F.klotz("handyschirmaus", (0, -0.05, 0.02), (0.40, 0.012, 0.76), (0.05, 0.06, 0.10, 1), bevel=0, eltern=w)
-    an_ = [hell, formen.text(anzeige, (0, -0.07, 0.32), 0.34, (1, 1, 1, 1), w, breit=0.70)]
+    an_ = [hell, formen.text(anzeige, (0, -0.07, 0.32), 0.34, (0.04, 0.07, 0.24, 1), w, breit=0.70)]
     for sx, c in ((-1, (0.90, 0.20, 0.20, 1)), (1, (0.24, 0.80, 0.36, 1))):
         an_.append(F.kugel("handyknopf", (sx * 0.19, -0.06, -0.45), 0.12, c, 3, w))
         an_[-1].scale.y = 0.02

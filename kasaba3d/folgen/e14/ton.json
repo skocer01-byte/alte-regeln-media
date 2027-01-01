@@ -1,0 +1,64 @@
+{
+  "beats": [
+    1,
+    2,
+    7,
+    9,
+    14,
+    19,
+    26
+  ],
+  "pausen_nach": {
+    "5": 0.4,
+    "8": 0.9,
+    "12": 0.6,
+    "13": 0.5,
+    "16": 0.4,
+    "18": 0.5,
+    "22": 0.4,
+    "23": 0.6,
+    "25": 0.5,
+    "26": 0.4,
+    "27": 0.6
+  },
+  "musik": {
+    "grundton": "C",
+    "tempo": 160,
+    "thema": 0
+  },
+  "sprecher": {
+    "8": "mom",
+    "12": "kevin",
+    "16": "linda",
+    "22": "mom",
+    "23": "linda",
+    "26": "gus"
+  },
+  "musik_stopp": [
+    8
+  ],
+  "gefuehl": {
+    "1": "ausrasten",
+    "2": "laut",
+    "3": "normal",
+    "4": "schnell",
+    "5": "trocken",
+    "6": "normal",
+    "7": "geheim",
+    "9": "ausrasten",
+    "10": "schnell",
+    "11": "laut",
+    "13": "ausrasten",
+    "14": "geheim",
+    "15": "normal",
+    "17": "laut",
+    "18": "trocken",
+    "19": "laut",
+    "20": "normal",
+    "21": "ausrasten",
+    "24": "schnell",
+    "25": "trocken",
+    "27": "geheim",
+    "28": "laut"
+  }
+}
