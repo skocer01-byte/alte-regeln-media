@@ -35,7 +35,7 @@ Jede Einstellung gilt ab dem Satz mit diesen Worten bis zur nächsten.
 | "Then it picked" | `gusgegen`, riese, Gegner fritteuse | Gus kopfüber im Ketchup |
 | "I am not" | `gusgegen`, riese | nur das Gesicht schaut aus dem Ketchup |
 | "So he jumped" | `gusgegen`, verschluckt, Gegner fritteuse | Beulen von innen im Blech |
-| "And then, the" | `strasse`, Licht wie Disco | vier Sekunden nur Tanz: erst wippt ein Hühnerbein, dann die Fritteuse, dann alle. Hier keine eigene Musik |
+| "And then, the" | `strasse`, Licht wie Disco | drei Sekunden nur Tanz: erst wippt ein Hühnerbein, dann die Fritteuse, dann alle. Hier keine eigene Musik |
 | "The fryer stopped" | `strasse` | Fritteuse hält Gus schüchtern einen Korb hin |
 | "So Gus danced" | `strasse` | Gus und Fritteuse tanzen, Ketchup spritzt |
 | "Gus won" | `stadttag` | Fritteuse hüpft in den Sonnenuntergang |
@@ -52,3 +52,9 @@ Jede Einstellung gilt ab dem Satz mit diesen Worten bis zur nächsten.
 
 ## Meme
 Zeile 10, "He came through the wall, with a carrot, going huss, huss, huss!" Dazu: Gus joggt mit Stirnband und Karotte.
+
+## Der Song
+Selim will hier "viernes de papa frita" (laut genzdecoded.com von Tuly, @tulycocoto). Die Tonspur
+kommt nicht ins Video und nicht ins Repo. Selim legt den Song beim Hochladen in der App über die
+Musikauswahl dazu. Zeile 17 samt Pause ist dafür ohne eigene Musik. Die Folge funktioniert auch
+ohne den Song. Nennung in der Beschreibung: Song: viernes de papa frita, Tuly (@tulycocoto).
