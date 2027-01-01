@@ -5,4 +5,8 @@ from szenen import *          # noqa: F401,F403
 import szenen
 import geburtstag as GB
 
-SETS = dict(szenen.SETS, kueche=GB.kueche10, kapelle=GB.kapelle10, klasse=GB.klasse10, uhrmann=GB.uhrmann, flur=GB.flur10)
+from gusgegen import gusgegen
+from gustorte import torte10
+
+SETS = dict(szenen.SETS, kueche=GB.kueche10, kapelle=GB.kapelle10, klasse=GB.klasse10, uhrmann=GB.uhrmann, flur=GB.flur10,
+            gusgegen=gusgegen, torte10=torte10)
