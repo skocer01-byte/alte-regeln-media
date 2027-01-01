@@ -11,4 +11,7 @@ def strasse(aktion="huepft", **kw):
     return strasse7(aktion) if aktion in ("huepft", "schleicht", "gustuer") else draussen.strasse(aktion, **kw)
 
 
-SETS = dict(szenen.SETS, strasse=strasse, stadttag=stadttag, flur=flur, moebel=moebel, feld=feld)
+from gusgegen import gusgegen
+from gusstrand import strand
+
+SETS = dict(szenen.SETS, strasse=strasse, stadttag=stadttag, flur=flur, moebel=moebel, feld=feld, gusgegen=gusgegen, strand=strand)

@@ -59,7 +59,44 @@ def _bootkoerper(w, k):
     return [o for o in b.children_recursive if o.type == 'MESH'] + [F.klotz("segel", (0, 0.05, 0.05), (0.80, 0.05, 0.66), (1, 1, 1, 1), bevel=0.06, eltern=k)]
 
 
-BAU = dict(boot=(_bootkoerper, (0.90, 0.24, 0.22, 1)), tuer=(_tuer, X.TUERFARBEN[1]), tafel=(_tafel, (0.50, 0.52, 0.58, 1)), telefonzelle=(_zelle, ROT), wal=(_wal, (0.20, 0.44, 0.78, 1)))
+def _tasse(w, k):
+    c = (0.98, 0.88, 0.70, 1)
+    t = [F.klotz("tassenkoerper", (0, 0.15, 2.45), (0.86, 0.80, 1.45), c, bevel=0.22, seg=4, eltern=w),
+         F.klotz("tassenkaffee", (0, 0.15, 3.92), (0.74, 0.68, 0.03), (0.36, 0.20, 0.12, 1), bevel=0.02, eltern=w)]
+    for sx in (-1, 1):
+        t.append(F.klotz("tassenrand", (sx * 0.80, 0.15, 3.92), (0.07, 0.80, 0.14), c, bevel=0.05, eltern=w))
+        t.append(F.klotz("tassenrand", (0, 0.15 + sx * 0.74, 3.92), (0.86, 0.07, 0.14), c, bevel=0.05, eltern=w))
+    for z in (3.15, 1.95):
+        t.append(F.klotz("tassenhenkel", (1.12, 0.25, z), (0.30, 0.13, 0.13), c, bevel=0.06, eltern=w))
+    t.append(F.klotz("tassenhenkel", (1.36, 0.25, 2.55), (0.13, 0.13, 0.72), c, bevel=0.06, eltern=w))
+    t.append(formen.text("SAM", (0, -0.67, 1.75), 0.72, (0.86, 0.16, 0.18, 1), w))
+    _vor(k, -0.06)
+    return t
+
+
+def _bett(w, k):
+    t = [F.klotz("bettrahmen", (0, 0.42, 2.25), (1.02, 0.16, 2.05), R.HOLZ, bevel=0.06, eltern=w),
+         F.klotz("bettmatratze", (0, 0.16, 2.25), (0.92, 0.16, 1.95), (0.98, 0.96, 0.92, 1), bevel=0.10, eltern=w),
+         F.klotz("bettdecke", (0, 0.04, 1.55), (0.97, 0.18, 1.15), (0.42, 0.52, 0.86, 1), bevel=0.10, eltern=w),
+         F.klotz("bettkissen", (0, -0.02, 0.10), (0.80, 0.18, 0.62), (1, 1, 1, 1), bevel=0.16, seg=4, eltern=k),
+         F.klotz("kopfteil", (0, 0.42, 4.30), (1.15, 0.18, 0.36), R.HOLZ, bevel=0.08, eltern=w),
+         F.klotz("stirnband", (0, -0.05, 0.60), (0.82, 0.20, 0.10), (0.92, 0.22, 0.26, 1), bevel=0.04, eltern=k)]
+    _vor(k, 0.50)
+    return t
+
+
+def _schrank(w, k):
+    c, h = (0.58, 0.36, 0.22, 1), (0.76, 0.52, 0.32, 1)
+    t = [F.klotz("schrankkasten", (0, 0.30, 2.60), (1.12, 0.52, 1.85), c, bevel=0.06, eltern=w),
+         F.klotz("schrankkrone", (0, 0.28, 4.50), (1.24, 0.60, 0.12), h, bevel=0.05, eltern=w)]
+    for sx in (-1, 1):
+        t.append(F.klotz("schranktuer", (sx * 0.54, -0.24, 2.60), (0.50, 0.04, 1.72), h, bevel=0.04, eltern=w))
+        t.append(F.kugel("schrankknauf", (sx * 0.14, -0.34, 2.15), 0.08, R.MESSING, 2, w))
+    _vor(k, 0.32)
+    return t
+
+
+BAU = dict(tasse=(_tasse, (0.98, 0.88, 0.70, 1)), bett=(_bett, (0.42, 0.52, 0.86, 1)), schrank=(_schrank, (0.58, 0.36, 0.22, 1)), boot=(_bootkoerper, (0.90, 0.24, 0.22, 1)), tuer=(_tuer, X.TUERFARBEN[1]), tafel=(_tafel, (0.50, 0.52, 0.58, 1)), telefonzelle=(_zelle, ROT), wal=(_wal, (0.20, 0.44, 0.78, 1)))
 BUSFAHRER = dict(haut="dunkel", haar_farbe="schwarz", hemd=(0.30, 0.44, 0.74, 1), hose=(0.20, 0.24, 0.36, 1))
 CHORLEITER = dict(haut="warm", haar_stil="stacheln", haar_farbe="grau", hemd=(0.10, 0.10, 0.14, 1), hose=(0.10, 0.10, 0.14, 1))
 
@@ -83,6 +120,8 @@ def bauen(art, **k):
     k = {"ausdruck": "wut", **k}
     if art == "boot":                       # winzig, gewinnt trotzdem
         k["gross"] = 0.52
+    if art == "stuhl":
+        return zimmer.stuhlfigur(**k)
     if art in BAU:
         return zimmer.moebelfigur(art, BAU[art][0], BAU[art][1], **k)
     if art == "chorleiter":
@@ -104,6 +143,15 @@ def ding(art):
         F.klotz("pfahl", (0, 0.05, 0.6), (0.05, 0.04, 0.6), R.HOLZ, bevel=0.01, eltern=h)
         F.klotz("brett", (0, 0, 1.35), (0.72, 0.05, 0.30), (1, 1, 1, 1), bevel=0.03, eltern=h)
         formen.text("1 STAR", (0, -0.07, 1.35), 0.32, (0.96, 0.62, 0.10, 1), h)
+        return h
+    if art == "tasse":
+        h = F.leer("loeffel")
+        F.klotz("loeffelstiel", (0, 0, 1.05), (0.06, 0.03, 0.85), (0.80, 0.84, 0.92, 1), bevel=0.02, eltern=h)
+        F.kugel("loeffelkopf", (0, 0, 0.20), 0.3, (0.80, 0.84, 0.92, 1), 3, h).scale = (0.24, 0.10, 0.32)
+        return h
+    if art in ("bett", "schrank", "stuhl"):
+        h = F.leer("kissen")
+        F.klotz("kissen", (0, 0, 0.45), (0.75, 0.20, 0.45), (1, 1, 1, 1), bevel=0.16, seg=4, eltern=h)
         return h
     if art == "buerostuhl":
         return X.buerostuhl()
