@@ -1,0 +1,4 @@
+client_secret*.json
+uv.exe
+uv.zip
+__pycache__/
