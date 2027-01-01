@@ -19,10 +19,11 @@ import numpy as np
 
 HIER = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HIER)
-import stimme as S, musik as M, effekte as E
+import stimme as S, musik as M, metal as H, effekte as E
 
 RATE = S.RATE
 ABSTAND = 15.0      # so viele LU liegt die Musik unter der Stimme
+ABSTAND_METAL = 12.5
 ZIEL = -14.0        # Lautheit des fertigen Mixes in LUFS
 
 
@@ -98,6 +99,15 @@ def stoppen(musik, saetze, zeilen):
         huelle[a:b] = 0
     k = int(0.03 * RATE)
     return musik * falten(huelle, np.ones(k) / k)[:, None]
+
+
+def luecken(x, stimme, hub=5.0):
+    """Hebt den Metal zwischen den Woertern an, unter den Woertern bleibt er unten."""
+    k = int(0.05 * RATE)
+    h = np.sqrt(np.maximum(0, falten(stimme ** 2, np.ones(k) / k)))
+    laut = np.clip(h / (0.25 * np.percentile(h, 90)), 0, 1)
+    k = int(0.09 * RATE)
+    return x * db(hub * (1 - falten(laut, np.hanning(k) / np.hanning(k).sum())))[:, None]
 
 
 def srt(saetze):
@@ -176,7 +186,22 @@ def main():
     stereo *= db(-16 - lautheit(stereo)[0])
     maske = redemaske(saetze, len(stimme))
     musik *= db(-16 - ABSTAND - lautheit(musik[maske])[0])
-    musik = stoppen(ducken(musik, saetze), saetze, cfg.get("musik_stopp", []))
+    musik = ducken(musik, saetze)
+    hart = np.zeros(len(stimme), bool)
+    for von, bis in cfg.get("metal", []):       # Zeilen, in denen Gus sich fetzt
+        a = int(saetze[von - 1]["start"] * RATE)
+        b = int(saetze[bis]["start"] * RATE) if bis < len(saetze) else len(stimme)
+        with tempfile.TemporaryDirectory() as tmp:
+            x = H.spielen((b - a) / RATE, cfg.get("musik", {}), tmp, filtern)[:b - a]
+        # dort, wo Sprache verstanden wird, macht der Metal Platz
+        x = luecken(filtern(x, "highpass=f=45,equalizer=f=2000:t=q:w=0.6:g=-7"), stereo[a:b, 0])
+        x *= db(-16 - ABSTAND_METAL - lautheit(x[maske[a:b]])[0])
+        n = int(0.008 * RATE)
+        x[:n] *= np.linspace(0, 1, n)[:, None]
+        x[-n:] *= np.linspace(1, 0, n)[:, None]
+        musik[a:b] = x
+        hart[a:b] = True
+    musik = stoppen(musik, saetze, cfg.get("musik_stopp", []))
     effekte, klaenge = E.spur(cfg.get("effekte", []), saetze, len(stimme))
     # Effektspitzen knapp unter den lautesten Stellen der Stimme
     effekte = np.repeat(effekte[:, None], 2, axis=1) * np.percentile(np.abs(stereo[maske]), 99.5) * 0.6
@@ -205,6 +230,7 @@ def main():
     # Qualitaetstor, gemessen an der fertigen Datei
     lufs, spitze = _messen(["-i", os.path.join(ziel, "mix.mp3")])
     abstand = lautheit(stereo[maske])[0] - lautheit(musik[maske])[0]
+    metal = lautheit(stereo[maske & hart])[0] - lautheit(musik[maske & hart])[0] if hart.any() else 99
     alle = zeiten["woerter"]
     pruefung = {
         f"Dauer {dauer:.1f} s, erlaubt 60.5 bis 65, Ziel 62 bis 64": 60.5 <= dauer <= 65,
@@ -214,6 +240,7 @@ def main():
         f"Lautheit {lufs:.1f} LUFS": abs(lufs - ZIEL) < 1,
         f"Spitze {spitze:.1f} dBTP, hoechstens -1": spitze <= -1,
         f"Musik {abstand:.1f} LU unter der Stimme, mindestens 12": abstand >= 12,
+        f"Metal {metal:.1f} LU unter der Stimme, mindestens 11.5" if hart.any() else "kein Metal": metal >= 11.5,
     }
     for text, gut in pruefung.items():
         print("ok    " if gut else "FEHLER", text)
