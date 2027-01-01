@@ -1,0 +1,65 @@
+{
+  "beats": [
+    1,
+    2,
+    6,
+    9,
+    17,
+    21,
+    27
+  ],
+  "pausen_nach": {
+    "4": 0.4,
+    "8": 0.5,
+    "13": 0.6,
+    "14": 0.4,
+    "16": 0.5,
+    "20": 0.6,
+    "25": 0.5,
+    "26": 0.5,
+    "27": 0.4,
+    "29": 0.5
+  },
+  "musik": {
+    "grundton": "E",
+    "tempo": 150,
+    "thema": 1
+  },
+  "sprecher": {
+    "8": "dad",
+    "10": "salesman",
+    "14": "salesman",
+    "16": "kevin",
+    "24": "dad",
+    "25": "salesman",
+    "27": "gus"
+  },
+  "musik_stopp": [
+    14
+  ],
+  "gefuehl": {
+    "1": "ausrasten",
+    "2": "laut",
+    "3": "schnell",
+    "4": "trocken",
+    "5": "normal",
+    "6": "geheim",
+    "7": "laut",
+    "9": "laut",
+    "11": "ausrasten",
+    "12": "normal",
+    "13": "geheim",
+    "15": "ausrasten",
+    "17": "geheim",
+    "18": "normal",
+    "19": "laut",
+    "20": "trocken",
+    "21": "laut",
+    "22": "schnell",
+    "23": "laut",
+    "26": "normal",
+    "28": "laut",
+    "29": "ausrasten",
+    "30": "normal"
+  }
+}

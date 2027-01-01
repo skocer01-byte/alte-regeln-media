@@ -1124,6 +1124,16 @@ def _sessel(**k):
 
 
 STREITER = {
+    **{n: dict(wer=(lambda n: lambda **k: __import__("gegner").bauen(n, **k))(n), farben=f, fetzen=z,
+               ding=(lambda n: lambda: __import__("gegner").ding(n))(n)) for n, f, z in (
+        ("tuer", ((0.28, 0.58, 0.90, 1), (0.90, 0.72, 0.48, 1)), ((0.05, 0.03, 0.22), (0.90, 0.72, 0.48, 1))),
+        ("tafel", ((0.13, 0.17, 0.24, 1), (0.50, 0.52, 0.58, 1)), ((0.07, 0.02, 0.07), (1.0, 0.72, 0.16, 1))),
+        ("chorleiter", (F.HAUT["warm"], (0.10, 0.10, 0.14, 1)), ((0.14, 0.008, 0.19), (0.98, 0.98, 0.96, 1))),
+        ("buerostuhl", (F.HAUT["hell"], (0.30, 0.30, 0.36, 1)), ((0.07, 0.07, 0.07), (0.10, 0.10, 0.13, 1))),
+        ("telefonzelle", ((0.88, 0.18, 0.20, 1), (0.88, 0.18, 0.20, 1)), ((0.06, 0.06, 0.03), (0.98, 0.80, 0.26, 1))),
+        ("busfahrer", (F.HAUT["dunkel"], (0.20, 0.30, 0.52, 1)), ((0.10, 0.008, 0.17), (0.60, 0.84, 1.0, 1))),
+        ("boot", ((0.90, 0.24, 0.22, 1), (0.90, 0.24, 0.22, 1)), ((0.06, 0.06, 0.02), (1.0, 0.78, 0.20, 1))),
+        ("wal", ((0.20, 0.44, 0.78, 1), (0.20, 0.44, 0.78, 1)), ((0.07, 0.07, 0.09), (0.66, 0.88, 1.0, 1))))},
     "sessel": dict(wer=_sessel, farben=((0.72, 0.24, 0.30, 1), (0.86, 0.34, 0.38, 1)), ding=lambda: sandwich((0, 0, 0), s=2.6, halb=True),
                    fetzen=((0.12, 0.06, 0.10), (0.98, 0.96, 0.92, 1))),
     "dale": dict(wer=lambda **k: leute.dale(ausdruck="wut", **k),
@@ -1144,7 +1154,9 @@ def streit(gegner="haendler"):
     """Schluss jeder Folge: Gus geraet aneinander, mit dem Haendler oder mit
     gegner="gans" (Salzstreuer, Federn), "dale" (Haltestellenschild,
     Barthaare), "monday" (Laptop, Papier), "postbote" (Tasse, Briefe),
-    "fahrer" (Parkschild, Strafzettel), "sessel" (Sandwich, Polsterwatte).
+    "fahrer" (Parkschild, Strafzettel), "sessel" (Sandwich, Polsterwatte),
+    ab Folge 8 "tuer", "tafel", "chorleiter", "buerostuhl", "telefonzelle",
+    "busfahrer", "wal", "boot" (siehe kit/gegner.py).
 
     Bis "los" bruellen sie sich an, dann stuerzen sie aufeinander zu und
     verschwinden in der Staubwolke. Comicraufe ohne Treffer. Bei "ende" ist
