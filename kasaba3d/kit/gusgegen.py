@@ -150,6 +150,7 @@ def _trudeln(f, w):
 
 
 def _platzt(art, waffe=None):
+    GELB = (0.84, 0.76, 0.62, 1) if art == "monday" else globals()["GELB"]
     S._leer(S.RAUMLICHT)
     LX, H = -0.55, 4.3
     R.wand_mit_loechern(9, 7.4, 7.0, GELB, [(LX, 0, H, 1.5)])
