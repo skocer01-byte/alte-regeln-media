@@ -1,0 +1,17 @@
+{
+  "beat_von": [1, 2, 2, 3, 4, 5, 5, 7],
+  "sprecher": {"7": "kevin", "8": "gus"},
+  "pausen_nach": {"4": 0.6, "6": 0.45, "7": 0.7},
+  "ausklang": 1.2,
+  "musik_stopp": [7],
+  "musik": {"grundton": "C", "tempo": 144, "thema": 0},
+  "effekte": [
+    {"zeile": 1, "klang": "boing", "versatz": -0.1, "laut": -4},
+    {"zeile": 3, "wort": "emotional", "klang": "pop"},
+    {"zeile": 4, "klang": "klick"},
+    {"zeile": 5, "klang": "boom", "versatz": -0.15},
+    {"zeile": 6, "klang": "tusch", "laut": -2},
+    {"zeile": 7, "klang": "grille", "laut": -8},
+    {"zeile": 8, "klang": "airhorn", "laut": -4}
+  ]
+}

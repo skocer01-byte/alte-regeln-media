@@ -1,0 +1,62 @@
+{
+  "erzaehler": "erzaehler_lokal",
+  "beats": [
+    1,
+    2,
+    4,
+    8,
+    12,
+    17,
+    20
+  ],
+  "pausen_nach": {
+    "5": 0.5,
+    "7": 0.2,
+    "11": 0.2,
+    "17": 0.3,
+    "21": 0.5,
+    "22": 0.4
+  },
+  "musik": {
+    "grundton": "A",
+    "tempo": 138,
+    "thema": 1
+  },
+  "sprecher": {
+    "11": "gus",
+    "15": "gus",
+    "22": "gus"
+  },
+  "musik_stopp": [
+    5,
+    17
+  ],
+  "gefuehl": {
+    "1": "ausrasten",
+    "2": "normal",
+    "3": "schnell",
+    "4": "normal",
+    "5": "geheim",
+    "6": "ausrasten",
+    "7": "ausrasten",
+    "8": "normal",
+    "9": "laut",
+    "10": "ausrasten",
+    "12": "laut",
+    "13": "schnell",
+    "14": "ausrasten",
+    "16": "ausrasten",
+    "17": "geheim",
+    "18": "laut",
+    "19": "ausrasten",
+    "20": "normal",
+    "21": "trocken",
+    "23": "laut"
+  },
+  "metal": [
+    [
+      10,
+      16
+    ]
+  ]
+}

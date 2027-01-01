@@ -51,17 +51,21 @@ def dielenboden(breite, tiefe, farbe, seed=0, brett=0.62):
 
 
 def fliesenboden(breite, tiefe, a=(0.78, 0.74, 0.68, 1), b=(0.42, 0.38, 0.36, 1),
-                 seed=0, kachel=1.05):
+                 seed=0, kachel=1.05, vorn=None):
     """Schachbrett. Gibt jedem Innenraum sofort Tiefe, weil die Fluchtlinien
-    sichtbar werden."""
+    sichtbar werden. vorn ist die Vorderkante (y), falls die Kamera sie sieht."""
     rnd = random.Random(1200 + seed)
     t = []
     nx = int(breite * 2 / kachel) + 1
-    ny = int(tiefe * 1.9 / kachel) + 1
+    y0 = -tiefe * 0.25 if vorn is None else vorn
+    ny = int((tiefe * 1.65 - y0) / kachel) + 1
+    # Dunkler Grund, sonst leuchtet das Umgebungslicht durch die mittlere Fuge
+    t.append(klotz("grund", (0, y0 + ny * kachel / 2, -0.30), (breite, ny * kachel / 2, 0.04),
+                   tuple(z * 0.45 for z in b[:3]) + (1,), bevel=0))
     for ix in range(nx):
         for iy in range(ny):
             x = -breite + kachel * (ix + 0.5)
-            y = -tiefe * 0.25 + kachel * (iy + 0.5)
+            y = y0 + kachel * (iy + 0.5)
             c = a if (ix + iy) % 2 == 0 else b
             t.append(klotz("fliese", (x, y, -0.12),
                            (kachel * 0.48, kachel * 0.48, 0.12),
@@ -130,10 +134,12 @@ def besen(x, y, rnd=None, h=2.2, dreh=0.22):
 def schild(x, y, z, text_farbe=(0.86, 0.80, 0.62, 1), b=1.3, h=0.42,
            rahmen=(0.34, 0.26, 0.20, 1), rnd=None):
     rnd = rnd or random.Random(0)
+    # Beide Teile gleich verdreht, sonst sticht der Rahmen durch die Flaeche
+    dreh = (0, rnd.uniform(-0.02, 0.02), 0)
     return [klotz("schildrahmen", (x, y, z), (b + 0.07, 0.07, h + 0.07),
-                  rahmen, bevel=0.03, rot=(0, 0, rnd.uniform(-0.03, 0.03))),
-            klotz("schildflaeche", (x, y - 0.05, z), (b, 0.03, h),
-                  text_farbe, bevel=0.02)]
+                  rahmen, bevel=0.03, rot=dreh),
+            klotz("schildflaeche", (x, y - 0.06, z), (b, 0.03, h),
+                  text_farbe, bevel=0.02, rot=dreh)]
 
 
 def waescheleine(x0, x1, y, z, rnd=None, stuecke=5):
@@ -171,7 +177,7 @@ def markise(x, y, z, b=1.6, farbe=(0.68, 0.30, 0.26, 1), streifen=(0.86, 0.82, 0
         x0 = x - b + (2 * b) * (i + 0.5) / n
         t.append(klotz("markise", (x0, y, z), (b / n * 0.98, 0.52, 0.07),
                        farbe if i % 2 == 0 else streifen, bevel=0.02,
-                       rot=(-0.34, 0, 0)))
+                       rot=(0.34, 0, 0)))
     return t
 
 
@@ -224,7 +230,8 @@ def verfestigen(verbinden=True):
     # Netz bilden, dann stimmt die Workbench-Einfaerbung weiter.
     gruppen = {}
     for o in fest:
-        if o.parent is not None:      # Figuren und alles Bewegliche in Ruhe lassen
+        # Figuren und alles Bewegliche in Ruhe lassen
+        if o.parent is not None or o.get("beweglich"):
             continue
         gruppen.setdefault(tuple(round(v, 4) for v in o.color), []).append(o)
     uebrig = 0

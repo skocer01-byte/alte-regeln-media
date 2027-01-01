@@ -1,0 +1,73 @@
+{
+  "beats": [
+    1,
+    2,
+    4,
+    9,
+    13,
+    18,
+    22
+  ],
+  "pausen_nach": {
+    "5": 0.4,
+    "6": 0.3,
+    "7": 0.4,
+    "17": 0.3,
+    "18": 0.4,
+    "23": 0.5,
+    "24": 0.4
+  },
+  "musik": {
+    "grundton": "D",
+    "tempo": 152,
+    "thema": 0
+  },
+  "sprecher": {
+    "5": "grandpa",
+    "7": "monday",
+    "12": "gus",
+    "16": "monday",
+    "24": "gus"
+  },
+  "musik_stopp": [
+    7,
+    16,
+    18
+  ],
+  "gefuehl": {
+    "1": "ausrasten",
+    "2": "laut",
+    "3": "schnell",
+    "4": "normal",
+    "6": "geheim",
+    "8": "ausrasten",
+    "9": "normal",
+    "10": "laut",
+    "11": "ausrasten",
+    "13": "laut",
+    "14": "schnell",
+    "15": "ausrasten",
+    "17": "ausrasten",
+    "18": "geheim",
+    "19": "laut",
+    "20": "ausrasten",
+    "21": "normal",
+    "22": "laut",
+    "23": "trocken",
+    "25": "laut"
+  },
+  "metal": [
+    [
+      11,
+      15
+    ],
+    [
+      17,
+      17
+    ],
+    [
+      20,
+      20
+    ]
+  ]
+}

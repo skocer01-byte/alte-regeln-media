@@ -1,28 +1,20 @@
 # Gus in Folge 1
 
 ## Sein Strang
-Gus will die letzte Kiste Gluehbirnen im Laden. Der Haendler sagt, eine
-pro Haushalt. Gus sieht das anders. Das laeuft im Hintergrund mit, ohne
-dass die Erzaehlstimme ihn je erwaehnt.
+Gus will die letzte Kiste Glühbirnen. Der Händler sagt, eine pro Haushalt. Gus nimmt alle.
+Die Erzählstimme erwähnt ihn nie. Er brüllt höchstens eine Zeile.
 
-## Seine vier Auftritte
-| Beat | Wo | Was er tut |
+## Seine Auftritte
+| Ab | Wo | Was er tut |
 |---|---|---|
-| 2 (wie die Stadt damit lebt) | Laden, hinten links | arms_crossed, Kiste unterm Arm, streitet |
-| 3 (Schwester bricht die Regel) | Gasse, klein im Hintergrund | stomping, traegt die Kiste weg |
-| 5 (das dunkle Geheimnis) | erleuchtetes Fenster gegenueber | shaking_fist, bruellt seine eigene Lampe an |
-| Schluss | vor dem Laden | Keilerei mit dem Haendler |
+| "The mayor" | `laden` | zerrt mit dem Händler an der Kiste |
+| "She has never" | `gasse`, klein hinten | stapft mit der Kiste durchs Bild |
+| "One second" | `gusfenster` | brüllt seine Lampe an |
+| "They're mine" | `laden` | brüllt die Zeile selbst |
+| "What would your" | `streit` | Keilerei, Birnen fliegen aus der Wolke |
 
 ## Sein Eingriff in die Haupthandlung
-Genau einer, und er ist ein Gegenstand: Beim Streit im Laden faellt ihm
-eine Birne aus der Kiste. Sie rollt aus dem Bild. Niemand hebt sie auf.
-
-Das ist die zweite Birne, die im Zimmer der Schwester fehlt.
-
-Gesagt wird das nie. Wer es sieht, sieht es. Wer es nicht sieht, verliert
-nichts. Streicht man Gus aus der Folge, funktioniert sie weiter, es fehlt
-nur diese eine Klammer.
+Ein Gegenstand: die Kiste. Deshalb war der Laden ausverkauft und das Zimmer der Schwester hatte nur eine Birne.
 
 ## Was NICHT passiert
-Er warnt die Schwester nicht. Er erklaert die Regel nicht. Er taucht im
-Zimmer nicht auf. Er weiss von der Haupthandlung nichts.
+Er trifft Kevin nicht, warnt niemanden und erklärt nichts.

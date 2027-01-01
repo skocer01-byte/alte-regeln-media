@@ -1,0 +1,2794 @@
+{
+ "folge": "e04",
+ "dauer": 62.966,
+ "stimme": "echt",
+ "beats": [
+  {
+   "beat": 1,
+   "start": 0.0,
+   "ende": 4.447
+  },
+  {
+   "beat": 2,
+   "start": 4.447,
+   "ende": 11.254
+  },
+  {
+   "beat": 3,
+   "start": 11.254,
+   "ende": 22.399
+  },
+  {
+   "beat": 4,
+   "start": 22.399,
+   "ende": 29.874
+  },
+  {
+   "beat": 5,
+   "start": 29.874,
+   "ende": 43.177
+  },
+  {
+   "beat": 6,
+   "start": 43.177,
+   "ende": 55.325
+  },
+  {
+   "beat": 7,
+   "start": 55.325,
+   "ende": 62.966
+  }
+ ],
+ "effekte": [],
+ "saetze": [
+  {
+   "nr": 1,
+   "zeile": 0,
+   "beat": 1,
+   "sprecher": "erzaehler",
+   "text": "It has been Sunday in my town for seventeen years, because we are hiding from Monday!",
+   "start": 0.15,
+   "ende": 4.096,
+   "woerter": [
+    {
+     "text": "It",
+     "start": 0.18,
+     "ende": 0.23
+    },
+    {
+     "text": "has",
+     "start": 0.23,
+     "ende": 0.331
+    },
+    {
+     "text": "been",
+     "start": 0.341,
+     "ende": 0.442
+    },
+    {
+     "text": "Sunday",
+     "start": 0.442,
+     "ende": 0.765
+    },
+    {
+     "text": "in",
+     "start": 0.765,
+     "ende": 0.805
+    },
+    {
+     "text": "my",
+     "start": 0.815,
+     "ende": 0.936
+    },
+    {
+     "text": "town",
+     "start": 0.946,
+     "ende": 1.339
+    },
+    {
+     "text": "for",
+     "start": 1.44,
+     "ende": 1.551
+    },
+    {
+     "text": "seventeen",
+     "start": 1.551,
+     "ende": 2.045
+    },
+    {
+     "text": "years,",
+     "start": 2.045,
+     "ende": 2.448
+    },
+    {
+     "text": "because",
+     "start": 2.599,
+     "ende": 2.821
+    },
+    {
+     "text": "we",
+     "start": 2.821,
+     "ende": 2.922
+    },
+    {
+     "text": "are",
+     "start": 2.922,
+     "ende": 2.992
+    },
+    {
+     "text": "hiding",
+     "start": 2.992,
+     "ende": 3.376
+    },
+    {
+     "text": "from",
+     "start": 3.386,
+     "ende": 3.527
+    },
+    {
+     "text": "Monday!",
+     "start": 3.527,
+     "ende": 4.031
+    }
+   ]
+  },
+  {
+   "nr": 2,
+   "zeile": 1,
+   "beat": 2,
+   "sprecher": "erzaehler",
+   "text": "Every clock here is wrong! On purpose!",
+   "start": 4.447,
+   "ende": 6.717,
+   "woerter": [
+    {
+     "text": "Every",
+     "start": 4.477,
+     "ende": 4.689
+    },
+    {
+     "text": "clock",
+     "start": 4.689,
+     "ende": 4.979
+    },
+    {
+     "text": "here",
+     "start": 4.99,
+     "ende": 5.18
+    },
+    {
+     "text": "is",
+     "start": 5.18,
+     "ende": 5.28
+    },
+    {
+     "text": "wrong!",
+     "start": 5.28,
+     "ende": 5.637
+    },
+    {
+     "text": "On",
+     "start": 5.994,
+     "ende": 6.139
+    },
+    {
+     "text": "purpose!",
+     "start": 6.139,
+     "ende": 6.664
+    }
+   ]
+  },
+  {
+   "nr": 3,
+   "zeile": 2,
+   "beat": 2,
+   "sprecher": "erzaehler",
+   "text": "The school is three weeks fast! The church bell screams whenever it feels attacked!",
+   "start": 6.877,
+   "ende": 10.904,
+   "woerter": [
+    {
+     "text": "The",
+     "start": 6.907,
+     "ende": 6.945
+    },
+    {
+     "text": "school",
+     "start": 6.945,
+     "ende": 7.172
+    },
+    {
+     "text": "is",
+     "start": 7.172,
+     "ende": 7.277
+    },
+    {
+     "text": "three",
+     "start": 7.277,
+     "ende": 7.551
+    },
+    {
+     "text": "weeks",
+     "start": 7.551,
+     "ende": 7.816
+    },
+    {
+     "text": "fast!",
+     "start": 7.816,
+     "ende": 8.252
+    },
+    {
+     "text": "The",
+     "start": 8.555,
+     "ende": 8.602
+    },
+    {
+     "text": "church",
+     "start": 8.602,
+     "ende": 8.877
+    },
+    {
+     "text": "bell",
+     "start": 8.877,
+     "ende": 9.076
+    },
+    {
+     "text": "screams",
+     "start": 9.085,
+     "ende": 9.644
+    },
+    {
+     "text": "whenever",
+     "start": 9.71,
+     "ende": 10.042
+    },
+    {
+     "text": "it",
+     "start": 10.042,
+     "ende": 10.099
+    },
+    {
+     "text": "feels",
+     "start": 10.099,
+     "ende": 10.421
+    },
+    {
+     "text": "attacked!",
+     "start": 10.421,
+     "ende": 10.847
+    }
+   ]
+  },
+  {
+   "nr": 4,
+   "zeile": 3,
+   "beat": 3,
+   "sprecher": "erzaehler",
+   "text": "Then my grandpa fixed one clock. Perfectly.",
+   "start": 11.254,
+   "ende": 13.725,
+   "woerter": [
+    {
+     "text": "Then",
+     "start": 11.284,
+     "ende": 11.349
+    },
+    {
+     "text": "my",
+     "start": 11.349,
+     "ende": 11.489
+    },
+    {
+     "text": "grandpa",
+     "start": 11.489,
+     "ende": 11.952
+    },
+    {
+     "text": "fixed",
+     "start": 11.963,
+     "ende": 12.275
+    },
+    {
+     "text": "one",
+     "start": 12.286,
+     "ende": 12.437
+    },
+    {
+     "text": "clock.",
+     "start": 12.437,
+     "ende": 12.857
+    },
+    {
+     "text": "Perfectly.",
+     "start": 13.213,
+     "ende": 13.665
+    }
+   ]
+  },
+  {
+   "nr": 5,
+   "zeile": 4,
+   "beat": 3,
+   "sprecher": "grandpa",
+   "text": "Still got it.",
+   "start": 13.885,
+   "ende": 14.976,
+   "woerter": [
+    {
+     "text": "Still",
+     "start": 13.915,
+     "ende": 14.436
+    },
+    {
+     "text": "got",
+     "start": 14.451,
+     "ende": 14.749
+    },
+    {
+     "text": "it.",
+     "start": 14.764,
+     "ende": 14.976
+    }
+   ]
+  },
+  {
+   "nr": 6,
+   "zeile": 5,
+   "beat": 3,
+   "sprecher": "erzaehler",
+   "text": "The sky turned beige.",
+   "start": 15.376,
+   "ende": 16.608,
+   "woerter": [
+    {
+     "text": "The",
+     "start": 15.406,
+     "ende": 15.454
+    },
+    {
+     "text": "sky",
+     "start": 15.466,
+     "ende": 15.778
+    },
+    {
+     "text": "turned",
+     "start": 15.778,
+     "ende": 16.067
+    },
+    {
+     "text": "beige.",
+     "start": 16.079,
+     "ende": 16.547
+    }
+   ]
+  },
+  {
+   "nr": 7,
+   "zeile": 6,
+   "beat": 3,
+   "sprecher": "monday",
+   "text": "Hi, team!",
+   "start": 16.908,
+   "ende": 17.603,
+   "woerter": [
+    {
+     "text": "Hi,",
+     "start": 16.938,
+     "ende": 17.164
+    },
+    {
+     "text": "team!",
+     "start": 17.175,
+     "ende": 17.574
+    }
+   ]
+  },
+  {
+   "nr": 8,
+   "zeile": 7,
+   "beat": 3,
+   "sprecher": "erzaehler",
+   "text": "Monday found us! He put the entire street in a meeting! About the meeting!",
+   "start": 18.003,
+   "ende": 22.049,
+   "woerter": [
+    {
+     "text": "Monday",
+     "start": 18.033,
+     "ende": 18.224
+    },
+    {
+     "text": "found",
+     "start": 18.224,
+     "ende": 18.466
+    },
+    {
+     "text": "us!",
+     "start": 18.476,
+     "ende": 18.749
+    },
+    {
+     "text": "He",
+     "start": 19.071,
+     "ende": 19.122
+    },
+    {
+     "text": "put",
+     "start": 19.122,
+     "ende": 19.232
+    },
+    {
+     "text": "the",
+     "start": 19.232,
+     "ende": 19.293
+    },
+    {
+     "text": "entire",
+     "start": 19.293,
+     "ende": 19.847
+    },
+    {
+     "text": "street",
+     "start": 19.847,
+     "ende": 20.301
+    },
+    {
+     "text": "in",
+     "start": 20.482,
+     "ende": 20.563
+    },
+    {
+     "text": "a",
+     "start": 20.573,
+     "ende": 20.603
+    },
+    {
+     "text": "meeting!",
+     "start": 20.603,
+     "ende": 20.997
+    },
+    {
+     "text": "About",
+     "start": 21.309,
+     "ende": 21.541
+    },
+    {
+     "text": "the",
+     "start": 21.541,
+     "ende": 21.591
+    },
+    {
+     "text": "meeting!",
+     "start": 21.601,
+     "ende": 21.974
+    }
+   ]
+  },
+  {
+   "nr": 9,
+   "zeile": 8,
+   "beat": 4,
+   "sprecher": "erzaehler",
+   "text": "This is Gus.",
+   "start": 22.399,
+   "ende": 23.096,
+   "woerter": [
+    {
+     "text": "This",
+     "start": 22.429,
+     "ende": 22.526
+    },
+    {
+     "text": "is",
+     "start": 22.526,
+     "ende": 22.623
+    },
+    {
+     "text": "Gus.",
+     "start": 22.623,
+     "ende": 23.043
+    }
+   ]
+  },
+  {
+   "nr": 10,
+   "zeile": 9,
+   "beat": 4,
+   "sprecher": "erzaehler",
+   "text": "Gus does not like this at all! So Gus takes care of it himself!",
+   "start": 23.256,
+   "ende": 26.312,
+   "woerter": [
+    {
+     "text": "Gus",
+     "start": 23.286,
+     "ende": 23.398
+    },
+    {
+     "text": "does",
+     "start": 23.398,
+     "ende": 23.52
+    },
+    {
+     "text": "not",
+     "start": 23.52,
+     "ende": 23.755
+    },
+    {
+     "text": "like",
+     "start": 23.755,
+     "ende": 23.933
+    },
+    {
+     "text": "this",
+     "start": 23.933,
+     "ende": 24.101
+    },
+    {
+     "text": "at",
+     "start": 24.101,
+     "ende": 24.157
+    },
+    {
+     "text": "all!",
+     "start": 24.168,
+     "ende": 24.413
+    },
+    {
+     "text": "So",
+     "start": 24.782,
+     "ende": 24.949
+    },
+    {
+     "text": "Gus",
+     "start": 24.949,
+     "ende": 25.172
+    },
+    {
+     "text": "takes",
+     "start": 25.172,
+     "ende": 25.395
+    },
+    {
+     "text": "care",
+     "start": 25.395,
+     "ende": 25.585
+    },
+    {
+     "text": "of",
+     "start": 25.585,
+     "ende": 25.641
+    },
+    {
+     "text": "it",
+     "start": 25.641,
+     "ende": 25.674
+    },
+    {
+     "text": "himself!",
+     "start": 25.674,
+     "ende": 26.244
+    }
+   ]
+  },
+  {
+   "nr": 11,
+   "zeile": 10,
+   "beat": 4,
+   "sprecher": "erzaehler",
+   "text": "He kicked the whole wall down!",
+   "start": 26.472,
+   "ende": 27.745,
+   "woerter": [
+    {
+     "text": "He",
+     "start": 26.502,
+     "ende": 26.583
+    },
+    {
+     "text": "kicked",
+     "start": 26.583,
+     "ende": 26.774
+    },
+    {
+     "text": "the",
+     "start": 26.774,
+     "ende": 26.855
+    },
+    {
+     "text": "whole",
+     "start": 26.855,
+     "ende": 27.107
+    },
+    {
+     "text": "wall",
+     "start": 27.107,
+     "ende": 27.339
+    },
+    {
+     "text": "down!",
+     "start": 27.339,
+     "ende": 27.661
+    }
+   ]
+  },
+  {
+   "nr": 12,
+   "zeile": 11,
+   "beat": 4,
+   "sprecher": "gus",
+   "text": "This could have been an email!",
+   "start": 27.905,
+   "ende": 29.524,
+   "woerter": [
+    {
+     "text": "This",
+     "start": 27.935,
+     "ende": 28.225
+    },
+    {
+     "text": "could",
+     "start": 28.225,
+     "ende": 28.425
+    },
+    {
+     "text": "have",
+     "start": 28.425,
+     "ende": 28.545
+    },
+    {
+     "text": "been",
+     "start": 28.545,
+     "ende": 28.725
+    },
+    {
+     "text": "an",
+     "start": 28.725,
+     "ende": 28.855
+    },
+    {
+     "text": "email!",
+     "start": 28.855,
+     "ende": 29.524
+    }
+   ]
+  },
+  {
+   "nr": 13,
+   "zeile": 12,
+   "beat": 5,
+   "sprecher": "erzaehler",
+   "text": "He threw the laptop out the window! Monday had another laptop!",
+   "start": 29.874,
+   "ende": 33.076,
+   "woerter": [
+    {
+     "text": "He",
+     "start": 29.904,
+     "ende": 29.983
+    },
+    {
+     "text": "threw",
+     "start": 29.994,
+     "ende": 30.083
+    },
+    {
+     "text": "the",
+     "start": 30.094,
+     "ende": 30.161
+    },
+    {
+     "text": "laptop",
+     "start": 30.172,
+     "ende": 30.663
+    },
+    {
+     "text": "out",
+     "start": 30.808,
+     "ende": 30.965
+    },
+    {
+     "text": "the",
+     "start": 30.965,
+     "ende": 31.043
+    },
+    {
+     "text": "window!",
+     "start": 31.043,
+     "ende": 31.545
+    },
+    {
+     "text": "Monday",
+     "start": 31.913,
+     "ende": 32.192
+    },
+    {
+     "text": "had",
+     "start": 32.192,
+     "ende": 32.326
+    },
+    {
+     "text": "another",
+     "start": 32.326,
+     "ende": 32.561
+    },
+    {
+     "text": "laptop!",
+     "start": 32.561,
+     "ende": 33.052
+    }
+   ]
+  },
+  {
+   "nr": 14,
+   "zeile": 13,
+   "beat": 5,
+   "sprecher": "erzaehler",
+   "text": "He ate the calendar! Monday sent him a new one! With reminders!",
+   "start": 33.236,
+   "ende": 36.192,
+   "woerter": [
+    {
+     "text": "He",
+     "start": 33.266,
+     "ende": 33.351
+    },
+    {
+     "text": "ate",
+     "start": 33.36,
+     "ende": 33.502
+    },
+    {
+     "text": "the",
+     "start": 33.512,
+     "ende": 33.578
+    },
+    {
+     "text": "calendar!",
+     "start": 33.588,
+     "ende": 34.042
+    },
+    {
+     "text": "Monday",
+     "start": 34.345,
+     "ende": 34.563
+    },
+    {
+     "text": "sent",
+     "start": 34.572,
+     "ende": 34.705
+    },
+    {
+     "text": "him",
+     "start": 34.705,
+     "ende": 34.762
+    },
+    {
+     "text": "a",
+     "start": 34.771,
+     "ende": 34.79
+    },
+    {
+     "text": "new",
+     "start": 34.79,
+     "ende": 34.951
+    },
+    {
+     "text": "one!",
+     "start": 34.961,
+     "ende": 35.216
+    },
+    {
+     "text": "With",
+     "start": 35.519,
+     "ende": 35.605
+    },
+    {
+     "text": "reminders!",
+     "start": 35.605,
+     "ende": 36.125
+    }
+   ]
+  },
+  {
+   "nr": 15,
+   "zeile": 14,
+   "beat": 5,
+   "sprecher": "erzaehler",
+   "text": "They wrestled right into the copy machine! Now there are forty Mondays!",
+   "start": 36.352,
+   "ende": 39.724,
+   "woerter": [
+    {
+     "text": "They",
+     "start": 36.382,
+     "ende": 36.462
+    },
+    {
+     "text": "wrestled",
+     "start": 36.473,
+     "ende": 36.886
+    },
+    {
+     "text": "right",
+     "start": 37.158,
+     "ende": 37.39
+    },
+    {
+     "text": "into",
+     "start": 37.39,
+     "ende": 37.491
+    },
+    {
+     "text": "the",
+     "start": 37.501,
+     "ende": 37.561
+    },
+    {
+     "text": "copy",
+     "start": 37.561,
+     "ende": 37.864
+    },
+    {
+     "text": "machine!",
+     "start": 37.874,
+     "ende": 38.297
+    },
+    {
+     "text": "Now",
+     "start": 38.62,
+     "ende": 38.7
+    },
+    {
+     "text": "there",
+     "start": 38.7,
+     "ende": 38.771
+    },
+    {
+     "text": "are",
+     "start": 38.771,
+     "ende": 38.842
+    },
+    {
+     "text": "forty",
+     "start": 38.842,
+     "ende": 39.134
+    },
+    {
+     "text": "Mondays!",
+     "start": 39.144,
+     "ende": 39.658
+    }
+   ]
+  },
+  {
+   "nr": 16,
+   "zeile": 15,
+   "beat": 5,
+   "sprecher": "monday",
+   "text": "Let's circle back!",
+   "start": 39.884,
+   "ende": 40.814,
+   "woerter": [
+    {
+     "text": "Let's",
+     "start": 39.914,
+     "ende": 40.13
+    },
+    {
+     "text": "circle",
+     "start": 40.14,
+     "ende": 40.431
+    },
+    {
+     "text": "back!",
+     "start": 40.442,
+     "ende": 40.798
+    }
+   ]
+  },
+  {
+   "nr": 17,
+   "zeile": 16,
+   "beat": 5,
+   "sprecher": "erzaehler",
+   "text": "They put a tie on Gus! He screamed!",
+   "start": 40.974,
+   "ende": 42.877,
+   "woerter": [
+    {
+     "text": "They",
+     "start": 41.004,
+     "ende": 41.044
+    },
+    {
+     "text": "put",
+     "start": 41.044,
+     "ende": 41.135
+    },
+    {
+     "text": "a",
+     "start": 41.135,
+     "ende": 41.165
+    },
+    {
+     "text": "tie",
+     "start": 41.175,
+     "ende": 41.387
+    },
+    {
+     "text": "on",
+     "start": 41.387,
+     "ende": 41.498
+    },
+    {
+     "text": "Gus!",
+     "start": 41.498,
+     "ende": 41.952
+    },
+    {
+     "text": "He",
+     "start": 42.294,
+     "ende": 42.365
+    },
+    {
+     "text": "screamed!",
+     "start": 42.365,
+     "ende": 42.808
+    }
+   ]
+  },
+  {
+   "nr": 18,
+   "zeile": 17,
+   "beat": 6,
+   "sprecher": "erzaehler",
+   "text": "But then his stomach made a noise.",
+   "start": 43.177,
+   "ende": 44.71,
+   "woerter": [
+    {
+     "text": "But",
+     "start": 43.207,
+     "ende": 43.291
+    },
+    {
+     "text": "then",
+     "start": 43.291,
+     "ende": 43.411
+    },
+    {
+     "text": "his",
+     "start": 43.411,
+     "ende": 43.544
+    },
+    {
+     "text": "stomach",
+     "start": 43.544,
+     "ende": 43.856
+    },
+    {
+     "text": "made",
+     "start": 43.856,
+     "ende": 44.012
+    },
+    {
+     "text": "a",
+     "start": 44.024,
+     "ende": 44.036
+    },
+    {
+     "text": "noise.",
+     "start": 44.048,
+     "ende": 44.661
+    }
+   ]
+  },
+  {
+   "nr": 19,
+   "zeile": 18,
+   "beat": 6,
+   "sprecher": "erzaehler",
+   "text": "And nobody can touch you on your lunch break! It is the law!",
+   "start": 45.11,
+   "ende": 48.013,
+   "woerter": [
+    {
+     "text": "And",
+     "start": 45.14,
+     "ende": 45.241
+    },
+    {
+     "text": "nobody",
+     "start": 45.241,
+     "ende": 45.609
+    },
+    {
+     "text": "can",
+     "start": 45.62,
+     "ende": 45.754
+    },
+    {
+     "text": "touch",
+     "start": 45.765,
+     "ende": 46.044
+    },
+    {
+     "text": "you",
+     "start": 46.044,
+     "ende": 46.178
+    },
+    {
+     "text": "on",
+     "start": 46.189,
+     "ende": 46.256
+    },
+    {
+     "text": "your",
+     "start": 46.256,
+     "ende": 46.335
+    },
+    {
+     "text": "lunch",
+     "start": 46.335,
+     "ende": 46.558
+    },
+    {
+     "text": "break!",
+     "start": 46.558,
+     "ende": 46.982
+    },
+    {
+     "text": "It",
+     "start": 47.35,
+     "ende": 47.406
+    },
+    {
+     "text": "is",
+     "start": 47.406,
+     "ende": 47.495
+    },
+    {
+     "text": "the",
+     "start": 47.495,
+     "ende": 47.585
+    },
+    {
+     "text": "law!",
+     "start": 47.585,
+     "ende": 47.919
+    }
+   ]
+  },
+  {
+   "nr": 20,
+   "zeile": 19,
+   "beat": 6,
+   "sprecher": "erzaehler",
+   "text": "So Gus threw sandwiches at the whole street! One bite, and you were free!",
+   "start": 48.173,
+   "ende": 51.541,
+   "woerter": [
+    {
+     "text": "So",
+     "start": 48.203,
+     "ende": 48.354
+    },
+    {
+     "text": "Gus",
+     "start": 48.354,
+     "ende": 48.535
+    },
+    {
+     "text": "threw",
+     "start": 48.535,
+     "ende": 48.666
+    },
+    {
+     "text": "sandwiches",
+     "start": 48.666,
+     "ende": 49.16
+    },
+    {
+     "text": "at",
+     "start": 49.16,
+     "ende": 49.211
+    },
+    {
+     "text": "the",
+     "start": 49.221,
+     "ende": 49.271
+    },
+    {
+     "text": "whole",
+     "start": 49.281,
+     "ende": 49.513
+    },
+    {
+     "text": "street!",
+     "start": 49.513,
+     "ende": 49.916
+    },
+    {
+     "text": "One",
+     "start": 50.259,
+     "ende": 50.4
+    },
+    {
+     "text": "bite,",
+     "start": 50.41,
+     "ende": 50.662
+    },
+    {
+     "text": "and",
+     "start": 50.813,
+     "ende": 50.874
+    },
+    {
+     "text": "you",
+     "start": 50.874,
+     "ende": 50.934
+    },
+    {
+     "text": "were",
+     "start": 50.934,
+     "ende": 51.025
+    },
+    {
+     "text": "free!",
+     "start": 51.035,
+     "ende": 51.469
+    }
+   ]
+  },
+  {
+   "nr": 21,
+   "zeile": 20,
+   "beat": 6,
+   "sprecher": "erzaehler",
+   "text": "Monday closed all forty laptops. And he left.",
+   "start": 51.701,
+   "ende": 54.975,
+   "woerter": [
+    {
+     "text": "Monday",
+     "start": 51.731,
+     "ende": 52.13
+    },
+    {
+     "text": "closed",
+     "start": 52.141,
+     "ende": 52.572
+    },
+    {
+     "text": "all",
+     "start": 52.712,
+     "ende": 52.927
+    },
+    {
+     "text": "forty",
+     "start": 52.938,
+     "ende": 53.262
+    },
+    {
+     "text": "laptops.",
+     "start": 53.272,
+     "ende": 53.94
+    },
+    {
+     "text": "And",
+     "start": 54.296,
+     "ende": 54.35
+    },
+    {
+     "text": "he",
+     "start": 54.361,
+     "ende": 54.447
+    },
+    {
+     "text": "left.",
+     "start": 54.458,
+     "ende": 54.921
+    }
+   ]
+  },
+  {
+   "nr": 22,
+   "zeile": 21,
+   "beat": 7,
+   "sprecher": "erzaehler",
+   "text": "Gus won!",
+   "start": 55.325,
+   "ende": 55.891,
+   "woerter": [
+    {
+     "text": "Gus",
+     "start": 55.355,
+     "ende": 55.533
+    },
+    {
+     "text": "won!",
+     "start": 55.533,
+     "ende": 55.823
+    }
+   ]
+  },
+  {
+   "nr": 23,
+   "zeile": 22,
+   "beat": 7,
+   "sprecher": "erzaehler",
+   "text": "But he kept the tie. And he bought a lanyard.",
+   "start": 56.05,
+   "ende": 58.233,
+   "woerter": [
+    {
+     "text": "But",
+     "start": 56.08,
+     "ende": 56.13
+    },
+    {
+     "text": "he",
+     "start": 56.142,
+     "ende": 56.228
+    },
+    {
+     "text": "kept",
+     "start": 56.24,
+     "ende": 56.485
+    },
+    {
+     "text": "the",
+     "start": 56.485,
+     "ende": 56.546
+    },
+    {
+     "text": "tie.",
+     "start": 56.546,
+     "ende": 56.951
+    },
+    {
+     "text": "And",
+     "start": 57.343,
+     "ende": 57.392
+    },
+    {
+     "text": "he",
+     "start": 57.392,
+     "ende": 57.478
+    },
+    {
+     "text": "bought",
+     "start": 57.478,
+     "ende": 57.686
+    },
+    {
+     "text": "a",
+     "start": 57.686,
+     "ende": 57.723
+    },
+    {
+     "text": "lanyard.",
+     "start": 57.735,
+     "ende": 58.188
+    }
+   ]
+  },
+  {
+   "nr": 24,
+   "zeile": 23,
+   "beat": 7,
+   "sprecher": "gus",
+   "text": "Hi, team!",
+   "start": 58.733,
+   "ende": 59.474,
+   "woerter": [
+    {
+     "text": "Hi,",
+     "start": 58.763,
+     "ende": 58.983
+    },
+    {
+     "text": "team!",
+     "start": 58.983,
+     "ende": 59.474
+    }
+   ]
+  },
+  {
+   "nr": 25,
+   "zeile": 24,
+   "beat": 7,
+   "sprecher": "erzaehler",
+   "text": "Which day of the week would you delete?",
+   "start": 59.874,
+   "ende": 61.166,
+   "woerter": [
+    {
+     "text": "Which",
+     "start": 59.904,
+     "ende": 60.049
+    },
+    {
+     "text": "day",
+     "start": 60.049,
+     "ende": 60.172
+    },
+    {
+     "text": "of",
+     "start": 60.172,
+     "ende": 60.228
+    },
+    {
+     "text": "the",
+     "start": 60.239,
+     "ende": 60.306
+    },
+    {
+     "text": "week",
+     "start": 60.306,
+     "ende": 60.54
+    },
+    {
+     "text": "would",
+     "start": 60.551,
+     "ende": 60.674
+    },
+    {
+     "text": "you",
+     "start": 60.674,
+     "ende": 60.741
+    },
+    {
+     "text": "delete?",
+     "start": 60.741,
+     "ende": 61.109
+    }
+   ]
+  }
+ ],
+ "woerter": [
+  {
+   "text": "It",
+   "start": 0.18,
+   "ende": 0.23,
+   "zeile": 0,
+   "sprecher": "erzaehler"
+  },
+  {
+   "text": "has",
+   "start": 0.23,
+   "ende": 0.331,
+   "zeile": 0,
+   "sprecher": "erzaehler"
+  },
+  {
+   "text": "been",
+   "start": 0.341,
+   "ende": 0.442,
+   "zeile": 0,
+   "sprecher": "erzaehler"
+  },
+  {
+   "text": "Sunday",
+   "start": 0.442,
+   "ende": 0.765,
+   "zeile": 0,
+   "sprecher": "erzaehler"
+  },
+  {
+   "text": "in",
+   "start": 0.765,
+   "ende": 0.805,
+   "zeile": 0,
+   "sprecher": "erzaehler"
+  },
+  {
+   "text": "my",
+   "start": 0.815,
+   "ende": 0.936,
+   "zeile": 0,
+   "sprecher": "erzaehler"
+  },
+  {
+   "text": "town",
+   "start": 0.946,
+   "ende": 1.339,
+   "zeile": 0,
+   "sprecher": "erzaehler"
+  },
+  {
+   "text": "for",
+   "start": 1.44,
+   "ende": 1.551,
+   "zeile": 0,
+   "sprecher": "erzaehler"
+  },
+  {
+   "text": "seventeen",
+   "start": 1.551,
+   "ende": 2.045,
+   "zeile": 0,
+   "sprecher": "erzaehler"
+  },
+  {
+   "text": "years,",
+   "start": 2.045,
+   "ende": 2.448,
+   "zeile": 0,
+   "sprecher": "erzaehler"
+  },
+  {
+   "text": "because",
+   "start": 2.599,
+   "ende": 2.821,
+   "zeile": 0,
+   "sprecher": "erzaehler"
+  },
+  {
+   "text": "we",
+   "start": 2.821,
+   "ende": 2.922,
+   "zeile": 0,
+   "sprecher": "erzaehler"
+  },
+  {
+   "text": "are",
+   "start": 2.922,
+   "ende": 2.992,
+   "zeile": 0,
+   "sprecher": "erzaehler"
+  },
+  {
+   "text": "hiding",
+   "start": 2.992,
+   "ende": 3.376,
+   "zeile": 0,
+   "sprecher": "erzaehler"
+  },
+  {
+   "text": "from",
+   "start": 3.386,
+   "ende": 3.527,
+   "zeile": 0,
+   "sprecher": "erzaehler"
+  },
+  {
+   "text": "Monday!",
+   "start": 3.527,
+   "ende": 4.031,
+   "zeile": 0,
+   "sprecher": "erzaehler"
+  },
+  {
+   "text": "Every",
+   "start": 4.477,
+   "ende": 4.689,
+   "zeile": 1,
+   "sprecher": "erzaehler"
+  },
+  {
+   "text": "clock",
+   "start": 4.689,
+   "ende": 4.979,
+   "zeile": 1,
+   "sprecher": "erzaehler"
+  },
+  {
+   "text": "here",
+   "start": 4.99,
+   "ende": 5.18,
+   "zeile": 1,
+   "sprecher": "erzaehler"
+  },
+  {
+   "text": "is",
+   "start": 5.18,
+   "ende": 5.28,
+   "zeile": 1,
+   "sprecher": "erzaehler"
+  },
+  {
+   "text": "wrong!",
+   "start": 5.28,
+   "ende": 5.637,
+   "zeile": 1,
+   "sprecher": "erzaehler"
+  },
+  {
+   "text": "On",
+   "start": 5.994,
+   "ende": 6.139,
+   "zeile": 1,
+   "sprecher": "erzaehler"
+  },
+  {
+   "text": "purpose!",
+   "start": 6.139,
+   "ende": 6.664,
+   "zeile": 1,
+   "sprecher": "erzaehler"
+  },
+  {
+   "text": "The",
+   "start": 6.907,
+   "ende": 6.945,
+   "zeile": 2,
+   "sprecher": "erzaehler"
+  },
+  {
+   "text": "school",
+   "start": 6.945,
+   "ende": 7.172,
+   "zeile": 2,
+   "sprecher": "erzaehler"
+  },
+  {
+   "text": "is",
+   "start": 7.172,
+   "ende": 7.277,
+   "zeile": 2,
+   "sprecher": "erzaehler"
+  },
+  {
+   "text": "three",
+   "start": 7.277,
+   "ende": 7.551,
+   "zeile": 2,
+   "sprecher": "erzaehler"
+  },
+  {
+   "text": "weeks",
+   "start": 7.551,
+   "ende": 7.816,
+   "zeile": 2,
+   "sprecher": "erzaehler"
+  },
+  {
+   "text": "fast!",
+   "start": 7.816,
+   "ende": 8.252,
+   "zeile": 2,
+   "sprecher": "erzaehler"
+  },
+  {
+   "text": "The",
+   "start": 8.555,
+   "ende": 8.602,
+   "zeile": 2,
+   "sprecher": "erzaehler"
+  },
+  {
+   "text": "church",
+   "start": 8.602,
+   "ende": 8.877,
+   "zeile": 2,
+   "sprecher": "erzaehler"
+  },
+  {
+   "text": "bell",
+   "start": 8.877,
+   "ende": 9.076,
+   "zeile": 2,
+   "sprecher": "erzaehler"
+  },
+  {
+   "text": "screams",
+   "start": 9.085,
+   "ende": 9.644,
+   "zeile": 2,
+   "sprecher": "erzaehler"
+  },
+  {
+   "text": "whenever",
+   "start": 9.71,
+   "ende": 10.042,
+   "zeile": 2,
+   "sprecher": "erzaehler"
+  },
+  {
+   "text": "it",
+   "start": 10.042,
+   "ende": 10.099,
+   "zeile": 2,
+   "sprecher": "erzaehler"
+  },
+  {
+   "text": "feels",
+   "start": 10.099,
+   "ende": 10.421,
+   "zeile": 2,
+   "sprecher": "erzaehler"
+  },
+  {
+   "text": "attacked!",
+   "start": 10.421,
+   "ende": 10.847,
+   "zeile": 2,
+   "sprecher": "erzaehler"
+  },
+  {
+   "text": "Then",
+   "start": 11.284,
+   "ende": 11.349,
+   "zeile": 3,
+   "sprecher": "erzaehler"
+  },
+  {
+   "text": "my",
+   "start": 11.349,
+   "ende": 11.489,
+   "zeile": 3,
+   "sprecher": "erzaehler"
+  },
+  {
+   "text": "grandpa",
+   "start": 11.489,
+   "ende": 11.952,
+   "zeile": 3,
+   "sprecher": "erzaehler"
+  },
+  {
+   "text": "fixed",
+   "start": 11.963,
+   "ende": 12.275,
+   "zeile": 3,
+   "sprecher": "erzaehler"
+  },
+  {
+   "text": "one",
+   "start": 12.286,
+   "ende": 12.437,
+   "zeile": 3,
+   "sprecher": "erzaehler"
+  },
+  {
+   "text": "clock.",
+   "start": 12.437,
+   "ende": 12.857,
+   "zeile": 3,
+   "sprecher": "erzaehler"
+  },
+  {
+   "text": "Perfectly.",
+   "start": 13.213,
+   "ende": 13.665,
+   "zeile": 3,
+   "sprecher": "erzaehler"
+  },
+  {
+   "text": "Still",
+   "start": 13.915,
+   "ende": 14.436,
+   "zeile": 4,
+   "sprecher": "grandpa"
+  },
+  {
+   "text": "got",
+   "start": 14.451,
+   "ende": 14.749,
+   "zeile": 4,
+   "sprecher": "grandpa"
+  },
+  {
+   "text": "it.",
+   "start": 14.764,
+   "ende": 14.976,
+   "zeile": 4,
+   "sprecher": "grandpa"
+  },
+  {
+   "text": "The",
+   "start": 15.406,
+   "ende": 15.454,
+   "zeile": 5,
+   "sprecher": "erzaehler"
+  },
+  {
+   "text": "sky",
+   "start": 15.466,
+   "ende": 15.778,
+   "zeile": 5,
+   "sprecher": "erzaehler"
+  },
+  {
+   "text": "turned",
+   "start": 15.778,
+   "ende": 16.067,
+   "zeile": 5,
+   "sprecher": "erzaehler"
+  },
+  {
+   "text": "beige.",
+   "start": 16.079,
+   "ende": 16.547,
+   "zeile": 5,
+   "sprecher": "erzaehler"
+  },
+  {
+   "text": "Hi,",
+   "start": 16.938,
+   "ende": 17.164,
+   "zeile": 6,
+   "sprecher": "monday"
+  },
+  {
+   "text": "team!",
+   "start": 17.175,
+   "ende": 17.574,
+   "zeile": 6,
+   "sprecher": "monday"
+  },
+  {
+   "text": "Monday",
+   "start": 18.033,
+   "ende": 18.224,
+   "zeile": 7,
+   "sprecher": "erzaehler"
+  },
+  {
+   "text": "found",
+   "start": 18.224,
+   "ende": 18.466,
+   "zeile": 7,
+   "sprecher": "erzaehler"
+  },
+  {
+   "text": "us!",
+   "start": 18.476,
+   "ende": 18.749,
+   "zeile": 7,
+   "sprecher": "erzaehler"
+  },
+  {
+   "text": "He",
+   "start": 19.071,
+   "ende": 19.122,
+   "zeile": 7,
+   "sprecher": "erzaehler"
+  },
+  {
+   "text": "put",
+   "start": 19.122,
+   "ende": 19.232,
+   "zeile": 7,
+   "sprecher": "erzaehler"
+  },
+  {
+   "text": "the",
+   "start": 19.232,
+   "ende": 19.293,
+   "zeile": 7,
+   "sprecher": "erzaehler"
+  },
+  {
+   "text": "entire",
+   "start": 19.293,
+   "ende": 19.847,
+   "zeile": 7,
+   "sprecher": "erzaehler"
+  },
+  {
+   "text": "street",
+   "start": 19.847,
+   "ende": 20.301,
+   "zeile": 7,
+   "sprecher": "erzaehler"
+  },
+  {
+   "text": "in",
+   "start": 20.482,
+   "ende": 20.563,
+   "zeile": 7,
+   "sprecher": "erzaehler"
+  },
+  {
+   "text": "a",
+   "start": 20.573,
+   "ende": 20.603,
+   "zeile": 7,
+   "sprecher": "erzaehler"
+  },
+  {
+   "text": "meeting!",
+   "start": 20.603,
+   "ende": 20.997,
+   "zeile": 7,
+   "sprecher": "erzaehler"
+  },
+  {
+   "text": "About",
+   "start": 21.309,
+   "ende": 21.541,
+   "zeile": 7,
+   "sprecher": "erzaehler"
+  },
+  {
+   "text": "the",
+   "start": 21.541,
+   "ende": 21.591,
+   "zeile": 7,
+   "sprecher": "erzaehler"
+  },
+  {
+   "text": "meeting!",
+   "start": 21.601,
+   "ende": 21.974,
+   "zeile": 7,
+   "sprecher": "erzaehler"
+  },
+  {
+   "text": "This",
+   "start": 22.429,
+   "ende": 22.526,
+   "zeile": 8,
+   "sprecher": "erzaehler"
+  },
+  {
+   "text": "is",
+   "start": 22.526,
+   "ende": 22.623,
+   "zeile": 8,
+   "sprecher": "erzaehler"
+  },
+  {
+   "text": "Gus.",
+   "start": 22.623,
+   "ende": 23.043,
+   "zeile": 8,
+   "sprecher": "erzaehler"
+  },
+  {
+   "text": "Gus",
+   "start": 23.286,
+   "ende": 23.398,
+   "zeile": 9,
+   "sprecher": "erzaehler"
+  },
+  {
+   "text": "does",
+   "start": 23.398,
+   "ende": 23.52,
+   "zeile": 9,
+   "sprecher": "erzaehler"
+  },
+  {
+   "text": "not",
+   "start": 23.52,
+   "ende": 23.755,
+   "zeile": 9,
+   "sprecher": "erzaehler"
+  },
+  {
+   "text": "like",
+   "start": 23.755,
+   "ende": 23.933,
+   "zeile": 9,
+   "sprecher": "erzaehler"
+  },
+  {
+   "text": "this",
+   "start": 23.933,
+   "ende": 24.101,
+   "zeile": 9,
+   "sprecher": "erzaehler"
+  },
+  {
+   "text": "at",
+   "start": 24.101,
+   "ende": 24.157,
+   "zeile": 9,
+   "sprecher": "erzaehler"
+  },
+  {
+   "text": "all!",
+   "start": 24.168,
+   "ende": 24.413,
+   "zeile": 9,
+   "sprecher": "erzaehler"
+  },
+  {
+   "text": "So",
+   "start": 24.782,
+   "ende": 24.949,
+   "zeile": 9,
+   "sprecher": "erzaehler"
+  },
+  {
+   "text": "Gus",
+   "start": 24.949,
+   "ende": 25.172,
+   "zeile": 9,
+   "sprecher": "erzaehler"
+  },
+  {
+   "text": "takes",
+   "start": 25.172,
+   "ende": 25.395,
+   "zeile": 9,
+   "sprecher": "erzaehler"
+  },
+  {
+   "text": "care",
+   "start": 25.395,
+   "ende": 25.585,
+   "zeile": 9,
+   "sprecher": "erzaehler"
+  },
+  {
+   "text": "of",
+   "start": 25.585,
+   "ende": 25.641,
+   "zeile": 9,
+   "sprecher": "erzaehler"
+  },
+  {
+   "text": "it",
+   "start": 25.641,
+   "ende": 25.674,
+   "zeile": 9,
+   "sprecher": "erzaehler"
+  },
+  {
+   "text": "himself!",
+   "start": 25.674,
+   "ende": 26.244,
+   "zeile": 9,
+   "sprecher": "erzaehler"
+  },
+  {
+   "text": "He",
+   "start": 26.502,
+   "ende": 26.583,
+   "zeile": 10,
+   "sprecher": "erzaehler"
+  },
+  {
+   "text": "kicked",
+   "start": 26.583,
+   "ende": 26.774,
+   "zeile": 10,
+   "sprecher": "erzaehler"
+  },
+  {
+   "text": "the",
+   "start": 26.774,
+   "ende": 26.855,
+   "zeile": 10,
+   "sprecher": "erzaehler"
+  },
+  {
+   "text": "whole",
+   "start": 26.855,
+   "ende": 27.107,
+   "zeile": 10,
+   "sprecher": "erzaehler"
+  },
+  {
+   "text": "wall",
+   "start": 27.107,
+   "ende": 27.339,
+   "zeile": 10,
+   "sprecher": "erzaehler"
+  },
+  {
+   "text": "down!",
+   "start": 27.339,
+   "ende": 27.661,
+   "zeile": 10,
+   "sprecher": "erzaehler"
+  },
+  {
+   "text": "This",
+   "start": 27.935,
+   "ende": 28.225,
+   "zeile": 11,
+   "sprecher": "gus"
+  },
+  {
+   "text": "could",
+   "start": 28.225,
+   "ende": 28.425,
+   "zeile": 11,
+   "sprecher": "gus"
+  },
+  {
+   "text": "have",
+   "start": 28.425,
+   "ende": 28.545,
+   "zeile": 11,
+   "sprecher": "gus"
+  },
+  {
+   "text": "been",
+   "start": 28.545,
+   "ende": 28.725,
+   "zeile": 11,
+   "sprecher": "gus"
+  },
+  {
+   "text": "an",
+   "start": 28.725,
+   "ende": 28.855,
+   "zeile": 11,
+   "sprecher": "gus"
+  },
+  {
+   "text": "email!",
+   "start": 28.855,
+   "ende": 29.524,
+   "zeile": 11,
+   "sprecher": "gus"
+  },
+  {
+   "text": "He",
+   "start": 29.904,
+   "ende": 29.983,
+   "zeile": 12,
+   "sprecher": "erzaehler"
+  },
+  {
+   "text": "threw",
+   "start": 29.994,
+   "ende": 30.083,
+   "zeile": 12,
+   "sprecher": "erzaehler"
+  },
+  {
+   "text": "the",
+   "start": 30.094,
+   "ende": 30.161,
+   "zeile": 12,
+   "sprecher": "erzaehler"
+  },
+  {
+   "text": "laptop",
+   "start": 30.172,
+   "ende": 30.663,
+   "zeile": 12,
+   "sprecher": "erzaehler"
+  },
+  {
+   "text": "out",
+   "start": 30.808,
+   "ende": 30.965,
+   "zeile": 12,
+   "sprecher": "erzaehler"
+  },
+  {
+   "text": "the",
+   "start": 30.965,
+   "ende": 31.043,
+   "zeile": 12,
+   "sprecher": "erzaehler"
+  },
+  {
+   "text": "window!",
+   "start": 31.043,
+   "ende": 31.545,
+   "zeile": 12,
+   "sprecher": "erzaehler"
+  },
+  {
+   "text": "Monday",
+   "start": 31.913,
+   "ende": 32.192,
+   "zeile": 12,
+   "sprecher": "erzaehler"
+  },
+  {
+   "text": "had",
+   "start": 32.192,
+   "ende": 32.326,
+   "zeile": 12,
+   "sprecher": "erzaehler"
+  },
+  {
+   "text": "another",
+   "start": 32.326,
+   "ende": 32.561,
+   "zeile": 12,
+   "sprecher": "erzaehler"
+  },
+  {
+   "text": "laptop!",
+   "start": 32.561,
+   "ende": 33.052,
+   "zeile": 12,
+   "sprecher": "erzaehler"
+  },
+  {
+   "text": "He",
+   "start": 33.266,
+   "ende": 33.351,
+   "zeile": 13,
+   "sprecher": "erzaehler"
+  },
+  {
+   "text": "ate",
+   "start": 33.36,
+   "ende": 33.502,
+   "zeile": 13,
+   "sprecher": "erzaehler"
+  },
+  {
+   "text": "the",
+   "start": 33.512,
+   "ende": 33.578,
+   "zeile": 13,
+   "sprecher": "erzaehler"
+  },
+  {
+   "text": "calendar!",
+   "start": 33.588,
+   "ende": 34.042,
+   "zeile": 13,
+   "sprecher": "erzaehler"
+  },
+  {
+   "text": "Monday",
+   "start": 34.345,
+   "ende": 34.563,
+   "zeile": 13,
+   "sprecher": "erzaehler"
+  },
+  {
+   "text": "sent",
+   "start": 34.572,
+   "ende": 34.705,
+   "zeile": 13,
+   "sprecher": "erzaehler"
+  },
+  {
+   "text": "him",
+   "start": 34.705,
+   "ende": 34.762,
+   "zeile": 13,
+   "sprecher": "erzaehler"
+  },
+  {
+   "text": "a",
+   "start": 34.771,
+   "ende": 34.79,
+   "zeile": 13,
+   "sprecher": "erzaehler"
+  },
+  {
+   "text": "new",
+   "start": 34.79,
+   "ende": 34.951,
+   "zeile": 13,
+   "sprecher": "erzaehler"
+  },
+  {
+   "text": "one!",
+   "start": 34.961,
+   "ende": 35.216,
+   "zeile": 13,
+   "sprecher": "erzaehler"
+  },
+  {
+   "text": "With",
+   "start": 35.519,
+   "ende": 35.605,
+   "zeile": 13,
+   "sprecher": "erzaehler"
+  },
+  {
+   "text": "reminders!",
+   "start": 35.605,
+   "ende": 36.125,
+   "zeile": 13,
+   "sprecher": "erzaehler"
+  },
+  {
+   "text": "They",
+   "start": 36.382,
+   "ende": 36.462,
+   "zeile": 14,
+   "sprecher": "erzaehler"
+  },
+  {
+   "text": "wrestled",
+   "start": 36.473,
+   "ende": 36.886,
+   "zeile": 14,
+   "sprecher": "erzaehler"
+  },
+  {
+   "text": "right",
+   "start": 37.158,
+   "ende": 37.39,
+   "zeile": 14,
+   "sprecher": "erzaehler"
+  },
+  {
+   "text": "into",
+   "start": 37.39,
+   "ende": 37.491,
+   "zeile": 14,
+   "sprecher": "erzaehler"
+  },
+  {
+   "text": "the",
+   "start": 37.501,
+   "ende": 37.561,
+   "zeile": 14,
+   "sprecher": "erzaehler"
+  },
+  {
+   "text": "copy",
+   "start": 37.561,
+   "ende": 37.864,
+   "zeile": 14,
+   "sprecher": "erzaehler"
+  },
+  {
+   "text": "machine!",
+   "start": 37.874,
+   "ende": 38.297,
+   "zeile": 14,
+   "sprecher": "erzaehler"
+  },
+  {
+   "text": "Now",
+   "start": 38.62,
+   "ende": 38.7,
+   "zeile": 14,
+   "sprecher": "erzaehler"
+  },
+  {
+   "text": "there",
+   "start": 38.7,
+   "ende": 38.771,
+   "zeile": 14,
+   "sprecher": "erzaehler"
+  },
+  {
+   "text": "are",
+   "start": 38.771,
+   "ende": 38.842,
+   "zeile": 14,
+   "sprecher": "erzaehler"
+  },
+  {
+   "text": "forty",
+   "start": 38.842,
+   "ende": 39.134,
+   "zeile": 14,
+   "sprecher": "erzaehler"
+  },
+  {
+   "text": "Mondays!",
+   "start": 39.144,
+   "ende": 39.658,
+   "zeile": 14,
+   "sprecher": "erzaehler"
+  },
+  {
+   "text": "Let's",
+   "start": 39.914,
+   "ende": 40.13,
+   "zeile": 15,
+   "sprecher": "monday"
+  },
+  {
+   "text": "circle",
+   "start": 40.14,
+   "ende": 40.431,
+   "zeile": 15,
+   "sprecher": "monday"
+  },
+  {
+   "text": "back!",
+   "start": 40.442,
+   "ende": 40.798,
+   "zeile": 15,
+   "sprecher": "monday"
+  },
+  {
+   "text": "They",
+   "start": 41.004,
+   "ende": 41.044,
+   "zeile": 16,
+   "sprecher": "erzaehler"
+  },
+  {
+   "text": "put",
+   "start": 41.044,
+   "ende": 41.135,
+   "zeile": 16,
+   "sprecher": "erzaehler"
+  },
+  {
+   "text": "a",
+   "start": 41.135,
+   "ende": 41.165,
+   "zeile": 16,
+   "sprecher": "erzaehler"
+  },
+  {
+   "text": "tie",
+   "start": 41.175,
+   "ende": 41.387,
+   "zeile": 16,
+   "sprecher": "erzaehler"
+  },
+  {
+   "text": "on",
+   "start": 41.387,
+   "ende": 41.498,
+   "zeile": 16,
+   "sprecher": "erzaehler"
+  },
+  {
+   "text": "Gus!",
+   "start": 41.498,
+   "ende": 41.952,
+   "zeile": 16,
+   "sprecher": "erzaehler"
+  },
+  {
+   "text": "He",
+   "start": 42.294,
+   "ende": 42.365,
+   "zeile": 16,
+   "sprecher": "erzaehler"
+  },
+  {
+   "text": "screamed!",
+   "start": 42.365,
+   "ende": 42.808,
+   "zeile": 16,
+   "sprecher": "erzaehler"
+  },
+  {
+   "text": "But",
+   "start": 43.207,
+   "ende": 43.291,
+   "zeile": 17,
+   "sprecher": "erzaehler"
+  },
+  {
+   "text": "then",
+   "start": 43.291,
+   "ende": 43.411,
+   "zeile": 17,
+   "sprecher": "erzaehler"
+  },
+  {
+   "text": "his",
+   "start": 43.411,
+   "ende": 43.544,
+   "zeile": 17,
+   "sprecher": "erzaehler"
+  },
+  {
+   "text": "stomach",
+   "start": 43.544,
+   "ende": 43.856,
+   "zeile": 17,
+   "sprecher": "erzaehler"
+  },
+  {
+   "text": "made",
+   "start": 43.856,
+   "ende": 44.012,
+   "zeile": 17,
+   "sprecher": "erzaehler"
+  },
+  {
+   "text": "a",
+   "start": 44.024,
+   "ende": 44.036,
+   "zeile": 17,
+   "sprecher": "erzaehler"
+  },
+  {
+   "text": "noise.",
+   "start": 44.048,
+   "ende": 44.661,
+   "zeile": 17,
+   "sprecher": "erzaehler"
+  },
+  {
+   "text": "And",
+   "start": 45.14,
+   "ende": 45.241,
+   "zeile": 18,
+   "sprecher": "erzaehler"
+  },
+  {
+   "text": "nobody",
+   "start": 45.241,
+   "ende": 45.609,
+   "zeile": 18,
+   "sprecher": "erzaehler"
+  },
+  {
+   "text": "can",
+   "start": 45.62,
+   "ende": 45.754,
+   "zeile": 18,
+   "sprecher": "erzaehler"
+  },
+  {
+   "text": "touch",
+   "start": 45.765,
+   "ende": 46.044,
+   "zeile": 18,
+   "sprecher": "erzaehler"
+  },
+  {
+   "text": "you",
+   "start": 46.044,
+   "ende": 46.178,
+   "zeile": 18,
+   "sprecher": "erzaehler"
+  },
+  {
+   "text": "on",
+   "start": 46.189,
+   "ende": 46.256,
+   "zeile": 18,
+   "sprecher": "erzaehler"
+  },
+  {
+   "text": "your",
+   "start": 46.256,
+   "ende": 46.335,
+   "zeile": 18,
+   "sprecher": "erzaehler"
+  },
+  {
+   "text": "lunch",
+   "start": 46.335,
+   "ende": 46.558,
+   "zeile": 18,
+   "sprecher": "erzaehler"
+  },
+  {
+   "text": "break!",
+   "start": 46.558,
+   "ende": 46.982,
+   "zeile": 18,
+   "sprecher": "erzaehler"
+  },
+  {
+   "text": "It",
+   "start": 47.35,
+   "ende": 47.406,
+   "zeile": 18,
+   "sprecher": "erzaehler"
+  },
+  {
+   "text": "is",
+   "start": 47.406,
+   "ende": 47.495,
+   "zeile": 18,
+   "sprecher": "erzaehler"
+  },
+  {
+   "text": "the",
+   "start": 47.495,
+   "ende": 47.585,
+   "zeile": 18,
+   "sprecher": "erzaehler"
+  },
+  {
+   "text": "law!",
+   "start": 47.585,
+   "ende": 47.919,
+   "zeile": 18,
+   "sprecher": "erzaehler"
+  },
+  {
+   "text": "So",
+   "start": 48.203,
+   "ende": 48.354,
+   "zeile": 19,
+   "sprecher": "erzaehler"
+  },
+  {
+   "text": "Gus",
+   "start": 48.354,
+   "ende": 48.535,
+   "zeile": 19,
+   "sprecher": "erzaehler"
+  },
+  {
+   "text": "threw",
+   "start": 48.535,
+   "ende": 48.666,
+   "zeile": 19,
+   "sprecher": "erzaehler"
+  },
+  {
+   "text": "sandwiches",
+   "start": 48.666,
+   "ende": 49.16,
+   "zeile": 19,
+   "sprecher": "erzaehler"
+  },
+  {
+   "text": "at",
+   "start": 49.16,
+   "ende": 49.211,
+   "zeile": 19,
+   "sprecher": "erzaehler"
+  },
+  {
+   "text": "the",
+   "start": 49.221,
+   "ende": 49.271,
+   "zeile": 19,
+   "sprecher": "erzaehler"
+  },
+  {
+   "text": "whole",
+   "start": 49.281,
+   "ende": 49.513,
+   "zeile": 19,
+   "sprecher": "erzaehler"
+  },
+  {
+   "text": "street!",
+   "start": 49.513,
+   "ende": 49.916,
+   "zeile": 19,
+   "sprecher": "erzaehler"
+  },
+  {
+   "text": "One",
+   "start": 50.259,
+   "ende": 50.4,
+   "zeile": 19,
+   "sprecher": "erzaehler"
+  },
+  {
+   "text": "bite,",
+   "start": 50.41,
+   "ende": 50.662,
+   "zeile": 19,
+   "sprecher": "erzaehler"
+  },
+  {
+   "text": "and",
+   "start": 50.813,
+   "ende": 50.874,
+   "zeile": 19,
+   "sprecher": "erzaehler"
+  },
+  {
+   "text": "you",
+   "start": 50.874,
+   "ende": 50.934,
+   "zeile": 19,
+   "sprecher": "erzaehler"
+  },
+  {
+   "text": "were",
+   "start": 50.934,
+   "ende": 51.025,
+   "zeile": 19,
+   "sprecher": "erzaehler"
+  },
+  {
+   "text": "free!",
+   "start": 51.035,
+   "ende": 51.469,
+   "zeile": 19,
+   "sprecher": "erzaehler"
+  },
+  {
+   "text": "Monday",
+   "start": 51.731,
+   "ende": 52.13,
+   "zeile": 20,
+   "sprecher": "erzaehler"
+  },
+  {
+   "text": "closed",
+   "start": 52.141,
+   "ende": 52.572,
+   "zeile": 20,
+   "sprecher": "erzaehler"
+  },
+  {
+   "text": "all",
+   "start": 52.712,
+   "ende": 52.927,
+   "zeile": 20,
+   "sprecher": "erzaehler"
+  },
+  {
+   "text": "forty",
+   "start": 52.938,
+   "ende": 53.262,
+   "zeile": 20,
+   "sprecher": "erzaehler"
+  },
+  {
+   "text": "laptops.",
+   "start": 53.272,
+   "ende": 53.94,
+   "zeile": 20,
+   "sprecher": "erzaehler"
+  },
+  {
+   "text": "And",
+   "start": 54.296,
+   "ende": 54.35,
+   "zeile": 20,
+   "sprecher": "erzaehler"
+  },
+  {
+   "text": "he",
+   "start": 54.361,
+   "ende": 54.447,
+   "zeile": 20,
+   "sprecher": "erzaehler"
+  },
+  {
+   "text": "left.",
+   "start": 54.458,
+   "ende": 54.921,
+   "zeile": 20,
+   "sprecher": "erzaehler"
+  },
+  {
+   "text": "Gus",
+   "start": 55.355,
+   "ende": 55.533,
+   "zeile": 21,
+   "sprecher": "erzaehler"
+  },
+  {
+   "text": "won!",
+   "start": 55.533,
+   "ende": 55.823,
+   "zeile": 21,
+   "sprecher": "erzaehler"
+  },
+  {
+   "text": "But",
+   "start": 56.08,
+   "ende": 56.13,
+   "zeile": 22,
+   "sprecher": "erzaehler"
+  },
+  {
+   "text": "he",
+   "start": 56.142,
+   "ende": 56.228,
+   "zeile": 22,
+   "sprecher": "erzaehler"
+  },
+  {
+   "text": "kept",
+   "start": 56.24,
+   "ende": 56.485,
+   "zeile": 22,
+   "sprecher": "erzaehler"
+  },
+  {
+   "text": "the",
+   "start": 56.485,
+   "ende": 56.546,
+   "zeile": 22,
+   "sprecher": "erzaehler"
+  },
+  {
+   "text": "tie.",
+   "start": 56.546,
+   "ende": 56.951,
+   "zeile": 22,
+   "sprecher": "erzaehler"
+  },
+  {
+   "text": "And",
+   "start": 57.343,
+   "ende": 57.392,
+   "zeile": 22,
+   "sprecher": "erzaehler"
+  },
+  {
+   "text": "he",
+   "start": 57.392,
+   "ende": 57.478,
+   "zeile": 22,
+   "sprecher": "erzaehler"
+  },
+  {
+   "text": "bought",
+   "start": 57.478,
+   "ende": 57.686,
+   "zeile": 22,
+   "sprecher": "erzaehler"
+  },
+  {
+   "text": "a",
+   "start": 57.686,
+   "ende": 57.723,
+   "zeile": 22,
+   "sprecher": "erzaehler"
+  },
+  {
+   "text": "lanyard.",
+   "start": 57.735,
+   "ende": 58.188,
+   "zeile": 22,
+   "sprecher": "erzaehler"
+  },
+  {
+   "text": "Hi,",
+   "start": 58.763,
+   "ende": 58.983,
+   "zeile": 23,
+   "sprecher": "gus"
+  },
+  {
+   "text": "team!",
+   "start": 58.983,
+   "ende": 59.474,
+   "zeile": 23,
+   "sprecher": "gus"
+  },
+  {
+   "text": "Which",
+   "start": 59.904,
+   "ende": 60.049,
+   "zeile": 24,
+   "sprecher": "erzaehler"
+  },
+  {
+   "text": "day",
+   "start": 60.049,
+   "ende": 60.172,
+   "zeile": 24,
+   "sprecher": "erzaehler"
+  },
+  {
+   "text": "of",
+   "start": 60.172,
+   "ende": 60.228,
+   "zeile": 24,
+   "sprecher": "erzaehler"
+  },
+  {
+   "text": "the",
+   "start": 60.239,
+   "ende": 60.306,
+   "zeile": 24,
+   "sprecher": "erzaehler"
+  },
+  {
+   "text": "week",
+   "start": 60.306,
+   "ende": 60.54,
+   "zeile": 24,
+   "sprecher": "erzaehler"
+  },
+  {
+   "text": "would",
+   "start": 60.551,
+   "ende": 60.674,
+   "zeile": 24,
+   "sprecher": "erzaehler"
+  },
+  {
+   "text": "you",
+   "start": 60.674,
+   "ende": 60.741,
+   "zeile": 24,
+   "sprecher": "erzaehler"
+  },
+  {
+   "text": "delete?",
+   "start": 60.741,
+   "ende": 61.109,
+   "zeile": 24,
+   "sprecher": "erzaehler"
+  }
+ ]
+}

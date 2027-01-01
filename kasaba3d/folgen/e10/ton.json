@@ -1,0 +1,65 @@
+{
+  "erzaehler": "erzaehler_lokal",
+  "beats": [
+    1,
+    2,
+    5,
+    9,
+    13,
+    18,
+    21
+  ],
+  "pausen_nach": {
+    "4": 0.3,
+    "6": 0.5,
+    "8": 0.3,
+    "17": 0.3,
+    "18": 0.3,
+    "21": 0.3,
+    "22": 0.4,
+    "23": 0.3
+  },
+  "musik": {
+    "grundton": "D",
+    "tempo": 144,
+    "thema": 0
+  },
+  "sprecher": {
+    "6": "grandpa",
+    "8": "mom",
+    "12": "gus",
+    "17": "gus",
+    "23": "gus"
+  },
+  "musik_stopp": [
+    6,
+    18
+  ],
+  "gefuehl": {
+    "1": "ausrasten",
+    "2": "laut",
+    "3": "schnell",
+    "4": "trocken",
+    "5": "normal",
+    "7": "ausrasten",
+    "9": "normal",
+    "10": "laut",
+    "11": "ausrasten",
+    "13": "laut",
+    "14": "schnell",
+    "15": "ausrasten",
+    "16": "laut",
+    "18": "geheim",
+    "19": "laut",
+    "20": "normal",
+    "21": "laut",
+    "22": "trocken",
+    "24": "laut"
+  },
+  "metal": [
+    [
+      11,
+      17
+    ]
+  ]
+}

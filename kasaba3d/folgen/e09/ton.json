@@ -1,0 +1,64 @@
+{
+  "erzaehler": "erzaehler_lokal",
+  "beats": [
+    1,
+    2,
+    4,
+    9,
+    13,
+    19,
+    22
+  ],
+  "pausen_nach": {
+    "3": 0.3,
+    "5": 0.5,
+    "18": 0.3,
+    "19": 0.3,
+    "23": 0.3,
+    "24": 0.3
+  },
+  "musik": {
+    "grundton": "B",
+    "tempo": 154,
+    "thema": 2
+  },
+  "sprecher": {
+    "5": "sister",
+    "8": "sister",
+    "12": "gus",
+    "16": "gus",
+    "18": "sister",
+    "24": "gus"
+  },
+  "musik_stopp": [
+    5,
+    19
+  ],
+  "gefuehl": {
+    "1": "ausrasten",
+    "2": "laut",
+    "3": "trocken",
+    "4": "normal",
+    "6": "ausrasten",
+    "7": "laut",
+    "9": "normal",
+    "10": "laut",
+    "11": "ausrasten",
+    "13": "laut",
+    "14": "schnell",
+    "15": "ausrasten",
+    "17": "ausrasten",
+    "19": "geheim",
+    "20": "normal",
+    "21": "laut",
+    "22": "normal",
+    "23": "trocken",
+    "25": "laut"
+  },
+  "metal": [
+    [
+      11,
+      18
+    ]
+  ]
+}
