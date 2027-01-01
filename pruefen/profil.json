@@ -1,0 +1,6 @@
+{
+ "stand": "2027-01-01, von Hand eingetragen. true, false oder null (nicht angesehen).",
+ "youtube": {"bild": null, "fixiert": null},
+ "instagram": {"handle": true},
+ "tiktok": {"handle": true, "bild": true}
+}
