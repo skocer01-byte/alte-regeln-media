@@ -3,6 +3,12 @@ import random
 from regie import *
 import formen, party, zimmer, klasse, kueche as KU, geburtstag as GB, gusgegen as GG
 
+def _zeigen(o, an):
+    """Wie GG._zeigen, blendet aber auch einzelne Teile ohne Kinder aus."""
+    GG._zeigen(o, an)
+    if o.type != 'EMPTY':
+        o.hide_render = o.hide_viewport = not an
+
 ROSA, CREME, TEIG = (0.98, 0.52, 0.68, 1), (1.0, 0.95, 0.84, 1), (0.86, 0.58, 0.32, 1)
 BART = (0.86, 0.86, 0.88, 1)
 
@@ -78,7 +84,7 @@ def _bart(g, n=14):
             o.scale = (1, 1, 1)
             o.location = p + B.Vector((0.06 * B.welle(t_, 0.9, i * 0.5) * i / n, 0, 0.2 * (1 - k)))
         k = max(0.0, min(1.0, (l - 1.0) * 2))
-        GG._zeigen(zwei, k > 0.03)
+        _zeigen(zwei, k > 0.03)
         zwei.scale = (k, k, k)
     return setzen
 
@@ -91,7 +97,7 @@ def _stadt(seed):
 def _platzt():
     """Gus bricht aus einer Torte, die keiner bestellt hat."""
     d, to, _ = GB._tisch(opa=False, kerzen=False)
-    GG._zeigen(to, False)
+    _zeigen(to, False)
     X0, Y0, Z0 = 0.15, 3.1, KU.OBEN
     h = F.leer("riesentorte", (X0, Y0, Z0))
     _rund("tortenplatte", 1.35, 0.0, 0.05, (0.96, 0.96, 0.98, 1), h)
@@ -119,9 +125,9 @@ def _platzt():
         h.rotation_euler.y = 0.05 * B.welle(t, 6) * (r < 0) * (t > 0.2)
         ruhe([g], t)
         g.wurzel.location.z = Z0 - 2.6 + 1.75 * w + 0.2 * math.exp(-max(0, r) * 5) * math.sin(max(0, r) * 16)
-        GG._zeigen(g.wurzel, r > 0)
+        _zeigen(g.wurzel, r > 0)
         for q in g.hueften:
-            GG._zeigen(q, False)
+            _zeigen(q, False)
         beide(g, (0.75, -0.1, 0.9), (0.2, -0.1, 1.0), w)
         B.bruellen(g, t, w)
         k = max(0.0, r)
@@ -172,7 +178,7 @@ def _schlag():
         B.arm(g, 1, (0.05, -1.0, 0.05), w=a)
         B.faust(g, t + 0.2, 0, 1)
         B.bruellen(g, t, 1)
-        GG._zeigen(de, t > P1)
+        _zeigen(de, t > P1)
         e.wurzel.scale.x *= 1 - 0.12 * math.exp(-max(0, t - P1) * 6) * (t > P1)
         e.wurzel.rotation_euler.y += 0.10 * math.exp(-max(0, t - P1) * 5) * math.sin(max(0, t - P1) * 18)
         B.glotzen(e, 0.7 * an_aus(t, P1, P1 + 0.35, 0.05))
@@ -218,7 +224,7 @@ def _kerzen():
         B.glotzen(g, 0.3 + 0.7 * B.weich(t, 1.0, 2.4))
         e.wurzel.location.z += 0.10 * abs(B.welle(t, 3)) * (1 - aus)
         k = sum(0.33 * B.weich(t, b, b + 0.2) for a, b in Z)     # steigt wie im Thermometer
-        GG._zeigen(rot, k > 0.02)
+        _zeigen(rot, k > 0.02)
         rot.scale.z, rot.location.z = max(0.01, k), -0.655 + 0.655 * k
         for i, o in enumerate(wind):
             k = (t * 3 + i / 9) % 1
@@ -270,11 +276,11 @@ def _riese(rueck=False):
                 w = 1 - B.weich(t, 0.5 + 0.22 * (N - 1 - i), 0.5 + 0.22 * (N - 1 - i) + 0.12)
             h.location.z = hoch - 0.3
             h.scale = (1, 1, max(0.01, w))
-            GG._zeigen(h, w > 0.02)
+            _zeigen(h, w > 0.02)
             hoch += 1.0 * w
         e.wurzel.location.z = hoch - 2.1
         for q in e.hueften:
-            GG._zeigen(q, False)
+            _zeigen(q, False)
         if rueck:
             B.glotzen(e, 0.9)
             beide(e, (0.9, -0.3, 0.3 + 0.3 * B.welle(t, 4)), (0.5, -0.3, 1.0))
@@ -420,8 +426,8 @@ def _klein(aktion="klein"):
     F.klotz("saft", (0, 0, 0.28), (0.20, 0.15, 0.28), (0.98, 0.56, 0.16, 1), bevel=0.02, eltern=sa)
     F.kugel("saftapfel", (0, -0.15, 0.28), 0.11, (0.90, 0.20, 0.20, 1), 2, sa).scale.y = 0.3
     F.klotz("strohhalm", (0.06, 0, 0.68), (0.022, 0.022, 0.18), (1, 1, 1, 1), bevel=0, eltern=sa, rot=(0, 0.2, 0))
-    GG._zeigen(sa, aktion == "schluerft")
-    HA = 0.5
+    _zeigen(sa, aktion == "schluerft")
+    HA, WI = 0.5, 0.5
 
     def posieren(t):
         ruhe(ki + [g], t)
@@ -443,8 +449,16 @@ def _klein(aktion="klein"):
             sa.scale = (1 - 0.12 * abs(B.welle(t, 1.4)), 1, 1)
         else:
             beide(g, (0.35, -0.75, -0.25), (-0.75, -0.55, 0.1))
-            B.kopf_drehen(g, 0.3 * B.welle(t, 0.4))
-    return Szene(*(kam(0, -0.9, 3.1, 1.50, 36) if aktion == "schluerft" else kam(0, -3.4, 3.4, 1.49, 35)), posieren, 2.6, dict(haut=HA) if aktion == "haut" else None)
+            w = B.weich(t, WI - 0.1, WI + 0.05)
+            B.kopf_drehen(g, 0.3 * B.welle(t, 0.4) * (1 - w))
+            s = B.welle(t - WI, 1.7)
+            for i in (0, 1):                                  # wiegt ab, mal links, mal rechts
+                q = s * (1, -1)[i]
+                B.arm(g, i, (0.45, -0.75, -0.25 + 0.32 * q), (0.25, -0.9, 0.35 + 0.42 * q), w)
+            g.wurzel.rotation_euler.y += 0.07 * s * w
+            g.kopf.rotation_euler.y += 0.10 * s * w
+            B.glotzen(g, 0.6 * w)
+    return Szene(*(kam(0, -0.9, 3.1, 1.50, 36) if aktion == "schluerft" else kam(0, -3.4, 3.4, 1.49, 35)), posieren, 2.6, dict(haut=HA) if aktion == "haut" else dict(wiegt=WI) if aktion == "klein" else None)
 
 
 def torte10(aktion="platzt"):
@@ -460,7 +474,7 @@ def torte10(aktion="platzt"):
     rueck     er singt, Zahlen fliegen heraus, ab "schrumpft" schrumpft sie
     tanz      Mama tanzt, alle essen
     schrumpft Gus singt weiter und schrumpft ab "schrumpft" (gus)
-    klein     winziger Gus am Pult (gus)
+    klein     winziger Gus am Pult, ab "wiegt" wiegt er beide Haende ab (gus)
     haut      er haut ab "haut" auf den Tisch (gus)
     schluerft er schluerft Saft, nah (gus)"""
     return dict(platzt=_platzt, sahne=_sahne, schlag=_schlag, kerzen=_kerzen, riese=_riese, bart=_bartszene, alt=_alt, auge=lambda: _alt("auge"),

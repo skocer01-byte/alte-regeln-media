@@ -1,7 +1,13 @@
 """Folge 9, neue Fassung: Gus gegen die Buergermeisterin Schwester."""
 import random
 from regie import *
-import formen, gans, mond, wahl, kueche as KU, gusgegen as GG
+import besprechung, formen, gans, mond, wahl, kueche as KU, gusgegen as GG
+
+def _zeigen(o, an):
+    """Wie GG._zeigen, blendet aber auch einzelne Teile ohne Kinder aus."""
+    GG._zeigen(o, an)
+    if o.type != 'EMPTY':
+        o.hide_render = o.hide_viewport = not an
 
 
 def _mayor(**k):
@@ -109,7 +115,7 @@ def _kuchen():
     def posieren(t):
         ruhe(pu + [g, s], t)
         for i, o in enumerate(st):
-            GG._zeigen(o, t > 0.1 + 0.11 * i)
+            _zeigen(o, t > 0.1 + 0.11 * i)
         w = B.weich(t, HO, HO + 0.15)
         g.wurzel.rotation_euler.x += 0.62 * (1 - w)
         g.wurzel.location.z -= 0.15 * (1 - w)
@@ -165,11 +171,11 @@ def _sumo():
             g.wurzel.location = (-0.1, 3.2, 0.1 + 5.5 * a)
             g.wurzel.rotation_euler = (0, 0, 9 * r)
             beide(g, (0.5, 0, 1.0))
-            GG._zeigen(g.wurzel, a < 1.1)
+            _zeigen(g.wurzel, a < 1.1)
             beide(s, (0.35, -0.1, 1.0), (0.05, 0, 1.0))
             s.kopf.rotation_euler.x -= 0.3 * (t < DU + 0.5)
             beide(s, (0.25, -0.7, -0.2), (-0.5, -0.5, 0.3 + 0.3 * B.welle(t, 3)), B.weich(t, DU + 0.45, DU + 0.6))
-        GG._zeigen(loch, t >= DU)
+        _zeigen(loch, t >= DU)
         for i, o in enumerate(br):
             a = max(0.0, t - DU)
             an = i * 2.4
@@ -306,8 +312,8 @@ def _hutsprung():
         ruhe([s] + o, t)
         e.zuruecksetzen()
         e.leben(t)
-        GG._zeigen(h, t < SP)
-        GG._zeigen(hut, t >= SP)
+        _zeigen(h, t < SP)
+        _zeigen(hut, t >= SP)
         B.arm(s, 0, (0.3, -0.9, 0.0), (-0.1, -0.9, 0.3))
         bpy.context.view_layer.update()
         von, nach = s.kopf.matrix_world @ B.Vector((0, 0, 0.84)), e.kopf.matrix_world @ B.Vector((0, 0.02, 0.26))
@@ -436,7 +442,7 @@ def _pokal():
             p = fang(wege[-1]).lerp(B.Vector((0.0, -5.7, 3.8)), h * h) + B.Vector((0, 0, 0.9 * math.sin(PI * h)))
             k.rotation_euler = (-7 * h, 0.4 * h, 0)
         k.location = p
-        GG._zeigen(k, r < 0.5)
+        _zeigen(k, r < 0.5)
         for i, g in enumerate(fs):
             x, y = orte[i]
             g.wurzel.rotation_euler.z = math.atan2(m.x - x, -(m.y - y)) * 0.55
@@ -453,6 +459,89 @@ def _pokal():
     return Szene(*kam(0, -6.3, 4.0, 1.47, 35), posieren, 2.9, dict(fliegt=FL))
 
 
+def _mog():
+    """Nase an Nase, Kinn vor, schmale Augen, keiner blinzelt."""
+    wahl._saal()
+    g, (s, h) = _gus(-0.98, 3.0, 1.12), _sis(0.98, 3.0, -1.12)
+    k = F.klotz("kiste", (1.05, 3.1, 0.3), (0.75, 0.7, 0.3), R.HOLZ, bevel=0.03)
+    bpy.context.view_layer.update()
+    dz = g.kopf.matrix_world.translation.z - s.kopf.matrix_world.translation.z
+    s.wurzel.location.z += dz
+    s.grundstellung()
+    k.scale.z = max(0.1, dz / 0.6)
+    k.location.z = dz / 2
+    pu = _publikum(7.0)
+    bl = [F.klotz("blitz", (0, 0, 0), (0.17, 0.01, 0.035), (1.0, 0.88, 0.24, 1), bevel=0, glut=1.5) for _ in range(6)]
+
+    def posieren(t):
+        ruhe(pu + [g, s], t)
+        v = B.weich(t, 0.0, 0.18)
+        for f, sx in ((g, -1), (s, 1)):
+            f.wurzel.location.x = sx * (1.35 - 0.37 * v)
+            f.wurzel.rotation_euler.x += 0.07 * v
+            f.kopf.rotation_euler.x -= 0.20 * v                  # Kinn vor
+            f.kopf.rotation_euler.y += 0.02 * B.welle(t, 9, sx)
+            for a in f.augen:
+                a.scale.z *= 1 - 0.58 * v
+            beide(f, (0.6, 0.15, -0.8), (0.1, -0.3, -0.9))
+        for f in pu:
+            B.glotzen(f, 1)
+            blick(f, 0, 3.0, 0.8)
+        for i, o in enumerate(bl):
+            q = (t * 3.5 + i / 6) % 1
+            _zeigen(o, t > 0.2)
+            a = PI / 2 + (i - 2.5) * 0.42
+            o.location = (math.cos(a) * (0.15 + 0.5 * q), 2.0, 3.6 + math.sin(a) * (0.15 + 0.9 * q))
+            o.rotation_euler = (0, -a, 0)
+            o.scale = (1 - q,) * 3
+    return Szene(*kam(0, -3.0, 3.5, 1.53, 35), posieren, 1.4)
+
+
+def _schach():
+    """Mies gelauntes Kind vor dem Brett, Schild I HATE CHESS. Bei "kippt"
+    schnippt es den Koenig um."""
+    wahl._saal(wand=(0.98, 0.84, 0.50, 1))
+    F.klotz("tisch", (0, 3.0, 1.45), (1.95, 0.85, 0.07), R.HOLZ_HELL, bevel=0.03)
+    F.klotz("tischfuss", (0, 3.2, 0.7), (0.9, 0.3, 0.7), R.HOLZ, bevel=0.04)
+    for i in range(64):
+        F.klotz("feld", ((i % 8 - 3.5) * 0.19 - 0.55, 2.9 + (i // 8 - 3.5) * 0.19, 1.54), (0.095, 0.095, 0.02), ((0.96, 0.92, 0.80, 1), (0.30, 0.22, 0.20, 1))[(i + i // 8) % 2], bevel=0)
+    for i in range(12):
+        c = (0.98, 0.96, 0.90, 1) if i < 6 else (0.14, 0.12, 0.14, 1)
+        x, y = (-1 if i < 6 else 1) * (0.475 + 0.19 * (i % 2)) - 0.55, 2.9 + (i % 6 - 2.5) * 0.19
+        F.klotz("figur_", (x, y, 1.66), (0.05, 0.05, 0.10), c, bevel=0.02)
+        F.kugel("figurkopf", (x, y, 1.80), 0.055, c, 2)
+    ko = F.leer("koenig", (-0.55, 2.45, 1.56))
+    F.klotz("koenig", (0, 0, 0.17), (0.08, 0.08, 0.17), (0.98, 0.96, 0.90, 1), bevel=0.02, eltern=ko)
+    for d in ((0.10, 0.03, 0.03), (0.03, 0.03, 0.10)):
+        F.klotz("koenigskreuz", (0, 0, 0.44), d, (1.0, 0.78, 0.20, 1), bevel=0.01, eltern=ko)
+    sch = F.leer("schild", (1.12, 2.55, 1.52))
+    F.klotz("schildstiel", (0, 0.05, 0.3), (0.05, 0.04, 0.3), R.HOLZ, bevel=0.01, eltern=sch)
+    F.klotz("schildfuss", (0, 0, 0.03), (0.3, 0.16, 0.03), R.HOLZ, bevel=0.01, eltern=sch)
+    F.klotz("schildbrett", (0, 0, 1.05), (0.74, 0.04, 0.62), (1, 0.99, 0.94, 1), bevel=0.04, eltern=sch)
+    for i, tx in enumerate(("I HATE", "CHESS")):
+        formen.text(tx, (0, -0.06, 1.29 - 0.48 * i), 0.40, (0.88, 0.20, 0.24, 1), sch, breit=1.3)
+    k = besprechung.kind(0, pos=(-0.55, 4.0, 0.4), drehung=0.08, ausdruck="wut")
+    KI = 1.0
+
+    def posieren(t):
+        ruhe([k], t)
+        w = an_aus(t, KI - 0.25, KI + 0.15, 0.1)
+        beide(k, (0.45, -0.7, -0.1), (-0.5, -0.35, 0.75))         # Kopf in den Haenden
+        B.arm(k, 1, (0.05, -0.9, -0.2), (-0.25, -1.0, -0.15), w)
+        k.kopf.rotation_euler.x += 0.10
+        k.kopf.rotation_euler.y += 0.10
+        for a in k.augen:
+            a.scale.z *= 0.55
+        seufz = an_aus(t, 1.45, 1.85, 0.12)
+        k.wurzel.location.z -= 0.10 * seufz
+        B.reden(k, t, 0.5 * seufz, 1)
+        f = B.weich(t, KI, KI + 0.22)
+        ko.rotation_euler = (1.45 * f + 0.15 * math.exp(-max(0, t - KI - 0.2) * 8) * math.sin(30 * max(0, t - KI - 0.2)), 0, 0)
+        ko.location.z = 1.56 + 0.08 * f
+        sch.rotation_euler.y = 0.05 + 0.03 * B.welle(t, 0.8)
+    return Szene(*kam(0.28, -3.7, 3.7, 1.45, 35), posieren, 2.4, dict(kippt=KI))
+
+
 def schwester9(aktion="arm"):
     """arm       Armdruecken, bei "knallt" fliegt Gus vom Tisch (gus)
     kuchen    Kuchenessen, ihre leeren Formen stapeln sich, Gus kommt bei
@@ -466,6 +555,8 @@ def schwester9(aktion="arm"):
     sauber    die Stadt glaenzt, goldenes Denkmal der Gans
     fuenfzig  Gus gegen die Gans, 45 zu 0 an der Tafel (gus)
     pokal    vier Leute werfen sich panisch den Pokal zu, bei "fliegt" kommt
-             er in die Kamera"""
-    return dict(arm=_arm, kuchen=_kuchen, sumo=_sumo, flug=_flug, tritt=_tritt, mondfall=lambda: _buero("mondfall"), danke=lambda: _buero("danke"),
+             er in die Kamera
+    mog       Gus und sie Nase an Nase, Kinn vor, schmale Augen
+    schach    mieses Kind am Brett, Schild I HATE CHESS, "kippt" """
+    return dict(mog=_mog, schach=_schach, arm=_arm, kuchen=_kuchen, sumo=_sumo, flug=_flug, tritt=_tritt, mondfall=lambda: _buero("mondfall"), danke=lambda: _buero("danke"),
                 hutsprung=_hutsprung, sauber=_sauber, fuenfzig=_fuenfzig, pokal=_pokal)[aktion]()

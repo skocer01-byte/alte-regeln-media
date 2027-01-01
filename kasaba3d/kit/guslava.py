@@ -3,6 +3,12 @@ import random
 from regie import *
 import formen, party, zimmer, lava, gusgegen as GG
 
+def _zeigen(o, an):
+    """Wie GG._zeigen, blendet aber auch einzelne Teile ohne Kinder aus."""
+    GG._zeigen(o, an)
+    if o.type != 'EMPTY':
+        o.hide_render = o.hide_viewport = not an
+
 GLUT = ((0.96, 0.22, 0.03, 1), (1.0, 0.36, 0.04, 1), (1.0, 0.55, 0.08, 1))
 KRUSTE = (0.26, 0.12, 0.12, 1)
 TEPPICH = ((0.22, 0.34, 0.72, 1), (0.98, 0.80, 0.30, 1), (0.84, 0.22, 0.34, 1))
@@ -98,7 +104,7 @@ def _te(g):
             p = hand(g, i)
             von = g.wurzel.matrix_world.inverted() @ p
             k = w ** 3
-            GG._zeigen(h, w > 0.45)
+            _zeigen(h, w > 0.45)
             h.location = von.lerp(ziel[i], k)
             h.rotation_euler = (0, (0.9, -0.9)[i] * (1 - k), 0)
             h.scale = (0.45 + 0.55 * k,) * 3
@@ -152,7 +158,7 @@ def _giesst():
         nach = B.Vector((1.0, 2.9, 1.95))
         for i, o in enumerate(tr):
             q = (t * 2.0 + i / 26) % 1
-            GG._zeigen(o, k > 0.9 and aus < 0.5)
+            _zeigen(o, k > 0.9 and aus < 0.5)
             o.location = von.lerp(nach, q) + B.Vector((0.10 * math.sin(i * 2.4), 0.10 * math.cos(i * 1.7), 0.5 * math.sin(PI * q)))
         dampf(t, (1.0, 2.9, 1.9), 0.7 < t < 2.0, 1.8, 0.7)
         # schmatzt genuesslich, Gus kann es nicht fassen
@@ -161,7 +167,7 @@ def _giesst():
         e.wurzel.rotation_euler.y += 0.10 * B.welle(t, 1.2) * s
         for a in e.augen:
             a.scale.z *= 1 - 0.75 * s
-        GG._zeigen(zu, s > 0.5)
+        _zeigen(zu, s > 0.5)
         zu.location.x = 0.20 * B.welle(t, 1.6)
         beide(e, (0.8, -0.3, 0.3), (0.2, -0.4, 1.0), s)
         B.glotzen(g, s)
@@ -169,6 +175,47 @@ def _giesst():
         blick(g, 1.0, 2.9, 0.5)
         g.kopf.rotation_euler.x += 0.2
     return Szene(*kam(0, -4.7, 3.5, 1.49, 35), posieren, 2.6, dict(kippt=KI, mmm=MM))
+
+
+def _tief():
+    """Gus bis zum Helm in der Lava, daneben das Lavagesicht."""
+    wohnzimmer(fernseher=False)
+    glut = X.gluehboden(10.0, -6.5, 8.6, seed=7, licht=60, hoch=0.14)
+    g = _gus(-0.95, 2.6, 0.25)
+    e = lavafigur(umhang=False, pos=(0.95, 3.1, -2.0), drehung=-0.3, ausdruck="froh")
+    bpy.context.view_layer.update()
+    tief = 0.14 + 0.40 - g.kopf.matrix_world.translation.z
+    zu = F.klotz("zunge", (0.16, -0.78, -0.42), (0.15, 0.05, 0.14), (0.98, 0.44, 0.56, 1), bevel=0.05, eltern=e.kopf)
+    bl = [F.kugel("lavablase", (0, 0, 0), 0.16, GLUT[1 + i % 2], 2, glut=0.9) for i in range(9)]
+    qu = _rauch(8, (1, 1, 1, 1), 0.13)
+    MM = 1.2
+
+    def posieren(t):
+        glut(t, 1)
+        ruhe([g, e], t)
+        g.wurzel.location.z = tief + 0.05 * B.welle(t, 0.9)
+        beide(g, (0.2, 0, -1.0))
+        s = B.weich(t, MM, MM + 0.1)
+        # erst schielt er zu ihr hinueber, dann stiert er in die Kamera
+        blick(g, 1.05, 2.0, 0.4 * (1 - s))
+        B.glotzen(g, s)
+        k = B.welle(t, 1.6) * s
+        e.wurzel.location.z += 0.06 * B.welle(t, 1.0) + 0.05 * abs(B.welle(t, 2.4)) * s
+        e.wurzel.rotation_euler.z = -0.3 + 0.30 * k              # noe, noe
+        e.wurzel.rotation_euler.y += 0.07 * B.welle(t, 0.8) * s
+        blick(e, -0.95, 2.6, 0.6 * (1 - s))
+        for a in e.augen:
+            a.scale.z *= 1 - 0.55 * s
+        B.reden(e, t, 0.8 * s, 2.4)
+        _zeigen(zu, t > MM and B.welle(t - MM, 1.2) > 0.1)
+        zu.location.x = 0.18 * B.welle(t, 1.2)
+        for i, o in enumerate(bl):
+            q = (t * 0.9 + i / 9) % 1
+            a = i * 2.4
+            o.location = (-0.95 + 1.15 * math.cos(a), 2.5 + 0.9 * math.sin(a) - 0.3, 0.10 + 0.22 * q)
+            o.scale = (1.3 * q if q < 0.85 else 0.01,) * 3
+        qu(t, (-0.95, 2.7, 1.25), True, 1.3, 0.8)
+    return Szene(*kam(0, -4.3, 2.0, 1.47, 35), posieren, 2.6, dict(mmm=MM))
 
 
 def _surft():
@@ -257,7 +304,7 @@ def _beisst():
         B.glotzen(g, h)
         B.huepfen(g, t, 3.2, 0.45, h)
         k = B.weich(t, BI + 0.15, HE)
-        GG._zeigen(rot, k > 0.02)
+        _zeigen(rot, k > 0.02)
         rot.scale.z, rot.location.z = max(0.01, k), -0.655 + 0.655 * k
         bpy.context.view_layer.update()
         p = g.kopf.matrix_world @ B.Vector((0, -0.9, -0.3))
@@ -364,14 +411,14 @@ def _chips():
         chip.location = hand(e, 1) + B.Vector((-0.05, -0.1, 0.2))
         chip.scale = (1, 0.3, 1)
         kau = (t * 1.1) % 1 < 0.5
-        GG._zeigen(chip, kau)
+        _zeigen(chip, kau)
         B.reden(e, t, 0.9 * (not kau))
         for a in e.augen:
             a.scale.z *= 0.65
         m = e.kopf.matrix_world @ B.Vector((0, -0.85, -0.4))
         for i, q_ in enumerate(kr):
             q = (t * 1.1 + 0.4 + i * 0.03) % 1
-            GG._zeigen(q_, q < 0.5)
+            _zeigen(q_, q < 0.5)
             q_.location = m + B.Vector((0.9 * math.sin(i * 2.4) * q, -0.1, -2.4 * q * q + 0.3 * q))
     return Szene(*kam(-0.35, -4.4, 3.5, 1.50, 35), posieren, 2.6)
 
@@ -462,11 +509,11 @@ def _strasse(aktion):
         B.glotzen(g, B.weich(t, AN + 0.3, AN + 0.4))
         B.bruellen(g, t, w)
         for o in fleck:
-            GG._zeigen(o, a > 0.01)
+            _zeigen(o, a > 0.01)
             o.scale = (0.15 + 3.0 * a, 0.15 + 2.2 * a, 1)
         for i, o in enumerate(bl):
             q = (t * 0.9 + i / 8) % 1
-            GG._zeigen(o, a > 0.15 and q < 0.9)
+            _zeigen(o, a > 0.15 and q < 0.9)
             o.location = (2.6 * a * math.sin(i * 2.4), 2.3 + 1.2 * a * math.cos(i * 2.4), 0.05 + 0.1 * q)
             o.scale = (0.2 + q,) * 3
     return Szene(*kam(0, -5.2, 3.3, 1.44, 34), posieren, 2.9, dict(glueht=AN, ganz=GA))
@@ -475,6 +522,7 @@ def _strasse(aktion):
 def lava11(aktion="platzt"):
     """platzt   die Wand, Staubsauger voran, Gegner Lava (gus)
     giesst   ab "kippt" Wasser auf die Lava, ab "mmm" schmatzt sie
+    tief     Gus bis zum Helm in der Lava, ab "mmm" schmatzt sie (gus)
     surft    auf dem Kuehlschrank, ab "schmilzt" weg, bei "ofen" auf dem Ofen
     beisst   bei "biss" in den Knoechel, bei "heiss" Qualm (gus)
     russ     Gus nah, schwarz, blinzelt, bei "idee" geht ihm was auf (gus)
@@ -485,5 +533,5 @@ def lava11(aktion="platzt"):
     steht    Gus allein mit dem T, hinten laufen sie
     nase     nah, bei "landet" sitzt die Fliege (gus)
     glueht   ab "glueht" unter seinen Fuessen, ab "ganz" ueberall (gus)"""
-    return dict(platzt=_platzt, giesst=_giesst, surft=_surft, beisst=_beisst, russ=lambda: _nah("russ"), hand=lambda: _nah("hand"), timeout=_timeout,
+    return dict(platzt=_platzt, giesst=_giesst, tief=_tief, surft=_surft, beisst=_beisst, russ=lambda: _nah("russ"), hand=lambda: _nah("hand"), timeout=_timeout,
                 chips=_chips).get(aktion, lambda: _strasse(aktion))()

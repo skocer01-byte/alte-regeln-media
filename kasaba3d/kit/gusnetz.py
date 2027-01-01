@@ -3,6 +3,12 @@ import random
 from regie import *
 import formen, party, wahl, zimmer, gegner, internet as I, kueche as KU, gusgegen as GG
 
+def _zeigen(o, an):
+    """Wie GG._zeigen, blendet aber auch einzelne Teile ohne Kinder aus."""
+    GG._zeigen(o, an)
+    if o.type != 'EMPTY':
+        o.hide_render = o.hide_viewport = not an
+
 ZIEGEL = (0.80, 0.34, 0.28, 1)
 WAND = (0.98, 0.80, 0.46, 1)
 KABEL = (0.20, 0.62, 1.0, 1)
@@ -106,7 +112,7 @@ def _hebt():
         B.bruellen(a, t, w)
         B.glotzen(a, w)
         for k, i in zi:
-            GG._zeigen(k, 0 < r < 1.3)
+            _zeigen(k, 0 < r < 1.3)
             x = -3 + 6 * ((i * 7) % 20) / 19
             k.location = (x * (1 + 0.5 * r), y - 2.2 - 1.2 * r, max(0.05, 4.3 + (0.8 + (i * 37 % 11) * 0.45) * r - 5 * r * r))
             k.rotation_euler = (7 * r, 5 * r + i, 0)
@@ -145,7 +151,7 @@ def _prinz():
         beide(o, (0.15, -1.0, 0.15), w=a * (1 - B.weich(t, WE + 0.3, WE + 0.45)))
         k = B.weich(t, DA, DA + 0.10)
         ha.location.y = 3.7 - 1.25 * k - 0.08 * math.sin(PI * B.weich(t, DA + 0.1, DA + 0.3))
-        GG._zeigen(ha, k > 0)
+        _zeigen(ha, k > 0)
         jubeln(o, t, B.weich(t, DA + 0.15, DA + 0.3), 2.0)
     return Szene(*kam(0, -5.0, 3.8, 1.49, 35), posieren, 2.6, dict(weg=WE, daumen=DA))
 
@@ -209,7 +215,7 @@ def _login(aktion):
         la.data.energy = 22 + 22 * w
         g.wurzel.location.y -= 0.35 * B.weich(t, SI, 2.4)
         for h in bi:
-            GG._zeigen(h, w > 0.3)
+            _zeigen(h, w > 0.3)
             h.scale = (w * 0.95, 1, w * 0.95)
             h.location.y = -0.80
         for o in g.kopf.children:
@@ -360,7 +366,7 @@ def _zurueck():
         g.wurzel.scale.z *= 1 - 0.10 * math.exp(-max(0, t - HO) * 7) * (t > HO)
         B.glotzen(g, h)
         jubeln(o, t, 1 - B.weich(t, DA - 0.1, DA))
-        GG._zeigen(o.wurzel, t < DA - 0.02)
+        _zeigen(o.wurzel, t < DA - 0.02)
         for q in (z for z in o.wurzel.children_recursive if t >= DA - 0.02):
             q.hide_render = q.hide_viewport = True
     return Szene(*kam(0, -6.6, 4.3, 1.55, 33), posieren, 2.6, dict(sofa=SO, tuer=TU, hose=HO, dach=DA))
@@ -395,10 +401,10 @@ def _stern(aktion):
                 o.location = (0.18 + 0.3 * k, 2.9, 2.15 + 1.2 * k)
                 o.scale = (0.5 + 1.5 * k - 1.5 * k ** 6,) * 3
             for o in sp:
-                GG._zeigen(o, False)
+                _zeigen(o, False)
             return
         for o in rau:
-            GG._zeigen(o, False)
+            _zeigen(o, False)
         # Boot saust um ihn herum und rammt ihn
         gx = -0.5
         tref = 0.0
@@ -426,7 +432,7 @@ def _stern(aktion):
         B.huepfen(g, t, 2.4, 0.2)
         fr = next((i for i, a in enumerate(T_) if 0 <= t - a < 0.16), None)
         for j, o in enumerate(sp):
-            GG._zeigen(o, fr is not None)
+            _zeigen(o, fr is not None)
             if fr is not None:
                 s = (1, -1)[fr % 2]
                 q = (t - T_[fr]) / 0.16

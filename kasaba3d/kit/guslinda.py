@@ -3,6 +3,12 @@ import random
 from regie import *
 import formen, party, besprechung, mond, schlimmer as SL, kueche as KU, gusgegen as GG
 
+def _zeigen(o, an):
+    """Wie GG._zeigen, blendet aber auch einzelne Teile ohne Kinder aus."""
+    GG._zeigen(o, an)
+    if o.type != 'EMPTY':
+        o.hide_render = o.hide_viewport = not an
+
 SCHWARZ = (0.12, 0.12, 0.16, 1)
 WAL = (0.20, 0.44, 0.78, 1)
 
@@ -76,7 +82,7 @@ def _neun():
             w.wurzel.location.z = B.misch(20, z, k * k) + 0.25 * abs(math.sin(max(0, r - 0.22) * 14)) * n
             w.wurzel.scale = (0.52 * (1 + 0.15 * n), 0.52, 0.52 * (1 - 0.2 * n))
             w.spritzen(t + 0.3 * i, 1.0 if r > 1.2 and i > 6 else 0.0)
-            GG._zeigen(w.wurzel, r > 0) if r <= 0 else None
+            _zeigen(w.wurzel, r > 0) if r <= 0 else None
             for o in w.wurzel.children_recursive:
                 if r > 0 and not o.name.startswith("walwasser"):
                     o.hide_render = o.hide_viewport = False
@@ -120,7 +126,7 @@ def _dach(aktion):
             w.wurzel.rotation_euler.y += 0.015 * d
         for i, o in enumerate(sw):
             k = (t * 1.6 + i * 0.31) % 1
-            GG._zeigen(o, aktion != "runter")
+            _zeigen(o, aktion != "runter")
             o.location = (g.wurzel.location.x - 0.3 - 1.2 * k, 9.6, 9.0 + (0.6 + 0.2 * (i % 4)) * k - 2.0 * k * k)
     k = dict(schiebt=kam(-0.5, -1.6, 8.4, 1.52, 34), runter=kam(-0.5, 2.6, 9.2, 1.50, 35), blinzelt=kam(-0.9, 2.6, 7.5, 1.545, 35))[aktion]
     return Szene(*k, posieren, 2.4, dict(blinzelt=BL) if aktion == "blinzelt" else None)
@@ -175,13 +181,13 @@ def _faellt(aktion):
             r = t - a
             k = max(0.0, min(1.0, 1 + r / 0.35))
             n = math.exp(-max(0, r) * 6) * (r > 0)
-            GG._zeigen(h, k > 0)
+            _zeigen(h, k > 0)
             h.location = (x, y, B.misch(13, 0, k * k) + 0.35 * abs(math.sin(max(0, r) * 15)) * n)
             h.rotation_euler = (0, 0.35 * (1 - k) + 0.12 * math.sin(max(0, r) * 22) * n, d)
             h.scale = (1 + 0.15 * n, 1, 1 - 0.18 * n)
             sta[i](r)
             o = no[i]
-            GG._zeigen(o, 0 < r < 0.55)
+            _zeigen(o, 0 < r < 0.55)
             q = max(0.0, r)
             o.location = (x * 0.8, y - 1.2, 3.3 + 1.1 * q)
             o.scale = (0.4 + 0.9 * B.weich(q, 0, 0.1),) * 3
@@ -189,7 +195,7 @@ def _faellt(aktion):
         for o, i in ta:
             _, x, y, a, _ = ks[i % 5]
             r = t - a
-            GG._zeigen(o, 0 < r < 0.9)
+            _zeigen(o, 0 < r < 0.9)
             r = max(0.0, r)
             w = i * 2.4
             o.location = (x + math.cos(w) * (0.5 + 2.4 * r), y - 0.9 - abs(math.sin(w)) * r, max(0.05, 1.2 + (3 + i % 4) * r - 7 * r * r))
@@ -207,7 +213,7 @@ def _grinsen(g):
         F.klotz("grinswinkel", (sx * 0.58, -0.01, 0.12), (0.05, 0.03, 0.13), (0.30, 0.06, 0.08, 1), bevel=0.03, eltern=h, rot=(0, sx * 0.3, 0))
 
     def setzen(w):
-        GG._zeigen(h, w > 0.02)
+        _zeigen(h, w > 0.02)
         h.scale = (0.15 + 0.85 * w, 1, 0.3 + 0.7 * w)
     return setzen
 
@@ -239,7 +245,7 @@ def _buero(aktion):
             r = t - TR
             w = B.weich(r, 0, 0.1)
             bl.rotation_euler.z = -1.9 * w - 0.15 * math.exp(-max(0, r - 0.1) * 6) * math.sin(max(0, r - 0.1) * 22)
-            GG._zeigen(g.wurzel, r > 0)
+            _zeigen(g.wurzel, r > 0)
             lauf = B.weich(t, TR + 0.1, TR + 0.9)
             g.wurzel.location = (tx - 0.1 * lauf, 7.9 - 1.5 * lauf, 0)
             if 0 < lauf < 1:
@@ -292,7 +298,7 @@ def _suppe(aktion):
     lo = F.leer("loeffel")
     F.klotz("loeffelstiel", (0, 0, 0), (0.035, 0.34, 0.025), (0.85, 0.86, 0.92, 1), bevel=0.01, eltern=lo)
     F.klotz("loeffelkelle", (0, 0.42, 0), (0.13, 0.14, 0.04), (0.85, 0.86, 0.92, 1), bevel=0.02, eltern=lo)
-    GG._zeigen(lo, aktion == "waermer")
+    _zeigen(lo, aktion == "waermer")
     ER = 1.5
 
     def posieren(t):
