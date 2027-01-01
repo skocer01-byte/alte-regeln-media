@@ -53,6 +53,12 @@ Jede Einstellung gilt ab dem Satz mit diesen Worten bis zur nächsten.
 - Bett, Schrank und Stuhl als Gegner in `gusgegen`
 
 ## Meme
-Nur im Bild, der Ton bleibt. Zeile 9, "There is a field there now. It sends postcards.": Einblendung im
-Stil einer Postkarte mit dem Text "I AM ROOM. PREAURE TO MEET YOU". Der Tippfehler in PREAURE ist das
-Meme und bleibt so. Ab "There is a field" bis "This is Gus", etwa 2,4 Sekunden.
+Papas Fritas, auf Wunsch von Selim. Nur im Bild, Erzähler und Gus bleiben unverändert.
+- Zeile 9, "It sends postcards.": Auf der Postkarte ist eine Tüte Pommes, Text "PAPAS FRITAS!! NOT COMING HOME".
+- Ab Zeile 14, "The room was at the beach!": Hinten am Strand steht eine Pommesbude mit Schild PAPAS FRITAS.
+  Davor tanzen Pommes, im Takt der Musik, auch während der Keilerei.
+- Zeile 17, "Sir, we are on vacation.": Der Stuhl hält eine Tüte Pommes statt des Cocktails.
+- Zeile 24, "Gus got a really good tan.": Gus ist goldbraun wie eine Pommes, eine Möwe setzt sich neben ihn
+  und schaut ihn hungrig an.
+Keine Figur aus dem Meme, also keine singende Kartoffel und niemand mit Glatze und rosa Kleid.
+Die Aufnahme des Songs kommt nicht ins Video und nicht ins Repo.
