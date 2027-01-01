@@ -1,6 +1,6 @@
 {
  "folge": "e03",
- "dauer": 63.021,
+ "dauer": 62.581,
  "stimme": "echt",
  "beats": [
   {
@@ -21,22 +21,22 @@
   {
    "beat": 4,
    "start": 21.863,
-   "ende": 30.688
+   "ende": 30.458
   },
   {
    "beat": 5,
-   "start": 30.688,
-   "ende": 45.255
+   "start": 30.458,
+   "ende": 45.024
   },
   {
    "beat": 6,
-   "start": 45.255,
-   "ende": 54.858
+   "start": 45.024,
+   "ende": 54.417
   },
   {
    "beat": 7,
-   "start": 54.858,
-   "ende": 63.021
+   "start": 54.417,
+   "ende": 62.581
   }
  ],
  "effekte": [],
@@ -685,22 +685,22 @@
    "sprecher": "gus",
    "text": "Go home, lady!",
    "start": 27.229,
-   "ende": 28.545,
+   "ende": 28.314,
    "woerter": [
     {
      "text": "Go",
      "start": 27.259,
-     "ende": 27.495
+     "ende": 27.499
     },
     {
      "text": "home,",
-     "start": 27.507,
-     "ende": 27.908
+     "start": 27.499,
+     "ende": 27.829
     },
     {
      "text": "lady!",
-     "start": 28.061,
-     "ende": 28.545
+     "start": 27.829,
+     "ende": 28.314
     }
    ]
   },
@@ -710,28 +710,28 @@
    "beat": 4,
    "sprecher": "grandma",
    "text": "Have you eaten, sweetheart?",
-   "start": 28.705,
-   "ende": 30.288,
+   "start": 28.474,
+   "ende": 30.058,
    "woerter": [
     {
      "text": "Have",
-     "start": 28.735,
-     "ende": 28.909
+     "start": 28.504,
+     "ende": 28.678
     },
     {
      "text": "you",
-     "start": 28.923,
-     "ende": 29.069
+     "start": 28.693,
+     "ende": 28.838
     },
     {
      "text": "eaten,",
-     "start": 29.083,
-     "ende": 29.461
+     "start": 28.853,
+     "ende": 29.231
     },
     {
      "text": "sweetheart?",
-     "start": 29.621,
-     "ende": 30.288
+     "start": 29.391,
+     "ende": 30.058
     }
    ]
   },
@@ -741,53 +741,53 @@
    "beat": 5,
    "sprecher": "erzaehler",
    "text": "He pushed her! She told him about her knee!",
-   "start": 30.688,
-   "ende": 32.757,
+   "start": 30.458,
+   "ende": 32.526,
    "woerter": [
     {
      "text": "He",
-     "start": 30.718,
-     "ende": 30.785
+     "start": 30.488,
+     "ende": 30.555
     },
     {
      "text": "pushed",
-     "start": 30.785,
-     "ende": 31.031
+     "start": 30.555,
+     "ende": 30.8
     },
     {
      "text": "her!",
-     "start": 31.031,
-     "ende": 31.232
+     "start": 30.8,
+     "ende": 31.001
     },
     {
      "text": "She",
-     "start": 31.589,
-     "ende": 31.689
+     "start": 31.358,
+     "ende": 31.459
     },
     {
      "text": "told",
-     "start": 31.689,
-     "ende": 31.868
+     "start": 31.459,
+     "ende": 31.637
     },
     {
      "text": "him",
-     "start": 31.868,
-     "ende": 31.946
+     "start": 31.637,
+     "ende": 31.715
     },
     {
      "text": "about",
-     "start": 31.946,
-     "ende": 32.18
+     "start": 31.715,
+     "ende": 31.95
     },
     {
      "text": "her",
-     "start": 32.18,
-     "ende": 32.314
+     "start": 31.95,
+     "ende": 32.084
     },
     {
      "text": "knee!",
-     "start": 32.325,
-     "ende": 32.694
+     "start": 32.095,
+     "ende": 32.463
     }
    ]
   },
@@ -797,88 +797,88 @@
    "beat": 5,
    "sprecher": "erzaehler",
    "text": "He put her on a bus! The bus driver turned off the engine and sat down!",
-   "start": 32.917,
-   "ende": 36.297,
+   "start": 32.687,
+   "ende": 36.067,
    "woerter": [
     {
      "text": "He",
-     "start": 32.947,
-     "ende": 32.975
+     "start": 32.717,
+     "ende": 32.745
     },
     {
      "text": "put",
-     "start": 32.975,
-     "ende": 33.061
+     "start": 32.745,
+     "ende": 32.83
     },
     {
      "text": "her",
-     "start": 33.061,
-     "ende": 33.136
+     "start": 32.83,
+     "ende": 32.906
     },
     {
      "text": "on",
-     "start": 33.136,
-     "ende": 33.212
+     "start": 32.906,
+     "ende": 32.982
     },
     {
      "text": "a",
-     "start": 33.212,
-     "ende": 33.241
+     "start": 32.982,
+     "ende": 33.01
     },
     {
      "text": "bus!",
-     "start": 33.241,
-     "ende": 33.705
+     "start": 33.01,
+     "ende": 33.474
     },
     {
      "text": "The",
-     "start": 34.008,
-     "ende": 34.074
+     "start": 33.777,
+     "ende": 33.843
     },
     {
      "text": "bus",
-     "start": 34.159,
-     "ende": 34.367
+     "start": 33.929,
+     "ende": 34.137
     },
     {
      "text": "driver",
-     "start": 34.367,
-     "ende": 34.727
+     "start": 34.137,
+     "ende": 34.497
     },
     {
      "text": "turned",
-     "start": 34.784,
-     "ende": 34.964
+     "start": 34.554,
+     "ende": 34.734
     },
     {
      "text": "off",
-     "start": 34.973,
-     "ende": 35.106
+     "start": 34.743,
+     "ende": 34.876
     },
     {
      "text": "the",
-     "start": 35.106,
-     "ende": 35.163
+     "start": 34.876,
+     "ende": 34.932
     },
     {
      "text": "engine",
-     "start": 35.163,
-     "ende": 35.513
+     "start": 34.932,
+     "ende": 35.283
     },
     {
      "text": "and",
-     "start": 35.589,
-     "ende": 35.684
+     "start": 35.359,
+     "ende": 35.453
     },
     {
      "text": "sat",
-     "start": 35.684,
-     "ende": 35.968
+     "start": 35.453,
+     "ende": 35.737
     },
     {
      "text": "down!",
-     "start": 35.968,
-     "ende": 36.233
+     "start": 35.737,
+     "ende": 36.003
     }
    ]
   },
@@ -888,68 +888,68 @@
    "beat": 5,
    "sprecher": "erzaehler",
    "text": "So Gus built a rocket! And he put Grandma on the rocket!",
-   "start": 36.457,
-   "ende": 39.059,
+   "start": 36.227,
+   "ende": 38.829,
    "woerter": [
     {
      "text": "So",
-     "start": 36.487,
-     "ende": 36.639
+     "start": 36.257,
+     "ende": 36.408
     },
     {
      "text": "Gus",
-     "start": 36.649,
-     "ende": 36.891
+     "start": 36.418,
+     "ende": 36.66
     },
     {
      "text": "built",
-     "start": 36.901,
-     "ende": 37.042
+     "start": 36.67,
+     "ende": 36.811
     },
     {
      "text": "a",
-     "start": 37.042,
-     "ende": 37.072
+     "start": 36.811,
+     "ende": 36.842
     },
     {
      "text": "rocket!",
-     "start": 37.072,
-     "ende": 37.475
+     "start": 36.842,
+     "ende": 37.245
     },
     {
      "text": "And",
-     "start": 37.798,
-     "ende": 37.838
+     "start": 37.567,
+     "ende": 37.608
     },
     {
      "text": "he",
-     "start": 37.848,
-     "ende": 37.929
+     "start": 37.618,
+     "ende": 37.698
     },
     {
      "text": "put",
-     "start": 37.929,
-     "ende": 38.1
+     "start": 37.698,
+     "ende": 37.87
     },
     {
      "text": "Grandma",
-     "start": 38.1,
-     "ende": 38.473
+     "start": 37.87,
+     "ende": 38.243
     },
     {
      "text": "on",
-     "start": 38.473,
-     "ende": 38.544
+     "start": 38.243,
+     "ende": 38.313
     },
     {
      "text": "the",
-     "start": 38.544,
-     "ende": 38.584
+     "start": 38.313,
+     "ende": 38.354
     },
     {
      "text": "rocket!",
-     "start": 38.584,
-     "ende": 38.997
+     "start": 38.354,
+     "ende": 38.767
     }
    ]
   },
@@ -959,43 +959,43 @@
    "beat": 5,
    "sprecher": "grandma",
    "text": "Ooh, this reminds me of nineteen fifty-two!",
-   "start": 39.219,
-   "ende": 42.317,
+   "start": 38.989,
+   "ende": 42.087,
    "woerter": [
     {
      "text": "Ooh,",
-     "start": 39.249,
-     "ende": 39.656
+     "start": 39.019,
+     "ende": 39.426
     },
     {
      "text": "this",
-     "start": 39.918,
-     "ende": 40.15
+     "start": 39.687,
+     "ende": 39.92
     },
     {
      "text": "reminds",
-     "start": 40.165,
-     "ende": 40.615
+     "start": 39.934,
+     "ende": 40.385
     },
     {
      "text": "me",
-     "start": 40.63,
-     "ende": 40.775
+     "start": 40.4,
+     "ende": 40.545
     },
     {
      "text": "of",
-     "start": 40.79,
-     "ende": 40.892
+     "start": 40.559,
+     "ende": 40.661
     },
     {
      "text": "nineteen",
-     "start": 40.906,
-     "ende": 41.444
+     "start": 40.676,
+     "ende": 41.213
     },
     {
      "text": "fifty-two!",
-     "start": 41.458,
-     "ende": 42.317
+     "start": 41.228,
+     "ende": 42.087
     }
    ]
   },
@@ -1005,68 +1005,68 @@
    "beat": 5,
    "sprecher": "erzaehler",
    "text": "And the rocket didn't take off! It didn't want to be rude!",
-   "start": 42.477,
-   "ende": 44.855,
+   "start": 42.247,
+   "ende": 44.624,
    "woerter": [
     {
      "text": "And",
-     "start": 42.507,
-     "ende": 42.568
+     "start": 42.277,
+     "ende": 42.337
     },
     {
      "text": "the",
-     "start": 42.568,
-     "ende": 42.618
+     "start": 42.337,
+     "ende": 42.388
     },
     {
      "text": "rocket",
-     "start": 42.618,
-     "ende": 42.941
+     "start": 42.388,
+     "ende": 42.71
     },
     {
      "text": "didn't",
-     "start": 42.951,
-     "ende": 43.132
+     "start": 42.72,
+     "ende": 42.902
     },
     {
      "text": "take",
-     "start": 43.132,
-     "ende": 43.314
+     "start": 42.902,
+     "ende": 43.083
     },
     {
      "text": "off!",
-     "start": 43.314,
-     "ende": 43.646
+     "start": 43.083,
+     "ende": 43.416
     },
     {
      "text": "It",
-     "start": 43.979,
-     "ende": 44.03
+     "start": 43.749,
+     "ende": 43.799
     },
     {
      "text": "didn't",
-     "start": 44.04,
-     "ende": 44.161
+     "start": 43.809,
+     "ende": 43.93
     },
     {
      "text": "want",
-     "start": 44.171,
-     "ende": 44.251
+     "start": 43.94,
+     "ende": 44.021
     },
     {
      "text": "to",
-     "start": 44.251,
-     "ende": 44.282
+     "start": 44.021,
+     "ende": 44.051
     },
     {
      "text": "be",
-     "start": 44.292,
-     "ende": 44.423
+     "start": 44.061,
+     "ende": 44.192
     },
     {
      "text": "rude!",
-     "start": 44.423,
-     "ende": 44.786
+     "start": 44.192,
+     "ende": 44.555
     }
    ]
   },
@@ -1076,33 +1076,33 @@
    "beat": 6,
    "sprecher": "erzaehler",
    "text": "But Gus knew one trick.",
-   "start": 45.255,
-   "ende": 46.43,
+   "start": 45.024,
+   "ende": 46.2,
    "woerter": [
     {
      "text": "But",
-     "start": 45.285,
-     "ende": 45.393
+     "start": 45.054,
+     "ende": 45.162
     },
     {
      "text": "Gus",
-     "start": 45.405,
-     "ende": 45.633
+     "start": 45.174,
+     "ende": 45.403
     },
     {
      "text": "knew",
-     "start": 45.633,
-     "ende": 45.765
+     "start": 45.403,
+     "ende": 45.535
     },
     {
      "text": "one",
-     "start": 45.765,
-     "ende": 45.946
+     "start": 45.535,
+     "ende": 45.715
     },
     {
      "text": "trick.",
-     "start": 45.958,
-     "ende": 46.366
+     "start": 45.727,
+     "ende": 46.136
     }
    ]
   },
@@ -1112,58 +1112,58 @@
    "beat": 6,
    "sprecher": "erzaehler",
    "text": "You can only leave if you never finish your sentence!",
-   "start": 46.73,
-   "ende": 49.218,
+   "start": 46.5,
+   "ende": 48.988,
    "woerter": [
     {
      "text": "You",
-     "start": 46.76,
-     "ende": 46.827
+     "start": 46.53,
+     "ende": 46.597
     },
     {
      "text": "can",
-     "start": 46.827,
-     "ende": 46.917
+     "start": 46.597,
+     "ende": 46.686
     },
     {
      "text": "only",
-     "start": 46.917,
-     "ende": 47.162
+     "start": 46.686,
+     "ende": 46.932
     },
     {
      "text": "leave",
-     "start": 47.162,
-     "ende": 47.553
+     "start": 46.932,
+     "ende": 47.322
     },
     {
      "text": "if",
-     "start": 47.553,
-     "ende": 47.631
+     "start": 47.322,
+     "ende": 47.401
     },
     {
      "text": "you",
-     "start": 47.631,
-     "ende": 47.731
+     "start": 47.401,
+     "ende": 47.501
     },
     {
      "text": "never",
-     "start": 47.743,
-     "ende": 48.144
+     "start": 47.512,
+     "ende": 47.914
     },
     {
      "text": "finish",
-     "start": 48.144,
-     "ende": 48.457
+     "start": 47.914,
+     "ende": 48.226
     },
     {
      "text": "your",
-     "start": 48.457,
-     "ende": 48.557
+     "start": 48.226,
+     "ende": 48.327
     },
     {
      "text": "sentence!",
-     "start": 48.569,
-     "ende": 49.16
+     "start": 48.338,
+     "ende": 48.93
     }
    ]
   },
@@ -1173,38 +1173,38 @@
    "beat": 6,
    "sprecher": "gus",
    "text": "Hey, did you know that the",
-   "start": 49.378,
-   "ende": 50.958,
+   "start": 49.148,
+   "ende": 50.517,
    "woerter": [
     {
      "text": "Hey,",
-     "start": 49.408,
-     "ende": 49.809
+     "start": 49.178,
+     "ende": 49.478
     },
     {
      "text": "did",
-     "start": 50.14,
-     "ende": 50.293
+     "start": 49.648,
+     "ende": 49.788
     },
     {
      "text": "you",
-     "start": 50.305,
-     "ende": 50.399
+     "start": 49.788,
+     "ende": 49.938
     },
     {
      "text": "know",
-     "start": 50.411,
-     "ende": 50.576
+     "start": 49.938,
+     "ende": 50.158
     },
     {
      "text": "that",
-     "start": 50.588,
-     "ende": 50.753
+     "start": 50.158,
+     "ende": 50.328
     },
     {
      "text": "the",
-     "start": 50.765,
-     "ende": 50.958
+     "start": 50.328,
+     "ende": 50.517
     }
    ]
   },
@@ -1214,78 +1214,78 @@
    "beat": 6,
    "sprecher": "erzaehler",
    "text": "And he ran! And she had to run after him, to hear the rest!",
-   "start": 51.458,
-   "ende": 54.508,
+   "start": 51.017,
+   "ende": 54.067,
    "woerter": [
     {
      "text": "And",
-     "start": 51.488,
-     "ende": 51.528
+     "start": 51.047,
+     "ende": 51.087
     },
     {
      "text": "he",
-     "start": 51.528,
-     "ende": 51.639
+     "start": 51.087,
+     "ende": 51.198
     },
     {
      "text": "ran!",
-     "start": 51.649,
-     "ende": 51.982
+     "start": 51.208,
+     "ende": 51.541
     },
     {
      "text": "And",
-     "start": 52.315,
-     "ende": 52.365
+     "start": 51.874,
+     "ende": 51.924
     },
     {
      "text": "she",
-     "start": 52.365,
-     "ende": 52.496
+     "start": 51.924,
+     "ende": 52.055
     },
     {
      "text": "had",
-     "start": 52.506,
-     "ende": 52.718
+     "start": 52.065,
+     "ende": 52.277
     },
     {
      "text": "to",
-     "start": 52.718,
-     "ende": 52.768
+     "start": 52.277,
+     "ende": 52.327
     },
     {
      "text": "run",
-     "start": 52.768,
-     "ende": 52.95
+     "start": 52.327,
+     "ende": 52.509
     },
     {
      "text": "after",
-     "start": 52.95,
-     "ende": 53.202
+     "start": 52.509,
+     "ende": 52.761
     },
     {
      "text": "him,",
-     "start": 53.202,
-     "ende": 53.373
+     "start": 52.761,
+     "ende": 52.932
     },
     {
      "text": "to",
-     "start": 53.575,
-     "ende": 53.655
+     "start": 53.134,
+     "ende": 53.214
     },
     {
      "text": "hear",
-     "start": 53.655,
-     "ende": 53.887
+     "start": 53.214,
+     "ende": 53.446
     },
     {
      "text": "the",
-     "start": 53.887,
-     "ende": 53.938
+     "start": 53.446,
+     "ende": 53.497
     },
     {
      "text": "rest!",
-     "start": 53.938,
-     "ende": 54.442
+     "start": 53.497,
+     "ende": 54.001
     }
    ]
   },
@@ -1295,18 +1295,18 @@
    "beat": 7,
    "sprecher": "erzaehler",
    "text": "It worked!",
-   "start": 54.858,
-   "ende": 55.396,
+   "start": 54.417,
+   "ende": 54.955,
    "woerter": [
     {
      "text": "It",
-     "start": 54.888,
-     "ende": 54.977
+     "start": 54.447,
+     "ende": 54.536
     },
     {
      "text": "worked!",
-     "start": 54.977,
-     "ende": 55.334
+     "start": 54.536,
+     "ende": 54.893
     }
    ]
   },
@@ -1316,58 +1316,58 @@
    "beat": 7,
    "sprecher": "erzaehler",
    "text": "That was in March. She is still right behind him.",
-   "start": 55.556,
-   "ende": 58.117,
+   "start": 55.115,
+   "ende": 57.676,
    "woerter": [
     {
      "text": "That",
-     "start": 55.586,
-     "ende": 55.659
+     "start": 55.145,
+     "ende": 55.218
     },
     {
      "text": "was",
-     "start": 55.659,
-     "ende": 55.77
+     "start": 55.219,
+     "ende": 55.329
     },
     {
      "text": "in",
-     "start": 55.77,
-     "ende": 55.843
+     "start": 55.329,
+     "ende": 55.402
     },
     {
      "text": "March.",
-     "start": 55.843,
-     "ende": 56.358
+     "start": 55.402,
+     "ende": 55.917
     },
     {
      "text": "She",
-     "start": 56.762,
-     "ende": 56.909
+     "start": 56.321,
+     "ende": 56.468
     },
     {
      "text": "is",
-     "start": 56.909,
-     "ende": 56.995
+     "start": 56.469,
+     "ende": 56.554
     },
     {
      "text": "still",
-     "start": 57.008,
-     "ende": 57.289
+     "start": 56.567,
+     "ende": 56.848
     },
     {
      "text": "right",
-     "start": 57.302,
-     "ende": 57.498
+     "start": 56.861,
+     "ende": 57.057
     },
     {
      "text": "behind",
-     "start": 57.51,
-     "ende": 57.853
+     "start": 57.069,
+     "ende": 57.412
     },
     {
      "text": "him.",
-     "start": 57.865,
-     "ende": 58.049
+     "start": 57.424,
+     "ende": 57.608
     }
    ]
   },
@@ -1377,23 +1377,23 @@
    "beat": 7,
    "sprecher": "grandma",
    "text": "That the what?",
-   "start": 58.277,
-   "ende": 59.135,
+   "start": 57.836,
+   "ende": 58.694,
    "woerter": [
     {
      "text": "That",
-     "start": 58.307,
-     "ende": 58.539
+     "start": 57.866,
+     "ende": 58.098
     },
     {
      "text": "the",
-     "start": 58.554,
-     "ende": 58.67
+     "start": 58.113,
+     "ende": 58.229
     },
     {
      "text": "what?",
-     "start": 58.685,
-     "ende": 59.135
+     "start": 58.244,
+     "ende": 58.694
     }
    ]
   },
@@ -1403,48 +1403,48 @@
    "beat": 7,
    "sprecher": "erzaehler",
    "text": "Who in your family can never say goodbye?",
-   "start": 59.535,
-   "ende": 61.221,
+   "start": 59.094,
+   "ende": 60.78,
    "woerter": [
     {
      "text": "Who",
-     "start": 59.565,
-     "ende": 59.666
+     "start": 59.124,
+     "ende": 59.225
     },
     {
      "text": "in",
-     "start": 59.666,
-     "ende": 59.722
+     "start": 59.225,
+     "ende": 59.281
     },
     {
      "text": "your",
-     "start": 59.722,
-     "ende": 59.822
+     "start": 59.281,
+     "ende": 59.381
     },
     {
      "text": "family",
-     "start": 59.822,
-     "ende": 60.179
+     "start": 59.381,
+     "ende": 59.738
     },
     {
      "text": "can",
-     "start": 60.19,
-     "ende": 60.291
+     "start": 59.749,
+     "ende": 59.85
     },
     {
      "text": "never",
-     "start": 60.291,
-     "ende": 60.469
+     "start": 59.85,
+     "ende": 60.028
     },
     {
      "text": "say",
-     "start": 60.469,
-     "ende": 60.67
+     "start": 60.028,
+     "ende": 60.229
     },
     {
      "text": "goodbye?",
-     "start": 60.681,
-     "ende": 61.128
+     "start": 60.24,
+     "ende": 60.687
     }
    ]
   }
@@ -2160,847 +2160,847 @@
   {
    "text": "Go",
    "start": 27.259,
-   "ende": 27.495,
+   "ende": 27.499,
    "zeile": 12,
    "sprecher": "gus"
   },
   {
    "text": "home,",
-   "start": 27.507,
-   "ende": 27.908,
+   "start": 27.499,
+   "ende": 27.829,
    "zeile": 12,
    "sprecher": "gus"
   },
   {
    "text": "lady!",
-   "start": 28.061,
-   "ende": 28.545,
+   "start": 27.829,
+   "ende": 28.314,
    "zeile": 12,
    "sprecher": "gus"
   },
   {
    "text": "Have",
-   "start": 28.735,
-   "ende": 28.909,
+   "start": 28.504,
+   "ende": 28.678,
    "zeile": 13,
    "sprecher": "grandma"
   },
   {
    "text": "you",
-   "start": 28.923,
-   "ende": 29.069,
+   "start": 28.693,
+   "ende": 28.838,
    "zeile": 13,
    "sprecher": "grandma"
   },
   {
    "text": "eaten,",
-   "start": 29.083,
-   "ende": 29.461,
+   "start": 28.853,
+   "ende": 29.231,
    "zeile": 13,
    "sprecher": "grandma"
   },
   {
    "text": "sweetheart?",
-   "start": 29.621,
-   "ende": 30.288,
+   "start": 29.391,
+   "ende": 30.058,
    "zeile": 13,
    "sprecher": "grandma"
   },
   {
    "text": "He",
-   "start": 30.718,
-   "ende": 30.785,
+   "start": 30.488,
+   "ende": 30.555,
    "zeile": 14,
    "sprecher": "erzaehler"
   },
   {
    "text": "pushed",
-   "start": 30.785,
-   "ende": 31.031,
+   "start": 30.555,
+   "ende": 30.8,
    "zeile": 14,
    "sprecher": "erzaehler"
   },
   {
    "text": "her!",
-   "start": 31.031,
-   "ende": 31.232,
+   "start": 30.8,
+   "ende": 31.001,
    "zeile": 14,
    "sprecher": "erzaehler"
   },
   {
    "text": "She",
-   "start": 31.589,
-   "ende": 31.689,
+   "start": 31.358,
+   "ende": 31.459,
    "zeile": 14,
    "sprecher": "erzaehler"
   },
   {
    "text": "told",
-   "start": 31.689,
-   "ende": 31.868,
+   "start": 31.459,
+   "ende": 31.637,
    "zeile": 14,
    "sprecher": "erzaehler"
   },
   {
    "text": "him",
-   "start": 31.868,
-   "ende": 31.946,
+   "start": 31.637,
+   "ende": 31.715,
    "zeile": 14,
    "sprecher": "erzaehler"
   },
   {
    "text": "about",
-   "start": 31.946,
-   "ende": 32.18,
+   "start": 31.715,
+   "ende": 31.95,
    "zeile": 14,
    "sprecher": "erzaehler"
   },
   {
    "text": "her",
-   "start": 32.18,
-   "ende": 32.314,
+   "start": 31.95,
+   "ende": 32.084,
    "zeile": 14,
    "sprecher": "erzaehler"
   },
   {
    "text": "knee!",
-   "start": 32.325,
-   "ende": 32.694,
+   "start": 32.095,
+   "ende": 32.463,
    "zeile": 14,
    "sprecher": "erzaehler"
   },
   {
    "text": "He",
-   "start": 32.947,
-   "ende": 32.975,
+   "start": 32.717,
+   "ende": 32.745,
    "zeile": 15,
    "sprecher": "erzaehler"
   },
   {
    "text": "put",
-   "start": 32.975,
-   "ende": 33.061,
+   "start": 32.745,
+   "ende": 32.83,
    "zeile": 15,
    "sprecher": "erzaehler"
   },
   {
    "text": "her",
-   "start": 33.061,
-   "ende": 33.136,
+   "start": 32.83,
+   "ende": 32.906,
    "zeile": 15,
    "sprecher": "erzaehler"
   },
   {
    "text": "on",
-   "start": 33.136,
-   "ende": 33.212,
+   "start": 32.906,
+   "ende": 32.982,
    "zeile": 15,
    "sprecher": "erzaehler"
   },
   {
    "text": "a",
-   "start": 33.212,
-   "ende": 33.241,
+   "start": 32.982,
+   "ende": 33.01,
    "zeile": 15,
    "sprecher": "erzaehler"
   },
   {
    "text": "bus!",
-   "start": 33.241,
-   "ende": 33.705,
+   "start": 33.01,
+   "ende": 33.474,
    "zeile": 15,
    "sprecher": "erzaehler"
   },
   {
    "text": "The",
-   "start": 34.008,
-   "ende": 34.074,
+   "start": 33.777,
+   "ende": 33.843,
    "zeile": 15,
    "sprecher": "erzaehler"
   },
   {
    "text": "bus",
-   "start": 34.159,
-   "ende": 34.367,
+   "start": 33.929,
+   "ende": 34.137,
    "zeile": 15,
    "sprecher": "erzaehler"
   },
   {
    "text": "driver",
-   "start": 34.367,
-   "ende": 34.727,
+   "start": 34.137,
+   "ende": 34.497,
    "zeile": 15,
    "sprecher": "erzaehler"
   },
   {
    "text": "turned",
-   "start": 34.784,
-   "ende": 34.964,
+   "start": 34.554,
+   "ende": 34.734,
    "zeile": 15,
    "sprecher": "erzaehler"
   },
   {
    "text": "off",
-   "start": 34.973,
-   "ende": 35.106,
+   "start": 34.743,
+   "ende": 34.876,
    "zeile": 15,
    "sprecher": "erzaehler"
   },
   {
    "text": "the",
-   "start": 35.106,
-   "ende": 35.163,
+   "start": 34.876,
+   "ende": 34.932,
    "zeile": 15,
    "sprecher": "erzaehler"
   },
   {
    "text": "engine",
-   "start": 35.163,
-   "ende": 35.513,
+   "start": 34.932,
+   "ende": 35.283,
    "zeile": 15,
    "sprecher": "erzaehler"
   },
   {
    "text": "and",
-   "start": 35.589,
-   "ende": 35.684,
+   "start": 35.359,
+   "ende": 35.453,
    "zeile": 15,
    "sprecher": "erzaehler"
   },
   {
    "text": "sat",
-   "start": 35.684,
-   "ende": 35.968,
+   "start": 35.453,
+   "ende": 35.737,
    "zeile": 15,
    "sprecher": "erzaehler"
   },
   {
    "text": "down!",
-   "start": 35.968,
-   "ende": 36.233,
+   "start": 35.737,
+   "ende": 36.003,
    "zeile": 15,
    "sprecher": "erzaehler"
   },
   {
    "text": "So",
-   "start": 36.487,
-   "ende": 36.639,
+   "start": 36.257,
+   "ende": 36.408,
    "zeile": 16,
    "sprecher": "erzaehler"
   },
   {
    "text": "Gus",
-   "start": 36.649,
-   "ende": 36.891,
+   "start": 36.418,
+   "ende": 36.66,
    "zeile": 16,
    "sprecher": "erzaehler"
   },
   {
    "text": "built",
-   "start": 36.901,
-   "ende": 37.042,
+   "start": 36.67,
+   "ende": 36.811,
    "zeile": 16,
    "sprecher": "erzaehler"
   },
   {
    "text": "a",
-   "start": 37.042,
-   "ende": 37.072,
+   "start": 36.811,
+   "ende": 36.842,
    "zeile": 16,
    "sprecher": "erzaehler"
   },
   {
    "text": "rocket!",
-   "start": 37.072,
-   "ende": 37.475,
+   "start": 36.842,
+   "ende": 37.245,
    "zeile": 16,
    "sprecher": "erzaehler"
   },
   {
    "text": "And",
-   "start": 37.798,
-   "ende": 37.838,
+   "start": 37.567,
+   "ende": 37.608,
    "zeile": 16,
    "sprecher": "erzaehler"
   },
   {
    "text": "he",
-   "start": 37.848,
-   "ende": 37.929,
+   "start": 37.618,
+   "ende": 37.698,
    "zeile": 16,
    "sprecher": "erzaehler"
   },
   {
    "text": "put",
-   "start": 37.929,
-   "ende": 38.1,
+   "start": 37.698,
+   "ende": 37.87,
    "zeile": 16,
    "sprecher": "erzaehler"
   },
   {
    "text": "Grandma",
-   "start": 38.1,
-   "ende": 38.473,
+   "start": 37.87,
+   "ende": 38.243,
    "zeile": 16,
    "sprecher": "erzaehler"
   },
   {
    "text": "on",
-   "start": 38.473,
-   "ende": 38.544,
+   "start": 38.243,
+   "ende": 38.313,
    "zeile": 16,
    "sprecher": "erzaehler"
   },
   {
    "text": "the",
-   "start": 38.544,
-   "ende": 38.584,
+   "start": 38.313,
+   "ende": 38.354,
    "zeile": 16,
    "sprecher": "erzaehler"
   },
   {
    "text": "rocket!",
-   "start": 38.584,
-   "ende": 38.997,
+   "start": 38.354,
+   "ende": 38.767,
    "zeile": 16,
    "sprecher": "erzaehler"
   },
   {
    "text": "Ooh,",
-   "start": 39.249,
-   "ende": 39.656,
+   "start": 39.019,
+   "ende": 39.426,
    "zeile": 17,
    "sprecher": "grandma"
   },
   {
    "text": "this",
-   "start": 39.918,
-   "ende": 40.15,
+   "start": 39.687,
+   "ende": 39.92,
    "zeile": 17,
    "sprecher": "grandma"
   },
   {
    "text": "reminds",
-   "start": 40.165,
-   "ende": 40.615,
+   "start": 39.934,
+   "ende": 40.385,
    "zeile": 17,
    "sprecher": "grandma"
   },
   {
    "text": "me",
-   "start": 40.63,
-   "ende": 40.775,
+   "start": 40.4,
+   "ende": 40.545,
    "zeile": 17,
    "sprecher": "grandma"
   },
   {
    "text": "of",
-   "start": 40.79,
-   "ende": 40.892,
+   "start": 40.559,
+   "ende": 40.661,
    "zeile": 17,
    "sprecher": "grandma"
   },
   {
    "text": "nineteen",
-   "start": 40.906,
-   "ende": 41.444,
+   "start": 40.676,
+   "ende": 41.213,
    "zeile": 17,
    "sprecher": "grandma"
   },
   {
    "text": "fifty-two!",
-   "start": 41.458,
-   "ende": 42.317,
+   "start": 41.228,
+   "ende": 42.087,
    "zeile": 17,
    "sprecher": "grandma"
   },
   {
    "text": "And",
-   "start": 42.507,
-   "ende": 42.568,
+   "start": 42.277,
+   "ende": 42.337,
    "zeile": 18,
    "sprecher": "erzaehler"
   },
   {
    "text": "the",
-   "start": 42.568,
-   "ende": 42.618,
+   "start": 42.337,
+   "ende": 42.388,
    "zeile": 18,
    "sprecher": "erzaehler"
   },
   {
    "text": "rocket",
-   "start": 42.618,
-   "ende": 42.941,
+   "start": 42.388,
+   "ende": 42.71,
    "zeile": 18,
    "sprecher": "erzaehler"
   },
   {
    "text": "didn't",
-   "start": 42.951,
-   "ende": 43.132,
+   "start": 42.72,
+   "ende": 42.902,
    "zeile": 18,
    "sprecher": "erzaehler"
   },
   {
    "text": "take",
-   "start": 43.132,
-   "ende": 43.314,
+   "start": 42.902,
+   "ende": 43.083,
    "zeile": 18,
    "sprecher": "erzaehler"
   },
   {
    "text": "off!",
-   "start": 43.314,
-   "ende": 43.646,
+   "start": 43.083,
+   "ende": 43.416,
    "zeile": 18,
    "sprecher": "erzaehler"
   },
   {
    "text": "It",
-   "start": 43.979,
-   "ende": 44.03,
+   "start": 43.749,
+   "ende": 43.799,
    "zeile": 18,
    "sprecher": "erzaehler"
   },
   {
    "text": "didn't",
-   "start": 44.04,
-   "ende": 44.161,
+   "start": 43.809,
+   "ende": 43.93,
    "zeile": 18,
    "sprecher": "erzaehler"
   },
   {
    "text": "want",
-   "start": 44.171,
-   "ende": 44.251,
+   "start": 43.94,
+   "ende": 44.021,
    "zeile": 18,
    "sprecher": "erzaehler"
   },
   {
    "text": "to",
-   "start": 44.251,
-   "ende": 44.282,
+   "start": 44.021,
+   "ende": 44.051,
    "zeile": 18,
    "sprecher": "erzaehler"
   },
   {
    "text": "be",
-   "start": 44.292,
-   "ende": 44.423,
+   "start": 44.061,
+   "ende": 44.192,
    "zeile": 18,
    "sprecher": "erzaehler"
   },
   {
    "text": "rude!",
-   "start": 44.423,
-   "ende": 44.786,
+   "start": 44.192,
+   "ende": 44.555,
    "zeile": 18,
    "sprecher": "erzaehler"
   },
   {
    "text": "But",
-   "start": 45.285,
-   "ende": 45.393,
+   "start": 45.054,
+   "ende": 45.162,
    "zeile": 19,
    "sprecher": "erzaehler"
   },
   {
    "text": "Gus",
-   "start": 45.405,
-   "ende": 45.633,
+   "start": 45.174,
+   "ende": 45.403,
    "zeile": 19,
    "sprecher": "erzaehler"
   },
   {
    "text": "knew",
-   "start": 45.633,
-   "ende": 45.765,
+   "start": 45.403,
+   "ende": 45.535,
    "zeile": 19,
    "sprecher": "erzaehler"
   },
   {
    "text": "one",
-   "start": 45.765,
-   "ende": 45.946,
+   "start": 45.535,
+   "ende": 45.715,
    "zeile": 19,
    "sprecher": "erzaehler"
   },
   {
    "text": "trick.",
-   "start": 45.958,
-   "ende": 46.366,
+   "start": 45.727,
+   "ende": 46.136,
    "zeile": 19,
    "sprecher": "erzaehler"
   },
   {
    "text": "You",
-   "start": 46.76,
-   "ende": 46.827,
+   "start": 46.53,
+   "ende": 46.597,
    "zeile": 20,
    "sprecher": "erzaehler"
   },
   {
    "text": "can",
-   "start": 46.827,
-   "ende": 46.917,
+   "start": 46.597,
+   "ende": 46.686,
    "zeile": 20,
    "sprecher": "erzaehler"
   },
   {
    "text": "only",
-   "start": 46.917,
-   "ende": 47.162,
+   "start": 46.686,
+   "ende": 46.932,
    "zeile": 20,
    "sprecher": "erzaehler"
   },
   {
    "text": "leave",
-   "start": 47.162,
-   "ende": 47.553,
+   "start": 46.932,
+   "ende": 47.322,
    "zeile": 20,
    "sprecher": "erzaehler"
   },
   {
    "text": "if",
-   "start": 47.553,
-   "ende": 47.631,
+   "start": 47.322,
+   "ende": 47.401,
    "zeile": 20,
    "sprecher": "erzaehler"
   },
   {
    "text": "you",
-   "start": 47.631,
-   "ende": 47.731,
+   "start": 47.401,
+   "ende": 47.501,
    "zeile": 20,
    "sprecher": "erzaehler"
   },
   {
    "text": "never",
-   "start": 47.743,
-   "ende": 48.144,
+   "start": 47.512,
+   "ende": 47.914,
    "zeile": 20,
    "sprecher": "erzaehler"
   },
   {
    "text": "finish",
-   "start": 48.144,
-   "ende": 48.457,
+   "start": 47.914,
+   "ende": 48.226,
    "zeile": 20,
    "sprecher": "erzaehler"
   },
   {
    "text": "your",
-   "start": 48.457,
-   "ende": 48.557,
+   "start": 48.226,
+   "ende": 48.327,
    "zeile": 20,
    "sprecher": "erzaehler"
   },
   {
    "text": "sentence!",
-   "start": 48.569,
-   "ende": 49.16,
+   "start": 48.338,
+   "ende": 48.93,
    "zeile": 20,
    "sprecher": "erzaehler"
   },
   {
    "text": "Hey,",
-   "start": 49.408,
-   "ende": 49.809,
+   "start": 49.178,
+   "ende": 49.478,
    "zeile": 21,
    "sprecher": "gus"
   },
   {
    "text": "did",
-   "start": 50.14,
-   "ende": 50.293,
+   "start": 49.648,
+   "ende": 49.788,
    "zeile": 21,
    "sprecher": "gus"
   },
   {
    "text": "you",
-   "start": 50.305,
-   "ende": 50.399,
+   "start": 49.788,
+   "ende": 49.938,
    "zeile": 21,
    "sprecher": "gus"
   },
   {
    "text": "know",
-   "start": 50.411,
-   "ende": 50.576,
+   "start": 49.938,
+   "ende": 50.158,
    "zeile": 21,
    "sprecher": "gus"
   },
   {
    "text": "that",
-   "start": 50.588,
-   "ende": 50.753,
+   "start": 50.158,
+   "ende": 50.328,
    "zeile": 21,
    "sprecher": "gus"
   },
   {
    "text": "the",
-   "start": 50.765,
-   "ende": 50.958,
+   "start": 50.328,
+   "ende": 50.517,
    "zeile": 21,
    "sprecher": "gus"
   },
   {
    "text": "And",
-   "start": 51.488,
-   "ende": 51.528,
+   "start": 51.047,
+   "ende": 51.087,
    "zeile": 22,
    "sprecher": "erzaehler"
   },
   {
    "text": "he",
-   "start": 51.528,
-   "ende": 51.639,
+   "start": 51.087,
+   "ende": 51.198,
    "zeile": 22,
    "sprecher": "erzaehler"
   },
   {
    "text": "ran!",
-   "start": 51.649,
-   "ende": 51.982,
+   "start": 51.208,
+   "ende": 51.541,
    "zeile": 22,
    "sprecher": "erzaehler"
   },
   {
    "text": "And",
-   "start": 52.315,
-   "ende": 52.365,
+   "start": 51.874,
+   "ende": 51.924,
    "zeile": 22,
    "sprecher": "erzaehler"
   },
   {
    "text": "she",
-   "start": 52.365,
-   "ende": 52.496,
+   "start": 51.924,
+   "ende": 52.055,
    "zeile": 22,
    "sprecher": "erzaehler"
   },
   {
    "text": "had",
-   "start": 52.506,
-   "ende": 52.718,
+   "start": 52.065,
+   "ende": 52.277,
    "zeile": 22,
    "sprecher": "erzaehler"
   },
   {
    "text": "to",
-   "start": 52.718,
-   "ende": 52.768,
+   "start": 52.277,
+   "ende": 52.327,
    "zeile": 22,
    "sprecher": "erzaehler"
   },
   {
    "text": "run",
-   "start": 52.768,
-   "ende": 52.95,
+   "start": 52.327,
+   "ende": 52.509,
    "zeile": 22,
    "sprecher": "erzaehler"
   },
   {
    "text": "after",
-   "start": 52.95,
-   "ende": 53.202,
+   "start": 52.509,
+   "ende": 52.761,
    "zeile": 22,
    "sprecher": "erzaehler"
   },
   {
    "text": "him,",
-   "start": 53.202,
-   "ende": 53.373,
+   "start": 52.761,
+   "ende": 52.932,
    "zeile": 22,
    "sprecher": "erzaehler"
   },
   {
    "text": "to",
-   "start": 53.575,
-   "ende": 53.655,
+   "start": 53.134,
+   "ende": 53.214,
    "zeile": 22,
    "sprecher": "erzaehler"
   },
   {
    "text": "hear",
-   "start": 53.655,
-   "ende": 53.887,
+   "start": 53.214,
+   "ende": 53.446,
    "zeile": 22,
    "sprecher": "erzaehler"
   },
   {
    "text": "the",
-   "start": 53.887,
-   "ende": 53.938,
+   "start": 53.446,
+   "ende": 53.497,
    "zeile": 22,
    "sprecher": "erzaehler"
   },
   {
    "text": "rest!",
-   "start": 53.938,
-   "ende": 54.442,
+   "start": 53.497,
+   "ende": 54.001,
    "zeile": 22,
    "sprecher": "erzaehler"
   },
   {
    "text": "It",
-   "start": 54.888,
-   "ende": 54.977,
+   "start": 54.447,
+   "ende": 54.536,
    "zeile": 23,
    "sprecher": "erzaehler"
   },
   {
    "text": "worked!",
-   "start": 54.977,
-   "ende": 55.334,
+   "start": 54.536,
+   "ende": 54.893,
    "zeile": 23,
    "sprecher": "erzaehler"
   },
   {
    "text": "That",
-   "start": 55.586,
-   "ende": 55.659,
+   "start": 55.145,
+   "ende": 55.218,
    "zeile": 24,
    "sprecher": "erzaehler"
   },
   {
    "text": "was",
-   "start": 55.659,
-   "ende": 55.77,
+   "start": 55.219,
+   "ende": 55.329,
    "zeile": 24,
    "sprecher": "erzaehler"
   },
   {
    "text": "in",
-   "start": 55.77,
-   "ende": 55.843,
+   "start": 55.329,
+   "ende": 55.402,
    "zeile": 24,
    "sprecher": "erzaehler"
   },
   {
    "text": "March.",
-   "start": 55.843,
-   "ende": 56.358,
+   "start": 55.402,
+   "ende": 55.917,
    "zeile": 24,
    "sprecher": "erzaehler"
   },
   {
    "text": "She",
-   "start": 56.762,
-   "ende": 56.909,
+   "start": 56.321,
+   "ende": 56.468,
    "zeile": 24,
    "sprecher": "erzaehler"
   },
   {
    "text": "is",
-   "start": 56.909,
-   "ende": 56.995,
+   "start": 56.469,
+   "ende": 56.554,
    "zeile": 24,
    "sprecher": "erzaehler"
   },
   {
    "text": "still",
-   "start": 57.008,
-   "ende": 57.289,
+   "start": 56.567,
+   "ende": 56.848,
    "zeile": 24,
    "sprecher": "erzaehler"
   },
   {
    "text": "right",
-   "start": 57.302,
-   "ende": 57.498,
+   "start": 56.861,
+   "ende": 57.057,
    "zeile": 24,
    "sprecher": "erzaehler"
   },
   {
    "text": "behind",
-   "start": 57.51,
-   "ende": 57.853,
+   "start": 57.069,
+   "ende": 57.412,
    "zeile": 24,
    "sprecher": "erzaehler"
   },
   {
    "text": "him.",
-   "start": 57.865,
-   "ende": 58.049,
+   "start": 57.424,
+   "ende": 57.608,
    "zeile": 24,
    "sprecher": "erzaehler"
   },
   {
    "text": "That",
-   "start": 58.307,
-   "ende": 58.539,
+   "start": 57.866,
+   "ende": 58.098,
    "zeile": 25,
    "sprecher": "grandma"
   },
   {
    "text": "the",
-   "start": 58.554,
-   "ende": 58.67,
+   "start": 58.113,
+   "ende": 58.229,
    "zeile": 25,
    "sprecher": "grandma"
   },
   {
    "text": "what?",
-   "start": 58.685,
-   "ende": 59.135,
+   "start": 58.244,
+   "ende": 58.694,
    "zeile": 25,
    "sprecher": "grandma"
   },
   {
    "text": "Who",
-   "start": 59.565,
-   "ende": 59.666,
+   "start": 59.124,
+   "ende": 59.225,
    "zeile": 26,
    "sprecher": "erzaehler"
   },
   {
    "text": "in",
-   "start": 59.666,
-   "ende": 59.722,
+   "start": 59.225,
+   "ende": 59.281,
    "zeile": 26,
    "sprecher": "erzaehler"
   },
   {
    "text": "your",
-   "start": 59.722,
-   "ende": 59.822,
+   "start": 59.281,
+   "ende": 59.381,
    "zeile": 26,
    "sprecher": "erzaehler"
   },
   {
    "text": "family",
-   "start": 59.822,
-   "ende": 60.179,
+   "start": 59.381,
+   "ende": 59.738,
    "zeile": 26,
    "sprecher": "erzaehler"
   },
   {
    "text": "can",
-   "start": 60.19,
-   "ende": 60.291,
+   "start": 59.749,
+   "ende": 59.85,
    "zeile": 26,
    "sprecher": "erzaehler"
   },
   {
    "text": "never",
-   "start": 60.291,
-   "ende": 60.469,
+   "start": 59.85,
+   "ende": 60.028,
    "zeile": 26,
    "sprecher": "erzaehler"
   },
   {
    "text": "say",
-   "start": 60.469,
-   "ende": 60.67,
+   "start": 60.028,
+   "ende": 60.229,
    "zeile": 26,
    "sprecher": "erzaehler"
   },
   {
    "text": "goodbye?",
-   "start": 60.681,
-   "ende": 61.128,
+   "start": 60.24,
+   "ende": 60.687,
    "zeile": 26,
    "sprecher": "erzaehler"
   }
