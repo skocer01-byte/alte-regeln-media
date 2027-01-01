@@ -33,9 +33,9 @@ Jede Einstellung gilt ab dem Satz mit diesen Worten bis zur nächsten.
 | "He smashed" | `gusgegen`, jagd | immer mehr Tassen |
 | "They stacked" | `gusgegen`, riese | Riesentasse mit Armen neben den Häusern |
 | "It dropped" | `gusgegen`, verschluckt | Gus kreist in der Tasse, Löffel |
-| "I don't even" | `gusgegen`, verschluckt | Gus nah im Kaffee |
+| "I don't like" | `gusgegen`, verschluckt | Gus nah im Kaffee |
 | "It added" | `gusgegen`, verschluckt | Milch von oben |
-| "But from inside" | `gusgegen`, verschluckt | Gus horcht an der Wand |
+| "But inside" | `gusgegen`, verschluckt | Gus horcht an der Wand |
 | "A mayor ordered" | `rathaus` | Bürgermeister schläft auf der Taste |
 | "Four million mugs!" | `stadttag` | traurige Tassen bis zum Horizont |
 | "So Gus drank" | `gusgegen`, gewinnt | Gus trinkt, seine Augen werden riesig |

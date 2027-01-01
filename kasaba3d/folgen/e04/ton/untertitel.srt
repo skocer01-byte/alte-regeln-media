@@ -1,123 +1,99 @@
 1
-00:00:00,150 --> 00:00:03,568
-In this town, every clock is wrong. On purpose.
+00:00:00,150 --> 00:00:04,096
+It has been Sunday in my town for seventeen years, because we are hiding from Monday!
 
 2
-00:00:03,918 --> 00:00:07,292
-The bakery is nine minutes slow. The school is three weeks fast.
+00:00:04,447 --> 00:00:06,717
+Every clock here is wrong! On purpose!
 
 3
-00:00:07,452 --> 00:00:09,716
-The church bell goes off whenever it feels attacked.
+00:00:06,877 --> 00:00:10,904
+The school is three weeks fast! The church bell screams whenever it feels attacked!
 
 4
-00:00:09,876 --> 00:00:12,639
-Nobody is ever late. Nobody could prove it.
+00:00:11,254 --> 00:00:13,725
+Then my grandpa fixed one clock. Perfectly.
 
 5
-00:00:12,799 --> 00:00:17,208
-And everybody here is holding a sandwich. At all times. Don't ask.
-
-6
-00:00:17,608 --> 00:00:21,312
-My grandpa repairs clocks. Here, that means breaking them politely.
-
-7
-00:00:21,472 --> 00:00:23,625
-But one day he wanted to know if he still had it.
-
-8
-00:00:23,785 --> 00:00:25,244
-So he fixed one. Perfectly.
-
-9
-00:00:25,404 --> 00:00:26,495
+00:00:13,885 --> 00:00:14,976
 Still got it.
 
-10
-00:00:26,895 --> 00:00:27,315
-Ding.
-
-11
-00:00:28,215 --> 00:00:29,371
+6
+00:00:15,376 --> 00:00:16,608
 The sky turned beige.
 
-12
-00:00:29,532 --> 00:00:32,203
-The door opened, and in walked a man with a lanyard.
-
-13
-00:00:32,363 --> 00:00:33,058
+7
+00:00:16,908 --> 00:00:17,603
 Hi, team!
 
+8
+00:00:18,003 --> 00:00:22,049
+Monday found us! He put the entire street in a meeting! About the meeting!
+
+9
+00:00:22,399 --> 00:00:23,096
+This is Gus.
+
+10
+00:00:23,256 --> 00:00:26,312
+Gus does not like this at all! So Gus takes care of it himself!
+
+11
+00:00:26,472 --> 00:00:27,745
+He kicked the whole wall down!
+
+12
+00:00:27,905 --> 00:00:29,524
+This could have been an email!
+
+13
+00:00:29,874 --> 00:00:33,076
+He threw the laptop out the window! Monday had another laptop!
+
 14
-00:00:33,458 --> 00:00:34,499
-His name was Monday.
+00:00:33,236 --> 00:00:36,192
+He ate the calendar! Monday sent him a new one! With reminders!
 
 15
-00:00:35,099 --> 00:00:38,158
-He put the entire street in a meeting. It could have been an email.
+00:00:36,352 --> 00:00:39,724
+They wrestled right into the copy machine! Now there are forty Mondays!
 
 16
-00:00:38,318 --> 00:00:39,877
-Let's all share one fun fact!
+00:00:39,884 --> 00:00:40,814
+Let's circle back!
 
 17
-00:00:40,037 --> 00:00:41,551
-Grandpa is still thinking.
+00:00:40,974 --> 00:00:42,877
+They put a tie on Gus! He screamed!
 
 18
-00:00:42,151 --> 00:00:44,931
-Here is what nobody tells you until you are old enough.
+00:00:43,177 --> 00:00:44,710
+But then his stomach made a noise.
 
 19
-00:00:45,091 --> 00:00:48,111
-This town has not had a Monday since two thousand nine.
+00:00:45,110 --> 00:00:48,013
+And nobody can touch you on your lunch break! It is the law!
 
 20
-00:00:48,271 --> 00:00:50,406
-We did not cancel him. We are hiding from him.
+00:00:48,173 --> 00:00:51,541
+So Gus threw sandwiches at the whole street! One bite, and you were free!
 
 21
-00:00:50,566 --> 00:00:53,883
-He walks around out there with his little laptop, asking people what day it is.
+00:00:51,701 --> 00:00:54,975
+Monday closed all forty laptops. And he left.
 
 22
-00:00:54,043 --> 00:00:56,733
-As long as every clock is wrong, he can't find us.
+00:00:55,325 --> 00:00:55,891
+Gus won!
 
 23
-00:00:57,083 --> 00:00:57,888
-But there is a loophole.
+00:00:56,050 --> 00:00:58,233
+But he kept the tie. And he bought a lanyard.
 
 24
-00:00:58,048 --> 00:01:01,327
-Monday can't touch you while you are on your lunch break. It is the law.
+00:00:58,733 --> 00:00:59,474
+Hi, team!
 
 25
-00:01:01,487 --> 00:01:03,025
-That is what the sandwiches are for.
-
-26
-00:01:03,185 --> 00:01:05,800
-This town has been at lunch for seventeen years.
-
-27
-00:01:06,200 --> 00:01:09,775
-So I threw Grandpa a sandwich. He caught it with his teeth. He was free.
-
-28
-00:01:09,935 --> 00:01:11,122
-That was my sandwich!
-
-29
-00:01:11,722 --> 00:01:14,862
-Monday closed his laptop. But first, he took attendance.
-
-30
-00:01:15,022 --> 00:01:17,818
-And every single kid in town gave him the same name.
-
-31
-00:01:18,418 --> 00:01:19,710
+00:00:59,874 --> 00:01:01,166
 Which day of the week would you delete?

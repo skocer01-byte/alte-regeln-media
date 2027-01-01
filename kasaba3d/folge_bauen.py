@@ -8,7 +8,7 @@ Gelesen wird folgen/<folge>/: schnitt.json, sets.py, ton/zeiten.json und
 ton/mix.mp3. Das Video landet in ausgabe/. Abbrechen ist erlaubt, beim
 naechsten Start geht es beim letzten fertigen Bild weiter.
 """
-import argparse, glob, hashlib, json, os, re, subprocess, sys, time
+import argparse, ast, glob, hashlib, json, os, re, subprocess, sys, time
 
 HIER = os.path.dirname(os.path.abspath(__file__))
 KIT = os.path.join(HIER, "kit")
@@ -151,11 +151,33 @@ def bildnummern(e, fps):
     return round(e["start"] * fps), round(e["ende"] * fps)
 
 
+def benutzt(ordner):
+    """Dateien, die diese Folge wirklich laedt. Neue Szenen fuer andere Folgen
+    im kit sollen hier nichts neu rendern."""
+    offen = glob.glob(os.path.join(ordner, "*.py"))
+    offen += [os.path.join(KIT, n + ".py") for n in ("rendern", "kamera", "licht", "zusammenfassen")]
+    fertig = set()
+    while offen:
+        p = offen.pop()
+        if p in fertig or not os.path.exists(p):
+            continue
+        fertig.add(p)
+        with open(p, encoding="utf-8") as f:
+            baum = ast.parse(f.read())
+        for k in ast.walk(baum):
+            namen = [a.name for a in k.names] if isinstance(k, ast.Import) else \
+                [k.module or ""] if isinstance(k, ast.ImportFrom) else \
+                [k.args[0].value] if (isinstance(k, ast.Call) and getattr(k.func, "id", "") == "__import__"
+                                      and k.args and isinstance(k.args[0], ast.Constant)) else []
+            offen += [os.path.join(KIT, n.split(".")[0] + ".py") for n in namen]
+    return sorted(fertig, key=os.path.basename)
+
+
 def fingerabdruck(e, profil, ordner):
     # Ohne Nummer: wer vorn etwas einfuegt, soll hinten nichts neu rendern
     e = {k: v for k, v in e.items() if k not in ("nr", "wort", "bilder", "versuch", "ersatz")}
     h = hashlib.sha1(json.dumps([e, profil, PROFILE[profil]], sort_keys=True).encode())
-    for p in sorted(glob.glob(os.path.join(KIT, "*.py")) + glob.glob(os.path.join(ordner, "*.py"))):
+    for p in benutzt(ordner):
         if os.path.basename(p) != "untertitel.py":
             with open(p, "rb") as f:
                 h.update(f.read().replace(b"\r\n", b"\n"))

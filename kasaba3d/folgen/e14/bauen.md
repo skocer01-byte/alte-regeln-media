@@ -10,9 +10,9 @@ Wer spricht, steht in `ton.json` unter `sprecher`, Zeilen ab 1 gezählt.
 | 2 Alltag damit | 2 bis 3 |
 | 3 jemand löst es aus | 4 bis 8 |
 | 4 Gus tritt auf | 9 bis 12 |
-| 5 Gus geht es selbst an | 13 bis 18 |
-| 6 Wendung | 19 bis 21 |
-| 7 Ergebnis und Frage | 22 bis 25 |
+| 5 Gus geht es selbst an | 13 bis 17 |
+| 6 Wendung | 18 bis 20 |
+| 7 Ergebnis und Frage | 21 bis 24 |
 
 ## Einstellungen
 Jede Einstellung gilt ab dem Satz mit diesen Worten bis zur nächsten.

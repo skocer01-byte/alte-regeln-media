@@ -42,11 +42,16 @@
     "filter": "aecho=0.9:0.6:22:0.25"
   },
   "gus": {
-    "stimme": "en-US-RogerNeural",
-    "tempo": "+12%",
-    "tonhoehe": "+12Hz",
-    "laut": 2.5,
-    "filter": "volume=16dB,asoftclip=type=tanh,highpass=f=180"
+    "dienst": "aufnahme",
+    "datei": "gus",
+    "laut": 3.5,
+    "woher": "ElevenLabs, eleven_v4, Bibliotheksstimme Connery, Grossbuchstaben und [shouting furiously]",
+    "voice_id": "BIDecpCwOWfm9O9hqJ2Q",
+    "ersatz": {
+      "stimme": "en-US-RogerNeural",
+      "tempo": "+4%",
+      "tonhoehe": "+6Hz"
+    }
   },
   "sister": {
     "stimme": "en-US-AnaNeural",

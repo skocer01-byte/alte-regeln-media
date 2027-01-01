@@ -24,7 +24,7 @@ Jede Einstellung gilt ab dem Satz mit diesen Worten bis zur nächsten.
 | "At weddings" | `kapelle`, lava | Braut fliegt durchs Bild, Daumen hoch |
 | "But my mom" | `zimmer` | Mama stolz mit Wischmopp |
 | "I am a grown" | `zimmer`, lava | Fuß langsam nach unten, Musik weg |
-| "The floor ate" | `zimmer`, lava | Hausschuhe, Tisch, eine große Blase |
+| "The floor ate" | `zimmer`, lava | Hausschuhe versinken, eine große Blase |
 | "This is Gus" | `gusgegen`, vorstellung | kracht vor Comicstrahlen ins Bild, sein Name fällt herunter |
 | "Gus does not" | `gusgegen`, helm | setzt ganz langsam den Helm auf |
 | "He came through" | `gusgegen`, platzt, Gegner lava | Staubsauger voran |
