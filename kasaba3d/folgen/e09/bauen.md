@@ -32,7 +32,7 @@ Jede Einstellung gilt ab dem Satz mit diesen Worten bis zur nächsten.
 | "He came through" | `gusgegen`, platzt, Gegner schwester | Rathauswand fällt |
 | "I like broccoli" | `gusgegen`, platzt | Gus nah, Brokkoli im Arm |
 | "To stop her" | `rathaus` | Ring wird aufgebaut |
-| "Arm wrestling" | `gusgegen`, tauziehen, Gegner schwester | Gus fliegt zweimal vom Stuhl |
+| "Arm wrestling" | `gusgegen`, tauziehen, Gegner schwester | Gus fliegt vom Stuhl |
 | "Sumo" | `gusgegen`, Gegner schwester | Gus schießt durch die Decke |
 | "Best of three" | Himmel | Gus im Flug |
 | "He landed" | Mondboden, dann `rathaus` | Tritt, der Mond kracht durchs Dach |
