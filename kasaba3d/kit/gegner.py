@@ -92,7 +92,7 @@ def _schrank(w, k):
     for sx in (-1, 1):
         t.append(F.klotz("schranktuer", (sx * 0.54, -0.24, 2.60), (0.50, 0.04, 1.72), h, bevel=0.04, eltern=w))
         t.append(F.kugel("schrankknauf", (sx * 0.14, -0.34, 2.15), 0.08, R.MESSING, 2, w))
-    _vor(k, 0.42)
+    _vor(k, 0.32)
     return t
 
 

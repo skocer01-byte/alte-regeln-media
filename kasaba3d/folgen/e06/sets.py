@@ -10,5 +10,8 @@ from verkehr import parkplatz, bus
 from omi import schlange, messer
 from zimmer import flur
 
+from gusgegen import gusgegen
+from gusschlange import schlange6
+
 SETS = dict(szenen.SETS, strasse=strasse, stadttag=stadttag, haltestelle=haltestelle, rathaus=rathaus, kueche=kueche_party,
-            parkplatz=parkplatz, bus=bus, schlange=schlange, messer=messer, flur=flur)
+            parkplatz=parkplatz, bus=bus, schlange=schlange, messer=messer, flur=flur, gusgegen=gusgegen, schlange6=schlange6)
