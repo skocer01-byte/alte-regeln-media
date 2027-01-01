@@ -58,7 +58,7 @@
   {"ab": "So he sang", "set": "torte10", "optionen": {"aktion": "rueck"}, "marke": {"name": "schrumpft", "wort": "years", "versatz": -0.2}, "kameras": [{"fahrt": "rein", "weite": 1}]},
   {"ab": "My mom got", "set": "torte10", "optionen": {"aktion": "tanz"}, "kameras": [{"fahrt": "rein", "weite": 1}]},
   {"ab": "Gus was so", "set": "torte10", "optionen": {"aktion": "schrumpft"}, "marke": {"name": "schrumpft", "wort": "kept"}, "kameras": [{"fahrt": "rein", "weite": 1}]},
-  {"ab": "He is six", "set": "torte10", "optionen": {"aktion": "klein"}, "kameras": [{"fahrt": "rein", "weite": 1}]},
+  {"ab": "He is six", "set": "torte10", "optionen": {"aktion": "klein"}, "marke": {"name": "wiegt", "wort": "six", "versatz": -0.1}, "kameras": [{"fahrt": "rein", "weite": 1}]},
   {"ab": "I want", "set": "torte10", "optionen": {"aktion": "haut"}, "marke": {"name": "haut", "wort": "want", "versatz": 0.1}, "kameras": [{"fahrt": "rein", "weite": 1}]},
   {"ab": "What age", "set": "torte10", "optionen": {"aktion": "schluerft"}, "kameras": [{"fahrt": "rein", "weite": 1}]}
  ]
