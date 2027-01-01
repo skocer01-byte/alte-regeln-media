@@ -110,6 +110,19 @@ def luecken(x, stimme, hub=5.0):
     return x * db(hub * (1 - falten(laut, np.hanning(k) / np.hanning(k).sum())))[:, None]
 
 
+def stille(saetze, n, zeilen):
+    """Nach diesen Zeilen ist die Pause ganz ohne Ton, zum Beispiel fuer Musik aus der App."""
+    huelle, luecken = np.ones(n), []
+    k = int(0.01 * RATE)
+    for nr in zeilen:
+        a, b = int(saetze[nr - 1]["ende"] * RATE), int(saetze[nr]["start"] * RATE)
+        huelle[a:b] = 0
+        huelle[a - k:a] = np.linspace(1, 0, k)
+        huelle[b:b + k] = np.linspace(0, 1, k)
+        luecken.append({"nach_zeile": nr, "start": round(a / RATE, 3), "ende": round(b / RATE, 3)})
+    return huelle[:, None], luecken
+
+
 def srt(saetze):
     def z(t):
         ms = round(t * 1000)
@@ -208,7 +221,9 @@ def main():
 
     g = db(ZIEL - lautheit(stereo + musik + effekte)[0])
     mix = filtern((stereo + musik + effekte) * g, "alimiter=limit=0.74:attack=4:release=60:level=false:latency=true")
-    stereo, musik, effekte = stereo * g, musik * g, effekte * g
+    huelle, ohne_ton = stille(saetze, len(mix), cfg.get("still_nach", []))
+    mix = mix * huelle
+    stereo, musik, effekte = stereo * g * huelle, musik * g * huelle, effekte * g * huelle
 
     if arg.hoerprobe:
         schreiben(arg.hoerprobe, mix)
@@ -222,7 +237,7 @@ def main():
                     ("effekte", np.clip(effekte, -1, 1))):
         schreiben(os.path.join(ziel, name + ".mp3"), x)
     zeiten = {"folge": arg.folge, "dauer": round(dauer, 3), "stimme": "ATTRAPPE" if arg.probe else "ERSATZ" if arg.ersatz else "echt",
-              "beats": beats, "effekte": klaenge, "saetze": saetze,
+              "beats": beats, "effekte": klaenge, **({"ohne_ton": ohne_ton} if ohne_ton else {}), "saetze": saetze,
               "woerter": [{**w, "zeile": s["zeile"], "sprecher": s["sprecher"]} for s in saetze for w in s["woerter"]]}
     json.dump(zeiten, open(os.path.join(ziel, "zeiten.json"), "w", encoding="utf8"), indent=1, ensure_ascii=False)
     open(os.path.join(ziel, "untertitel.srt"), "w", encoding="utf8").write(srt(saetze))

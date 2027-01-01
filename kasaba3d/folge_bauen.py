@@ -134,6 +134,8 @@ def takt(e, woerter, ziel):
         frei = [a for a in anfaenge if a > grenzen[-1] + 0.5]
         if frei:
             grenzen.append(min(frei, key=lambda a: abs(a - soll)))
+        elif e.get("nach"):                      # Stelle ohne Stimme, freier Schnitt
+            grenzen.append(soll)
     grund = e.get("kamera", {})
     teile = []
     for i, g in enumerate(grenzen):
