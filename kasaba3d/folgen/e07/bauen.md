@@ -1,50 +1,53 @@
 # Folge 7: Knock Before You Enter
 
-Ton: todernst erzählter Unsinn, schnelle Schnitte, große Gesichter. Kein Grusel.
+Fassung vom 1.1.2027: höchstens 65 Sekunden, erst das Problem, in der Mitte stellt der Erzähler Gus vor, dann geht Gus es selbst an. Die Folge steht für sich.
 Wer spricht, steht in `ton.json` unter `sprecher`, Zeilen ab 1 gezählt.
 
 ## Beats
 | Beat | Zeilen |
 |---|---|
-| 1 Regel | 1 |
-| 2 Alltag | 2 bis 5 |
-| 3 jemand bricht sie | 6 bis 7 |
-| 4 Preis | 8 bis 15 |
-| 5 Geheimnis | 16 bis 20 |
-| 6 Schlupfloch | 21 bis 26 |
-| 7 Haken und Frage | 27 bis 30 |
+| 1 das verrückte Problem | 1 |
+| 2 Alltag damit | 2 bis 4 |
+| 3 jemand löst es aus | 5 bis 9 |
+| 4 Gus tritt auf | 10 bis 13 |
+| 5 Gus geht es selbst an | 14 bis 18 |
+| 6 Wendung | 19 bis 22 |
+| 7 Ergebnis und Frage | 23 bis 26 |
 
 ## Einstellungen
 Jede Einstellung gilt ab dem Satz mit diesen Worten bis zur nächsten.
 
 | Ab | Szene | Bild |
 |---|---|---|
-| "My bedroom moved" | `feld` | leere Wiese mit Türrahmen, Oma daneben. Bei "Here" klopft eine Hand an die Tür, sehr ernst |
-| "Closets" | `kueche` | Schranktür, dann Zimmertür |
-| "You will hear" | `schlafzimmer`, Tür von außen | Tür wackelt, Rumpeln |
-| "And you always" | `schlafzimmer` | Sandwich auf der Kommode |
-| "Then my grandma" | `gasse`, hell | Oma hüpft nach Hause |
-| "She just walked" | `schlafzimmer`, Tür | Tür fliegt auf |
-| "My bed was" | `schlafzimmer` | Bett macht Liegestütze |
-| "The lamp was" | `schlafzimmer` | Lampe mit Telefon |
-| "Every sock" | `schlafzimmer` | Socken im Stuhlkreis |
-| "Ma'am" | `schlafzimmer` | Stuhl nah, neigt sich |
-| "Then, very slowly" | `gasse`, hell | Zimmer schleicht auf Beinen davon |
-| "The whole room" | `feld` | leere Wiese mit Türrahmen |
-| "It sends" | `feld` | Postkarte: Zimmer am Strand |
-| "Here is what" | `stadt` | kurz ernst |
-| "They hold that" | `schlafzimmer` | Möbel stehen stramm, dann Kaffeepause |
-| "I live here" | `gasse`, hell | Gus hämmert an seine eigene Tür |
-| "But there is" | `schlafzimmer` | Sandwich nah |
-| "So Grandma walked" | `feld` | Oma mit Lasagne |
-| "At sunset" | `feld` | Zimmer kommt zurück, brauner Ton, Sonnenbrille |
-| "But it did not" | `schlafzimmer` | neue Tür in der Wand, langsam ran |
-| "Don't." | `schlafzimmer` | Kevin nah, schüttelt den Kopf |
-| "Should I open" | `streit` | Keilerei mit seinem eigenen Sessel |
+| "My bedroom moved" | `feld` | leere Wiese mit Türrahmen, Kind steht davor |
+| "Here, you always" | `flur` | ernste Hand klopft |
+| "You knock" | `flur` | Tür wackelt, Rumpeln |
+| "They are on" | `moebel` | Möbel mit Kaffeetassen |
+| "Then my grandma" | `flur` | Oma drückt die Klinke |
+| "My bed was" | `moebel` | Liegestütze, dann Lampe am Telefon |
+| "Ma'am" | `moebel` | Stuhl nah, Musik weg |
+| "So my whole" | `strasse` | Zimmer schleicht auf Beinen davon |
+| "There is a field" | `feld` | Postkarte fällt ins Gras |
+| "This is Gus" | `gusfenster`, Vorstellung | Standbild mit Namen, Gus schaut genervt in die Kamera |
+| "Gus does not" | `gusfenster`, Vorstellung | setzt ganz langsam den Helm auf |
+| "He flew" | Himmel über `stadttag` | Gus in der Badewanne, rudert |
+| "Get back" | `strand` | Gus nah, hinten Palmen |
+| "The room was" | `strand` | Bett und Lampe mit Sonnenbrillen |
+| "He grabbed" | `gusgegen`, tauziehen, Gegner bett | Bett wirft ihn über die Schulter |
+| "The closet" | `gusgegen`, verschluckt, Gegner schrank | Gus kommt als Jackenkugel heraus |
+| "Sir, we are" | `strand` | Stuhl mit Cocktail |
+| "So he fought" | `streit`, Gegner sessel | Keilerei im Sand, Anwalt mit Koffer schaut zu |
+| "And then Gus" | `strand` | Sonnenuntergang, Gus sinkt auf den Stuhl |
+| "Wow. Great" | `strand` | Gus nah, zum ersten Mal leise |
+| "Nobody had" | `strand` | Stuhl nah, Lippe zittert |
+| "It cried" | `strand` | alle Möbel heulen |
+| "And they all" | `strasse` | Möbel marschieren nach Hause |
+| "Except Gus" | `strand` | Gus braun auf dem Handtuch |
+| "Knock first" | `strand` | ein Türrahmen im Sand, Gus brüllt durch den Spalt |
+| "What does your" | `moebel` | Zimmer steht stramm, die Lampe zwinkert |
 
 ## Neu zu bauen
-- Kleine Arme oder Beine für Bett, Lampe und Stuhl
-- `feld`: grüne Fläche, Himmel, Türrahmen
-- Socken
-- Postkarte (Standbild auf einem Klotz)
-- Zweite Tür in `schlafzimmer`
+- `strand`: Sand, Meer, Palme, Türrahmen
+- Badewanne mit Gus
+- Jackenkugel
+- Bett, Schrank und Stuhl als Gegner in `gusgegen`

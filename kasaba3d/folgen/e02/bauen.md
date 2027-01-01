@@ -7,12 +7,12 @@ Wer spricht, steht in `ton.json` unter `sprecher`, Zeilen ab 1 gezählt.
 | Beat | Zeilen |
 |---|---|
 | 1 das verrückte Problem | 1 |
-| 2 Alltag damit | 2 bis 3 |
-| 3 jemand löst es aus | 4 bis 8 |
-| 4 Gus tritt auf | 9 bis 12 |
-| 5 Gus geht es selbst an | 13 bis 20 |
-| 6 Wendung | 21 bis 23 |
-| 7 Ergebnis und Frage | 24 bis 27 |
+| 2 Alltag damit | 2 bis 4 |
+| 3 jemand löst es aus | 5 bis 9 |
+| 4 Gus tritt auf | 10 bis 13 |
+| 5 Gus geht es selbst an | 14 bis 21 |
+| 6 Wendung | 22 bis 24 |
+| 7 Ergebnis und Frage | 25 bis 28 |
 
 ## Einstellungen
 Jede Einstellung gilt ab dem Satz mit diesen Worten bis zur nächsten.
@@ -22,6 +22,7 @@ Jede Einstellung gilt ab dem Satz mit diesen Worten bis zur nächsten.
 | "A goose owns" | `stadt`, mit_gans | Gans auf dem Dach, beißt in ein Auto |
 | "Every family" | `kueche`, tisch | Extrateller im Rampenlicht |
 | "It gets the best" | `kueche`, tisch | Papa auf dem Eimer |
+| "On its birthday" | `kueche`, tisch | alle mit Partyhut um den Teller, niemand lächelt |
 | "Then my dad" | `kueche`, tisch | Papas Gabel langsam zum Extrateller, alle starren |
 | "The front door" | `kueche`, tuer | Tür fliegt ins Bild |
 | "Where is my" | `kueche`, gans | Gans nah, Krawatte |
