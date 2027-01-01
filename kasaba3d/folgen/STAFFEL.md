@@ -24,11 +24,13 @@ Jede Folge steht für sich. Der Haken ist immer die Regel der nächsten Folge.
 | 12 | never answer your own number | Papa | dein Ich von morgen will nur nicht abspülen | "I will do it tomorrow" |
 | 13 | never wave back too early | Tante | Peinlichkeit ist hier Wetter | das Winken zur Frisur machen |
 | 14 | never say it could be worse | Mama | Linda im Keller hält es für eine Bestellung | Suppe bestellen |
+| 15 | never believe what you see online | Oma, und Gus fällt rein | das ganze Internet ist die Gans | "Source?" fragen |
 
 Folge 8 öffnet die Tür aus Folge 7. Ab Folge 8 bleibt Opa sechs Jahre alt,
 sobald Folge 10 gelaufen ist, und die Gans ist ab Folge 9 im Amt. Folge 14
-endet mit einer Mappe auf Lindas Tisch, auf der "tomorrow" steht. Das ist der
-Einstieg für Folge 15.
+endet mit einer Mappe auf Lindas Tisch, auf der "tomorrow" steht, in Folge 15
+bekommt Oma am nächsten Tag WLAN. Folge 15 ist Selims Idee, nur hier steht Gus im
+Mittelpunkt. Sie endet mit der Regel für Folge 16: keine schlechte Bewertung.
 
 ## Baumuster, bitte beibehalten
 - Im Alltag (Beat 2) steht ein Detail, das erst das Schlupfloch erklärt: die
@@ -101,3 +103,4 @@ Für Folge 8 bis 14 geht fast alles mit den vorhandenen Kulissen. Wirklich neu:
 | Handy | 11, 12 |
 | Große Frisuren | 13 |
 | Wal, Lindas Büro, Linda | 14 |
+| Holzfass, Briefkasten, Spielzeugboot, Bildschirmwand | 15 |
