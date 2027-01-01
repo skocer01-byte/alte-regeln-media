@@ -135,4 +135,8 @@ def laden(aktion="uhren", **kw):
     return Szene(*LADENKAMERA, posieren, 4.0, dict(kommt=KOMMT) if aktion == "uhren" else None)
 
 
-SETS = dict(szenen.SETS, kueche=kueche, strasse=strasse, haltestelle=haltestelle, kapelle=kapelle, laden=laden)
+from gusgegen import gusgegen
+import gusoma as O
+
+SETS = dict(szenen.SETS, kueche=kueche, strasse=strasse, haltestelle=haltestelle, kapelle=kapelle, laden=laden,
+            gusgegen=gusgegen, kueche3=O.kueche3, wange=O.wange, busbank=O.busbank, rakete=O.rakete)

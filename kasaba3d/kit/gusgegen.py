@@ -25,6 +25,11 @@ laminiert   Gus rutscht ins Laminiergeraet, der Gegner steht oben drauf, ab
             "raus" kommt er als flaches Foto wieder heraus (gus)
 gewinnt     Gus auf dem Thron, der Gegner auf dem Eimer (gus)
 verliert    andersrum
+schiebt     Gus drueckt mit aller Kraft, der Gegner bewegt sich nicht
+flucht      Gus rennt vor dem Gegner weg, bei "zurueck" andere Richtung (gus)
+
+waffe="laubblaeser" oder "hammer" gilt fuer platzt. Gegner koennen auch
+Leute aus regie.WER sein (oma, opa, tante, papa, mom, schwester ...).
 
 helm=True: nach der Vorstellung traegt Gus seinen Helm, ausser bei humpelt,
 laminiert und auf dem Thron."""
@@ -42,8 +47,8 @@ class _Gegner:
         if self.gans:
             self.f = gans.Gans(pos, drehung, 1.35 * s)
         else:
-            if art == "haendler":
-                self.f = P("haendler", pos[0], pos[1], drehung, "wut", pos[2])
+            if art in WER:
+                self.f = P(art, pos[0], pos[1], drehung, "wut" if art == "haendler" else "froh", pos[2])
             else:
                 self.f = S.STREITER[art]["wer"](pos=pos, drehung=drehung)
             self.f.wurzel.scale = [q * s for q in self.f.wurzel.scale]
@@ -102,7 +107,34 @@ def _teller(s=1.0):
 def _ding(art):
     if art == "gans":
         return _teller()
-    return S.birnenkiste((0, 0, 0)) if art == "haendler" else S.STREITER[art]["ding"]()
+    return S.birnenkiste((0, 0, 0)) if art == "haendler" else _handtasche() if art in WER else S.STREITER[art]["ding"]()
+
+
+def _handtasche():
+    h = F.leer("handtasche")
+    F.klotz("tasche", (0, 0, 0.45), (0.55, 0.22, 0.42), (0.52, 0.24, 0.50, 1), bevel=0.10, eltern=h)
+    F.klotz("taschenschloss", (0, -0.24, 0.72), (0.12, 0.03, 0.08), R.MESSING, bevel=0.02, eltern=h)
+    for sx in (-1, 1):
+        F.klotz("taschenhenkel", (sx * 0.28, 0, 1.05), (0.04, 0.04, 0.24), R.MESSING, bevel=0.01, eltern=h)
+    F.klotz("taschenhenkel", (0, 0, 1.28), (0.31, 0.04, 0.04), R.MESSING, bevel=0.01, eltern=h)
+    return h
+
+
+def _blaeser():
+    """Laubblaeser, Rohr nach -y, Griff im Ursprung."""
+    h = F.leer("laubblaeser")
+    F.klotz("blaesermotor", (0, 0.25, -0.05), (0.26, 0.38, 0.28), (0.96, 0.50, 0.12, 1), bevel=0.10, eltern=h)
+    F.klotz("blaesergriff", (0, 0.20, 0.34), (0.06, 0.26, 0.05), (0.14, 0.14, 0.18, 1), bevel=0.02, eltern=h)
+    for i in range(3):
+        F.klotz("blaeserrohr", (0, -0.35 - 0.42 * i, -0.08), (0.11 + 0.03 * i, 0.23, 0.11 + 0.03 * i), (0.14, 0.14, 0.18, 1), bevel=0.05, eltern=h)
+    return h
+
+
+def _hammer():
+    h = F.leer("hammer")
+    F.klotz("hammerstiel", (0, 0, 0.55), (0.07, 0.07, 0.85), R.HOLZ_HELL, bevel=0.02, eltern=h)
+    F.klotz("hammerkopf", (0, 0, 1.45), (0.62, 0.30, 0.30), (0.42, 0.46, 0.56, 1), bevel=0.07, eltern=h)
+    return h
 
 
 def _wut(g, t, w=1.0):
@@ -117,7 +149,7 @@ def _trudeln(f, w):
     f.wurzel.location += m - f.wurzel.rotation_euler.to_matrix() @ m
 
 
-def _platzt(art):
+def _platzt(art, waffe=None):
     S._leer(S.RAUMLICHT)
     LX, H = -0.55, 4.3
     R.wand_mit_loechern(9, 7.4, 7.0, GELB, [(LX, 0, H, 1.5)])
@@ -147,6 +179,9 @@ def _platzt(art):
     e = _Gegner(art, (1.75, 3.6, 0), -0.95, 1.05 if art == "gans" else 0.9)
     m = P("mom", -2.75, 5.5, 0.9, "schreck")
     staub = KU.staub((LX, 6.4, 1.2), n=12, seed=5)
+    w_ = _blaeser() if waffe == "laubblaeser" else _hammer() if waffe == "hammer" else None
+    wind = [(F.klotz("wind", (0, 0, 0), (0.02, 0.35, 0.02), (1, 1, 1, 1), bevel=0) if i % 3 else
+             F.klotz("blatt", (0, 0, 0), (0.12, 0.09, 0.015), ((0.90, 0.46, 0.14, 1), (0.52, 0.72, 0.22, 1))[i % 2], bevel=0.01), rnd.random(), rnd.uniform(-0.6, 0.6), rnd.uniform(-0.7, 0.7)) for i in range(26 if waffe == "laubblaeser" else 0)]
     KR, ZE = 0.5, 1.25
 
     def posieren(t):
@@ -174,8 +209,33 @@ def _platzt(art):
             o.rotation_euler = (dr * k, 0.6 * dr * k, 0)
         staub(r)
         e.null(t)
+        if waffe == "laubblaeser":
+            beide(g, (-0.05, -0.85, -0.45), (-0.10, -1.0, 0.15), 1)
+            p = (hand(g, 0) + hand(g, 1)) / 2
+            ziel = e.kopfort((0, -0.3, 0))
+            ri = (ziel - p).normalized()
+            w_.location = p
+            w_.rotation_euler = B.Vector((0, -1, 0)).rotation_difference(ri).to_euler()
+            _zeigen(w_, r > -0.04)
+            for o, ph, a_, b_ in wind:
+                k = (t * 2.2 + ph) % 1
+                o.hide_render = o.hide_viewport = t < ZE
+                o.location = p + ri * (1.4 + 3.6 * k) + B.Vector((0.3 * a_ * k, a_ * k, b_ * k * 1.3))
+                o.rotation_euler = w_.rotation_euler if o.name.startswith("wind") else (9 * k + ph, 7 * k, 0)
+        elif waffe == "hammer":
+            schw = 0.5 + 0.5 * B.welle(t, 1.3)
+            beide(g, (0.15, -0.5 - 0.4 * schw, 1.0 - 0.7 * schw), (-0.15, -0.2 - 0.8 * schw, 1.0 - 0.5 * schw), 1)
+            w_.location = (hand(g, 0) + hand(g, 1)) / 2
+            w_.rotation_euler = (1.5 * schw - 0.2, 0, g.wurzel.rotation_euler.z)
+            _zeigen(w_, r > -0.04)
         if e.gans:
             e.f.schauen(-0.95 * an_aus(t, ZE + 0.5, ZE + 1.4))
+        elif art in WER:                       # bleibt ganz gemuetlich stehen
+            b_ = B.weich(t, ZE, ZE + 0.2)
+            e.w.rotation_euler.x -= 0.16 * b_
+            e.w.location.x += 0.02 * B.welle(t, 11) * b_
+            beide(e.f, (0.1, -0.7, -0.6), (-0.6, -0.9, 0.2))
+            e.f.kopf.rotation_euler.y += 0.12 * B.welle(t, 0.8)
         else:
             e.wild(t, B.weich(t, ZE + 0.4, ZE + 0.5))
         ruhe([m], t, 2)
@@ -743,13 +803,75 @@ def _humpelt(art):
     return Szene(*kam(0, -5.2, 3.8, 1.49, 35), posieren, 2.8, dict(steht=1.8))
 
 
-MIT_HELM = ("platzt", "tauziehen", "jagd", "riese", "auge", "reitet", "verschluckt")
+def _schiebt(art):
+    """Gus drueckt mit aller Kraft, die Fuesse rutschen, der Gegner steht wie
+    ein Haus und erzaehlt."""
+    D.tag(seed=58)
+    D.hausreihe(seed=15)
+    e = _Gegner(art, (1.15, 3.2, 0), -0.45, 1.0)
+    g = G.bauen(pos=(-1.15, 3.2, 0), tun="lurking", drehung=1.25)
+    spur = [F.klotz("rutschspur", (-1.9 + 0.12 * i, 3.2 + (-1) ** i * 0.25, 0.02), (0.30, 0.05, 0.01), (0.35, 0.30, 0.28, 1), bevel=0) for i in range(6)]
+
+    def posieren(t):
+        e.null(t)
+        if not e.gans:
+            B.reden(e.f, t, 0.8)
+            B.arm(e.f, 1, (0.4, -0.6, -0.5), (0.2, -0.7, 0.5 + 0.3 * B.welle(t, 1.4)))
+            e.f.kopf.rotation_euler.x += 0.06 * B.welle(t, 0.9)
+        g.zuruecksetzen()
+        B.leben(g, t, 0.3)
+        g.wurzel.location.x += -0.35 + 0.05 * B.welle(t, 6)
+        g.wurzel.rotation_euler.x += 0.62
+        B.gehen(g, t, 3.4, 0.9, 1.0, arme=(False, False))
+        g.wurzel.location.z += 0.05
+        beide(g, (-0.05, -1.0, 0.75 + 0.1 * B.welle(t, 6)))
+        g.kopf.rotation_euler.x -= 0.45
+        B.bruellen(g, t, 0.85)
+        B.glotzen(g, 0.4)
+    return Szene(*kam(0, -5.8, 3.7, 1.49, 35), posieren, 2.6)
 
 
-def gusgegen(aktion="platzt", gegner="gans", helm=True):
+def _flucht(art):
+    """Gus rennt, der Gegner immer direkt dahinter. Bei "zurueck" kommen beide
+    von rechts wieder."""
+    D.tag(seed=59)
+    D.hausreihe(seed=17)
+    g = G.bauen(pos=(0, 3.4, 0), tun="lurking", drehung=0.95)
+    e = _Gegner(art, (0, 3.5, 0), 1.0, 1.0)
+    Z = 1.7
+
+    def posieren(t):
+        g.zuruecksetzen()
+        e.null(t)
+        ri = 1 if t < Z else -1
+        r = t if t < Z else t - Z
+        a = (-4.0 + 5.2 * r) * ri
+        g.wurzel.location.x = a + 1.15 * ri
+        e.w.location.x = a - 1.15 * ri
+        for w in (g.wurzel, e.w):
+            w.rotation_euler.z *= ri
+        B.gehen(g, t, 3.8, 1.25, 1.0, arme=(False, False))
+        g.wurzel.location.z += 0.25 * abs(B.welle(t, 3.8))
+        g.wurzel.rotation_euler.x += 0.18
+        beide(g, (0.7, 0.3, 0.9 + 0.3 * B.welle(t, 5)), (0.3, 0, 1.0))
+        B.bruellen(g, t, 0.9)
+        B.glotzen(g, 0.8)
+        e.laufen(t, 4.2)
+        if not e.gans:
+            e.w.location.z += 0.18 * abs(B.welle(t, 4.2))
+            e.w.rotation_euler.x += 0.14
+            B.arm(e.f, 1, (0.1, -0.9, 0.1), (-0.05, -1.0, 0.35 + 0.15 * B.welle(t, 2)))
+            B.reden(e.f, t, 0.9)
+    return Szene(*kam(0, -7.0, 3.8, 1.49, 35), posieren, 3.4, dict(zurueck=Z))
+
+
+MIT_HELM = ("platzt", "schiebt", "flucht", "tauziehen", "jagd", "riese", "auge", "reitet", "verschluckt")
+
+
+def gusgegen(aktion="platzt", gegner="gans", helm=True, waffe=None):
     if aktion in ("gewinnt", "verliert"):
         return _thron(gegner, "gus" if aktion == "gewinnt" else "gegner")
-    sz = dict(platzt=_platzt, tauziehen=_tauziehen, jagd=_jagd, riese=_riese, reitet=_reitet, verschluckt=_verschluckt,
+    sz = dict(platzt=lambda a: _platzt(a, waffe), schiebt=_schiebt, flucht=_flucht, tauziehen=_tauziehen, jagd=_jagd, riese=_riese, reitet=_reitet, verschluckt=_verschluckt,
               laminiert=_laminiert, auge=_auge, humpelt=_humpelt, vorstellung=lambda a: _vorstellung(),
               helm=lambda a: _vorstellung(True))[aktion](gegner)
     if helm and aktion in MIT_HELM:
