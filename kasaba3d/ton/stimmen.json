@@ -112,5 +112,10 @@
     "stimme": "en-US-ChristopherNeural",
     "tempo": "+4%",
     "tonhoehe": "-10Hz"
+  },
+  "erzaehler_lokal": {
+    "dienst": "aufnahme",
+    "datei": "erzaehler_stimme3",
+    "woher": "Lokale KI auf dem PC, Qwen3-TTS VoiceDesign, Stimme 3_frech, erfunden"
   }
 }

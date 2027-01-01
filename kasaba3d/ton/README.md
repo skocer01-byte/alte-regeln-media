@@ -52,3 +52,10 @@ Länge, Zeitmarken, Lautheit oder Abstand der Musik nicht stimmen.
 ## Klänge
 `klaenge/` enthält alle Effekte als einzelne WAV, erzeugt mit
 `python3 kasaba3d/ton/effekte.py`.
+
+## Erzähler aus der lokalen KI
+
+Eine WAV oder MP3 je Zeile nach `folgen/<folge>/aufnahme/erzaehler_stimme3/`, benannt nach der
+Zeilennummer im Skript (`001.wav` ist Zeile 1, Figurenzeilen fehlen einfach). In `ton.json` der Folge
+`"erzaehler": "erzaehler_lokal"` eintragen. Ohne diesen Eintrag spricht der Erzähler aus `stimmen.json`.
+Mit `--ziel <ordner>` landet das Ergebnis woanders, zum Anhören vor der Freigabe.
