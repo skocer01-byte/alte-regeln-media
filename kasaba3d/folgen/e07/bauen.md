@@ -51,3 +51,8 @@ Jede Einstellung gilt ab dem Satz mit diesen Worten bis zur nächsten.
 - Badewanne mit Gus
 - Jackenkugel
 - Bett, Schrank und Stuhl als Gegner in `gusgegen`
+
+## Meme
+Nur im Bild, der Ton bleibt. Zeile 9, "There is a field there now. It sends postcards.": Einblendung im
+Stil einer Postkarte mit dem Text "I AM ROOM. PREAURE TO MEET YOU". Der Tippfehler in PREAURE ist das
+Meme und bleibt so. Ab "There is a field" bis "This is Gus", etwa 2,4 Sekunden.
