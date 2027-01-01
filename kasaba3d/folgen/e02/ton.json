@@ -2,20 +2,21 @@
   "beats": [
     1,
     2,
-    4,
-    9,
-    13,
-    21,
-    24
+    5,
+    10,
+    14,
+    22,
+    25
   ],
   "pausen_nach": {
-    "4": 0.4,
-    "8": 0.5,
-    "12": 0.4,
-    "18": 0.5,
-    "21": 0.3,
-    "24": 0.6,
-    "26": 0.4
+    "4": 0.3,
+    "5": 0.4,
+    "9": 0.5,
+    "13": 0.4,
+    "19": 0.5,
+    "22": 0.3,
+    "25": 0.6,
+    "27": 0.4
   },
   "musik": {
     "grundton": "F",
@@ -23,37 +24,38 @@
     "thema": 1
   },
   "sprecher": {
-    "6": "goose",
-    "12": "gus",
-    "16": "gus",
-    "19": "gus",
-    "26": "gus"
+    "7": "goose",
+    "13": "gus",
+    "17": "gus",
+    "20": "gus",
+    "27": "gus"
   },
   "musik_stopp": [
-    8
+    9
   ],
   "gefuehl": {
     "1": "ausrasten",
     "2": "laut",
     "3": "schnell",
-    "4": "normal",
-    "5": "ausrasten",
-    "7": "ausrasten",
-    "8": "trocken",
-    "9": "normal",
-    "10": "laut",
-    "11": "ausrasten",
-    "13": "laut",
-    "14": "schnell",
-    "15": "ausrasten",
-    "17": "ausrasten",
-    "18": "geheim",
-    "20": "ausrasten",
-    "21": "geheim",
-    "22": "laut",
-    "23": "normal",
-    "24": "geheim",
-    "25": "trocken",
-    "27": "laut"
+    "4": "trocken",
+    "5": "normal",
+    "6": "ausrasten",
+    "8": "ausrasten",
+    "9": "trocken",
+    "10": "normal",
+    "11": "laut",
+    "12": "ausrasten",
+    "14": "laut",
+    "15": "schnell",
+    "16": "ausrasten",
+    "18": "ausrasten",
+    "19": "geheim",
+    "21": "ausrasten",
+    "22": "geheim",
+    "23": "laut",
+    "24": "normal",
+    "25": "geheim",
+    "26": "trocken",
+    "28": "laut"
   }
 }
