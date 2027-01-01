@@ -59,3 +59,6 @@ Eine WAV oder MP3 je Zeile nach `folgen/<folge>/aufnahme/erzaehler_stimme3/`, be
 Zeilennummer im Skript (`001.wav` ist Zeile 1, Figurenzeilen fehlen einfach). In `ton.json` der Folge
 `"erzaehler": "erzaehler_lokal"` eintragen. Ohne diesen Eintrag spricht der Erzähler aus `stimmen.json`.
 Mit `--ziel <ordner>` landet das Ergebnis woanders, zum Anhören vor der Freigabe.
+
+Einzelne Zeilen anders klingen lassen: in `ton.json` unter `"filter"` die Zeilennummer und einen
+ffmpeg Filter eintragen, zum Beispiel `"20": "lowpass=f=900"` für dumpf.

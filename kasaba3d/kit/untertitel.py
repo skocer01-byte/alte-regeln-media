@@ -18,6 +18,8 @@ Style: wort,Montserrat Black,92,&H00FFFFFF,&H00FFFFFF,&H00101010,&H80000000,0,0,
 Style: regel,Montserrat Black,70,&H00FFFFFF,&H00FFFFFF,&H00101010,&H80000000,0,0,0,0,100,100,0,0,1,8,3,8,110,110,250,1
 Style: frage,Montserrat Black,88,&H0030D8FF,&H00FFFFFF,&H00101010,&H80000000,0,0,0,0,100,100,0,0,1,9,3,8,100,100,300,1
 Style: klein,Montserrat Black,44,&H00FFFFFF,&H00FFFFFF,&H00101010,&H80000000,0,0,0,0,100,100,0,0,1,5,2,8,100,100,560,1
+Style: name,Montserrat Black,330,&H002A8CFF,&H00FFFFFF,&H00101010,&H80000000,0,0,0,0,100,100,0,0,1,18,8,5,40,40,0,1
+Style: blitz,Montserrat Black,40,&H00FFFFFF,&H00FFFFFF,&H00FFFFFF,&H00FFFFFF,0,0,0,0,100,100,0,0,1,0,0,7,0,0,0,1
 
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
@@ -49,6 +51,23 @@ def karten(woerter, je=2, zeichen=11):
         yield karte
 
 
+def namenskarte(e):
+    """Standbild mit Name: weisser Blitz, Farbband, der Name knallt schraeg
+    hinein. Zweite Zeile im Text ist der kleine Zusatz darunter."""
+    ab, bis = _zeit(e["ab"]), _zeit(e["bis"])
+    name, _, zusatz = e["text"].partition("\n")
+    flaeche = "{\\p1}m 0 0 l 1080 0 1080 1920 0 1920{\\p0}"
+    band = "{\\p1}m -60 0 l 1140 -90 1140 300 -60 390{\\p0}"
+    z = ["Dialogue: 2,%s,%s,blitz,,0,0,0,,{\\pos(0,0)\\fad(0,200)}%s\n" % (ab, _zeit(e["ab"] + 0.24), flaeche),
+         "Dialogue: 0,%s,%s,blitz,,0,0,0,,{\\move(-1200,215,0,215,0,110)\\c&H30D8FF&\\bord10\\3c&H101010&}%s\n" % (ab, bis, band),
+         "Dialogue: 0,%s,%s,name,,0,0,0,,{\\pos(540,%d)\\frz4\\fscx260\\fscy260\\t(60,170,\\fscx92\\fscy92)\\t(170,250,\\fscx100\\fscy100)}%s\n"
+         % (ab, bis, 345 if zusatz else 365, name)]
+    if zusatz:
+        z.append("Dialogue: 0,%s,%s,klein,,0,0,0,,{\\an5\\pos(540,520)\\frz4\\fs62\\bord8\\fad(120,0)}%s\n"
+                 % (_zeit(e["ab"] + 0.3), bis, zusatz))
+    return z
+
+
 def schreiben(pfad, woerter, dauer, einblendungen=()):
     z = [KOPF]
     alle = list(karten(woerter))
@@ -77,6 +96,9 @@ def schreiben(pfad, woerter, dauer, einblendungen=()):
             z.append("Dialogue: 1,%s,%s,wort,,0,0,0,,{\\pos(540,%d)\\fs%d\\frz%s\\c%s}%s\n"
                      % (_zeit(ab), _zeit(bis), HOEHE, gr, schief, grund, " ".join(teile)))
     for e in einblendungen:
+        if e.get("stil") == "name":
+            z += namenskarte(e)
+            continue
         z.append("Dialogue: 0,%s,%s,%s,,0,0,0,,{\\fad(%d,150)}%s\n"
                  % (_zeit(e["ab"]), _zeit(e["bis"]), e.get("stil", "regel"),
                     0 if e["ab"] < 0.2 else 150, e["text"].replace("\n", "\\N")))
