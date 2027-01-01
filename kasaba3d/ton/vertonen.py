@@ -203,7 +203,7 @@ def main():
     abstand = lautheit(stereo[maske])[0] - lautheit(musik[maske])[0]
     alle = zeiten["woerter"]
     pruefung = {
-        f"Dauer {dauer:.1f} s, ueber 60": dauer > 60,
+        f"Dauer {dauer:.1f} s, erlaubt 60.5 bis 65, Ziel 62 bis 64": 60.5 <= dauer <= 65,
         f"{len(alle)} Zeitmarken fuer {woerter} Woerter": len(alle) == woerter,
         "Zeitmarken laufen vorwaerts": all(a["start"] <= b["start"] and a["ende"] >= a["start"]
                                            for a, b in zip(alle, alle[1:] + alle[-1:])),
