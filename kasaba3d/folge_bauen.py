@@ -166,7 +166,9 @@ def benutzt(ordner):
             baum = ast.parse(f.read())
         for k in ast.walk(baum):
             namen = [a.name for a in k.names] if isinstance(k, ast.Import) else \
-                [k.module or ""] if isinstance(k, ast.ImportFrom) else []
+                [k.module or ""] if isinstance(k, ast.ImportFrom) else \
+                [k.args[0].value] if (isinstance(k, ast.Call) and getattr(k.func, "id", "") == "__import__"
+                                      and k.args and isinstance(k.args[0], ast.Constant)) else []
             offen += [os.path.join(KIT, n.split(".")[0] + ".py") for n in namen]
     return sorted(fertig, key=os.path.basename)
 
