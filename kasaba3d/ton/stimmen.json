@@ -98,6 +98,21 @@
     "woher": "ElevenLabs, eleven_v4, Selims Stimme Aivoice, pausiert seit 1.1.2027",
     "voice_id": "zLaJWcmJCcG1LgHsUkbl"
   },
+  "salesman": {
+    "stimme": "en-AU-WilliamMultilingualNeural",
+    "tempo": "+14%",
+    "tonhoehe": "+4Hz"
+  },
+  "linda": {
+    "stimme": "en-US-JennyNeural",
+    "tempo": "-12%",
+    "tonhoehe": "-10Hz"
+  },
+  "mayor": {
+    "stimme": "en-US-ChristopherNeural",
+    "tempo": "+4%",
+    "tonhoehe": "-10Hz"
+  },
   "erzaehler_lokal": {
     "dienst": "aufnahme",
     "datei": "erzaehler_stimme3",
