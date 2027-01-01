@@ -5,5 +5,9 @@ from szenen import *          # noqa: F401,F403
 import szenen
 import schlimmer as SL
 
+from gusgegen import gusgegen
+from guslinda import linda14
+
 SETS = dict(szenen.SETS, schule=SL.schule, strasse=SL.strasse14, wetter=SL.wetter, badewanne=SL.badewanne, kueche=SL.kueche14, montag=SL.montag,
-            kevin=SL.kevin14, buero=SL.buero, formular=SL.formular)
+            kevin=SL.kevin14, buero=SL.buero, formular=SL.formular,
+            gusgegen=gusgegen, linda14=linda14)

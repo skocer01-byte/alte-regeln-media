@@ -5,4 +5,8 @@ from szenen import *          # noqa: F401,F403
 import szenen
 import anrufe
 
-SETS = dict(szenen.SETS, zimmer=anrufe.zimmer12, kueche=anrufe.kueche12, papas=anrufe.papas, strasse=anrufe.strasse12)
+from gusgegen import gusgegen
+from gusanruf import gus12
+
+SETS = dict(szenen.SETS, zimmer=anrufe.zimmer12, kueche=anrufe.kueche12, papas=anrufe.papas, strasse=anrufe.strasse12,
+            gusgegen=gusgegen, gus12=gus12)
