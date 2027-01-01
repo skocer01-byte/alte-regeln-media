@@ -97,5 +97,10 @@
     "datei": "erzaehler",
     "woher": "ElevenLabs, eleven_v4, Selims Stimme Aivoice, pausiert seit 1.1.2027",
     "voice_id": "zLaJWcmJCcG1LgHsUkbl"
+  },
+  "erzaehler_lokal": {
+    "dienst": "aufnahme",
+    "datei": "erzaehler_stimme3",
+    "woher": "Lokale KI auf dem PC, Qwen3-TTS VoiceDesign, Stimme 3_frech, erfunden"
   }
 }

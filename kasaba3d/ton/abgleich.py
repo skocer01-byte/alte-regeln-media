@@ -9,7 +9,7 @@ import re, subprocess
 LAUTE = {"a": "AE", "b": "B", "c": "K", "d": "D", "e": "EH", "f": "F", "g": "G", "h": "HH", "i": "IH", "j": "JH",
          "k": "K", "l": "L", "m": "M", "n": "N", "o": "OW", "p": "P", "q": "K", "r": "R", "s": "S", "t": "T",
          "u": "AH", "v": "V", "w": "W", "x": "K S", "y": "IY", "z": "Z"}
-EIGENE = {"wifi": "W AY F AY"}
+EIGENE = {"wifi": "W AY F AY", "jaxxton": "JH AE K S T AH N"}
 
 
 def marken(pfad, text):
