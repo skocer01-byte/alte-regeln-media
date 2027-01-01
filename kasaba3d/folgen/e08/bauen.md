@@ -49,3 +49,6 @@ Jede Einstellung gilt ab dem Satz mit diesen Worten bis zur nächsten.
 - Mondboden: graue Fläche, schwarzer Himmel, Erde
 - kleiner Eiffelturm als Kulisse
 - Haus ohne Türen
+
+## Meme
+Zeile 20, "The salesman's lip started shaking. High cortisol!" Dazu: kleiner Zeiger mit CORTISOL schlägt über dem Vertreter in den roten Bereich.

@@ -49,3 +49,6 @@ Jede Einstellung gilt ab dem Satz mit diesen Worten bis zur nächsten.
 - Schwester mit Zylinder als Gegnerin in `gusgegen`
 - Mondboden aus Folge 8, Mond als Kugel
 - Anzeigetafel und Brokkoli sind schon gebaut
+
+## Meme
+Zeile 3, "Our chess champion hates chess." Dazu: Kind vor dem Schachbrett, Schild: I HATE CHESS. Bei Mog battle stehen Gus und die Schwester kurz Nase an Nase, Kinn vor.

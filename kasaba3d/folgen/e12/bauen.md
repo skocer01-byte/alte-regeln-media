@@ -45,3 +45,6 @@ Jede Einstellung gilt ab dem Satz mit diesen Worten bis zur nächsten.
 - Gus als sein eigener Gegner in `gusgegen`, kopierbar bis neunzig
 - Telefonzelle zum Tragen
 - Tellerturm
+
+## Meme
+Zeile 4, "Accept, decline, or sicnorp? But my dad pressed sicnorp!" Dazu: Handy mit drei Knöpfen: grün, rot, lila mit SICNORP.
