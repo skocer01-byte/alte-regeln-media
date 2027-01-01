@@ -63,5 +63,8 @@
       12,
       18
     ]
-  ]
+  ],
+  "pause_zeile": 0.11,
+  "pause_beat": 0.27,
+  "ausklang": 1.4
 }
