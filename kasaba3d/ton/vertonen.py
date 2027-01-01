@@ -10,6 +10,7 @@ mix.mp3, stimme.mp3, musik.mp3, effekte.mp3, zeiten.json, untertitel.srt.
     --ersatz           Aufnahmen durch die kostenlose Ersatzstimme ersetzen.
     --hoerprobe <datei.mp3>
                        Kurzes Stueck aus ton/hoerprobe/.
+    --ziel <ordner>    Ergebnis woanders ablegen, zum Anhoeren vor der Freigabe.
     --probe <ordner>   Attrappenstimme (espeak-ng, geschaetzte Zeiten), nur um den
                        Ablauf ohne Netz zu testen. Schreibt nie in den Folgenordner.
 """
@@ -122,6 +123,7 @@ def main():
     ap.add_argument("--text", metavar="FIGUR")
     ap.add_argument("--ersatz", action="store_true")
     ap.add_argument("--probe", metavar="ORDNER")
+    ap.add_argument("--ziel", metavar="ORDNER")
     arg = ap.parse_args()
     if bool(arg.folge) == bool(arg.hoerprobe):
         ap.error("entweder eine Folge oder --hoerprobe angeben")
@@ -131,6 +133,8 @@ def main():
     if os.path.exists(p := os.path.join(ordner, "ton.json")):
         cfg.update(json.load(open(p, encoding="utf8")))
     stimmen = json.load(open(os.path.join(HIER, "stimmen.json"), encoding="utf8"))
+    if cfg.get("erzaehler"):        # andere Erzaehlerstimme nur fuer diese Folge, der Name bleibt gleich
+        stimmen["erzaehler"] = stimmen[cfg["erzaehler"]]
     sprecher = [cfg.get("sprecher", {}).get(str(i + 1), "erzaehler") for i in range(len(zeilen))]
     if arg.text:
         print("\n".join(z for z, wer in zip(zeilen, sprecher) if wer == arg.text))
@@ -183,7 +187,7 @@ def main():
               f"{woerter / dauer * 60:.0f} Woerter pro Minute, {_messen(['-i', arg.hoerprobe])}")
         return
 
-    ziel = arg.probe or os.path.join(ordner, "ton")
+    ziel = arg.probe or arg.ziel or os.path.join(ordner, "ton")
     os.makedirs(ziel, exist_ok=True)
     for name, x in (("mix", mix), ("stimme", np.clip(stereo, -1, 1)), ("musik", musik),
                     ("effekte", np.clip(effekte, -1, 1))):

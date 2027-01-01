@@ -139,6 +139,15 @@ def vorab(zeilen, beat_von, sprecher, stimmen, ordner, ersatz=False, gefuehl=Non
             continue
         import abgleich
         nummern = [i for i, s in enumerate(sprecher) if s == name]
+        einzeln = os.path.join(ordner, "aufnahme", stimmen[name].get("datei", name))
+        if os.path.isdir(einzeln):          # je Zeile eine Datei, 001 ist die erste Zeile im Skript
+            for i in nummern:
+                treffer = [p for e in ("wav", "mp3") if os.path.exists(p := os.path.join(einzeln, f"{i + 1:03}.{e}"))]
+                if not treffer:
+                    raise SystemExit(f"In {einzeln} fehlt die Aufnahme fuer Zeile {i + 1}: {zeilen[i]}")
+                roh = dekodieren(open(treffer[0], "rb").read())
+                fertig[i] = _teilen(roh, abgleich.marken(treffer[0], zeilen[i]), [zeilen[i]])[0]
+            continue
         texte = [zeilen[i] for i in nummern]
         pfad = os.path.join(ordner, "aufnahme", stimmen[name].get("datei", name) + ".mp3")
         if not os.path.exists(pfad):
