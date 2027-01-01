@@ -1,6 +1,6 @@
 # Folgen im Überblick
 
-Folge 1 ist seit 1.1.2027 online und bleibt. Folge 2 bis 15 sind danach neu
+Folge 1 ist seit 1.1.2027 online und bleibt. Folge 2 bis 16 sind danach neu
 geschrieben worden, Aufbau siehe STRUKTUR.md. Jede Folge steht für sich, die
 Reihenfolge ist frei.
 
@@ -20,6 +20,7 @@ Reihenfolge ist frei.
 | 13 | wink nie dem Falschen zurück | eine Wolke und ein Tornado | gewonnen, dann winkt er selbst falsch |
 | 14 | sag nie, es könnte schlimmer sein | neun Wale und Linda | gewonnen, dann sagt er selbst den Satz |
 | 15 | glaub nichts aus dem Internet | die Gans hinter dem Internet | reingefallen, das Boot ist vier Zentimeter lang |
+| 16 | freitags muss jeder Pommes essen | eine Fritteuse auf Hühnerbeinen | gewonnen, er ist jetzt goldbraun |
 
 ## Sprecher
 Stehen je Folge in `ton.json` unter `sprecher`, Zeilennummern ab 1. Ohne
