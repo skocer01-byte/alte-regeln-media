@@ -5,5 +5,9 @@ from szenen import *          # noqa: F401,F403
 import szenen
 import internet as I, wahl
 
+from gusgegen import gusgegen
+from gusnetz import netz15
+
 SETS = dict(szenen.SETS, strasse=I.strasse15, fenster=wahl.strasse9, zimmer=I.zimmer15, kapelle=I.kapelle15, babyzimmer=I.babyzimmer15,
-            rathaus=I.rathaus15, gusfenster=I.gusfenster15, teich=I.teich)
+            rathaus=I.rathaus15, gusfenster=I.gusfenster15, teich=I.teich,
+            gusgegen=gusgegen, netz15=netz15)
