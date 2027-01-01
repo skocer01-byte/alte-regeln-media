@@ -69,3 +69,6 @@ In `ton.json` unter `"metal"` die Zeilen von und bis eintragen, zum Beispiel `"m
 Dort spielt statt der Kapelle ein eigenes Metalstück aus `metal.py`, es setzt hart ein und endet hart.
 Tempo bei Bedarf unter `"musik"` mit `"metal_tempo"` (sonst 184). Ein `musik_stopp` direkt danach
 macht die nächste Zeile trocken. An Länge und Zeitmarken ändert der Metal nichts.
+
+Soll die Pause nach einer Zeile ganz ohne Ton sein, damit beim Hochladen Musik aus der App dazukommen
+kann: `"still_nach": [14]`. Start und Ende der Lücke stehen danach in `zeiten.json` unter `ohne_ton`.
