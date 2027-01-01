@@ -1,18 +1,5 @@
 # Gus in Folge 9
 
-## Sein Strang
-Gus ist Schiedsrichter beim ewigen 0 zu 0 und nimmt das sehr ernst.
-Die Erzählstimme erwähnt ihn nie. Er brüllt höchstens eine Zeile.
+Gus will die kleine Bürgermeisterin in irgendetwas schlagen und verliert alles. Gewonnen hat am Ende eine Gans. Ergebnis: verloren, und er fordert seitdem Revanche.
 
-## Seine Auftritte
-| Ab | Wo | Was er tut |
-|---|---|---|
-| "Every soccer game" | `feld`, Rand | pfeift einen Ball weg, der fast ins Tor rollt |
-| "Her second law" | Haltestelle, hinten | salutiert dem Brokkoli |
-| "I want a recount" | `streit` | prügelt sich mit der Anzeigetafel |
-
-## Sein Eingriff in die Haupthandlung
-Seine Trillerpfeife fällt in den Flur des Rathauses. Die Gans hört den Pfiff und biegt deshalb dort ab.
-
-## Was NICHT passiert
-Gus wird nicht Bürgermeister, und er schickt die Gans nicht hinein.
+Vor der Zeile "This is Gus." ist er nicht zu sehen. Danach gehört ihm die Folge.

@@ -1,59 +1,49 @@
 # Folge 15: Never Believe The Internet
 
-Ton: todernst erzählter Unsinn, schnelle Schnitte, große Gesichter. Kein Grusel.
+Fassung vom 1.1.2027: höchstens 65 Sekunden, erst das Problem, in der Mitte stellt der Erzähler Gus vor, dann geht Gus es selbst an. Die Folge steht für sich.
 Wer spricht, steht in `ton.json` unter `sprecher`, Zeilen ab 1 gezählt.
 
 ## Beats
 | Beat | Zeilen |
 |---|---|
-| 1 Regel | 1 |
-| 2 Alltag | 2 bis 6 |
-| 3 jemand bricht sie | 7 bis 10 |
-| 4 Preis | 11 bis 16 |
-| 5 Geheimnis | 17 bis 21 |
-| 6 Schlupfloch | 22 bis 26 |
-| 7 Haken und Frage | 27 bis 31 |
+| 1 das verrückte Problem | 1 |
+| 2 Alltag damit | 2 bis 3 |
+| 3 jemand löst es aus | 4 bis 6 |
+| 4 Gus tritt auf | 7 bis 10 |
+| 5 Gus geht es selbst an | 11 bis 15 |
+| 6 Wendung | 16 bis 20 |
+| 7 Ergebnis und Frage | 21 bis 24 |
 
 ## Einstellungen
 Jede Einstellung gilt ab dem Satz mit diesen Worten bis zur nächsten.
 
 | Ab | Szene | Bild |
 |---|---|---|
-| "My neighbor Gus" | `gasse`, hell | Gus im Holzfass, schaut glücklich in den Himmel |
-| "Here, you never believe" | `zimmer` | alle starren misstrauisch auf ein Handy |
-| "Whatever anybody" | `gasse`, hell | alle brüllen gleichzeitig aus den Fenstern |
-| "At weddings" | `kapelle` | Pfarrer mit Lupe, Braut nickt |
-| "My baby cousin" | `babyzimmer` | zwei Zeugen mit Klemmbrett am Bettchen |
-| "And nobody knows" | `rathaus` | Gans hinter dem Laptop, klappt ihn schnell zu |
-| "Then my grandma" | `zimmer` | Oma mit Handy, blaues Licht im Gesicht |
-| "Ooh! I have won" | `zimmer` | Konfetti auf dem Bildschirm, Oma jubelt |
-| "And she shared" | `zimmer` | Omas Finger langsam auf den Knopf |
-| "A free boat" | `gusfenster` | Gus riesig nah, Augen leuchten, Musik weg |
-| "It said, just" | Briefkasten in `gasse` | Hose verschwindet im Schlitz, Gus schon im Fass |
-| "Then it said, one more" | Briefkasten in `gasse` | Tür, Sofa und Schuh werden hineingestopft |
-| "Then it said, this one" | `gusfenster` | Werbung mit doppeltem Schnauzer |
-| "It was mayonnaise" | `gusfenster` | Gus mit weißem Schnauzer, sehr ernst |
-| "He was standing" | `gasse`, hell | weit weg, Gus allein im Fass, Grille |
-| "I gave it" | `gasse`, hell | Kevin lehnt daneben, Daumen hoch |
-| "Here is what" | `stadt` | kurz ernst |
-| "The whole internet" | `rathaus` | Gans vor einer Wand aus Bildschirmen |
-| "She has eleven" | `rathaus` | zwei Bildschirme, auf beiden schimpft die Gans |
-| "Doctors hate me" | `rathaus` | Gans nah, schaut in die Kamera |
-| "The prince who" | `rathaus` | Gans mit Krone, dann in Gus' Hose |
-| "But there is" | `gasse`, hell | alle holen Luft |
-| "The goose can't" | `feld` | Gans am Teich, tippt |
-| "So the whole town" | `rathaus` | alle brüllen, Tür und Sofa fliegen zurück |
-| "Except the pants" | `gasse`, hell | Gans stolziert in der Hose vorbei, Zeitlupe |
-| "And then, the boat" | `gasse`, hell | riesiger Schatten eines Schiffs, Gus breitet die Arme aus |
-| "It was four" | `gasse`, hell | Kamera fährt zurück, Boot auf Gus' Fingerspitze |
-| "One star!" | `streit` | Keilerei mit dem winzigen Boot, das Boot gewinnt |
-| "And everybody ducked" | `gasse`, hell | alle werfen sich hin |
-| "What is the dumbest" | `zimmer` | Handy mit Werbung FREE BOAT direkt vor der Kamera |
+| "My grandma clicked" | `zimmer` | Dach hebt ab, Oma winkt ihm fröhlich nach |
+| "Here, you never" | `zimmer` | alle starren misstrauisch auf ein Handy |
+| "At weddings" | `kapelle` | Pfarrer mit Lupe |
+| "But my grandma got" | `zimmer` | blaues Licht in Omas Gesicht |
+| "Ooh! I won" | `zimmer` | Konfetti auf dem Bildschirm, Musik weg |
+| "She sent the" | `strasse` | Auto und Dach verschwinden im Briefkasten |
+| "This is Gus" | `gusgegen`, vorstellung | kracht vor Comicstrahlen ins Bild, sein Name fällt herunter |
+| "Gus does not" | `gusgegen`, helm | setzt ganz langsam den Helm auf |
+| "He came through" | `gusgegen`, platzt | setzt sich mit Helm an den Rechner |
+| "Nobody fools" | `gusfenster` | Gus nah, sehr sicher |
+| "Then he saw" | `gusfenster` | Werbung spiegelt sich in seinen Augen |
+| "He sent his" | Briefkasten | Hose, Tür und Sofa hinein, Gus schon im Fass |
+| "Then it said" | `gusfenster` | Werbung mit doppeltem Schnauzer |
+| "It was may" | `gusfenster` | Gus mit weißem Schnauzer, sehr ernst |
+| "He stood" | `strasse` | weit weg, Gus allein im Fass |
+| "Then he got mad" | Tunnel | Gus im Fass rennt am Kabel entlang |
+| "Doctors hate" | Bildschirmwand | Gans dreht sich auf dem Stuhl um |
+| "It was a goose" | Bildschirmwand | Gans in Gus' Hose |
+| "She had no" | Bildschirmwand, dann `strasse` | Dach, Auto und Tür fliegen zurück |
+| "And then, the" | `strasse` | riesiger Schatten eines Schiffs |
+| "It was four" | `strasse` | Boot auf Gus' Fingerspitze |
+| "One star" | `streit`, Gegner boot | Keilerei mit dem winzigen Boot, das Boot gewinnt |
+| "What is the dumbest" | `zimmer` | Handy mit Werbung FREE BOAT |
 
 ## Neu zu bauen
-- Holzfass mit Trägern für Gus
-- Briefkasten mit zu großem Schlitz
-- Spielzeugboot, einmal groß als Schatten
-- Wand aus Bildschirmen mit Gans, Laptop
-- Hose für die Gans
-- weißer Schnauzer
+- Hausdach, das abhebt
+- Tunnel: dunkler Gang mit Kabel
+- Fass, Briefkasten, Boot und Bildschirmwand sind schon gebaut
