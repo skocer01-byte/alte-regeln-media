@@ -7,7 +7,8 @@ import schlimmer as SL
 
 from gusgegen import gusgegen
 from guslinda import linda14
+from ohnegus import ohne_gus
 
-SETS = dict(szenen.SETS, schule=SL.schule, strasse=SL.strasse14, wetter=SL.wetter, badewanne=SL.badewanne, kueche=SL.kueche14, montag=SL.montag,
+SETS = dict(szenen.SETS, schule=ohne_gus(SL, SL.schule), strasse=ohne_gus(SL, SL.strasse14), wetter=SL.wetter, badewanne=SL.badewanne, kueche=SL.kueche14, montag=SL.montag,
             kevin=SL.kevin14, buero=SL.buero, formular=SL.formular,
             gusgegen=gusgegen, linda14=linda14)

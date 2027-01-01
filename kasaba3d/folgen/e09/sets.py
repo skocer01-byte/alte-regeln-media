@@ -10,7 +10,9 @@ import wahl
 from gusgegen import gusgegen
 from klasse import klassenzimmer
 from gusschwester import schwester9
+from ohnegus import ohne_gus
 
-SETS = dict(szenen.SETS, stadttag=stadttag, stubentuer=stubentuer, sieg=wahl.sieg, feld=wahl.wiese, klub=wahl.klub,
-            strasse=wahl.strasse9, rathaus=wahl.amt, haltestelle=wahl.haltestelle9, kueche=wahl.kueche9,
+
+SETS = dict(szenen.SETS, stadttag=stadttag, stubentuer=stubentuer, sieg=wahl.sieg, feld=ohne_gus(wahl, wahl.wiese), klub=wahl.klub,
+            strasse=wahl.strasse9, rathaus=wahl.amt, haltestelle=ohne_gus(wahl, wahl.haltestelle9), kueche=wahl.kueche9,
             gusgegen=gusgegen, klassenzimmer=klassenzimmer, schwester9=schwester9)

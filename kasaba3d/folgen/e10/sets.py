@@ -8,22 +8,7 @@ import geburtstag as GB
 from gusgegen import gusgegen
 from gustorte import torte10
 
+from ohnegus import ohne_gus
 
-def _ohne_gus(modul, f, wer):
-    """Gus kommt erst nach seiner Vorstellung ins Bild, hier steht jemand anders."""
-    import types
-    from regie import P
-
-    def szene(*a, **k):
-        echt = modul.G
-        modul.G = types.SimpleNamespace(bauen=lambda pos=(0, 0, 0), tun=None, drehung=0.0, **kw: P(wer, pos[0], pos[1], drehung or 0.0, "schreck", z=pos[2]))
-        try:
-            return f(*a, **k)
-        finally:
-            modul.G = echt
-    szene.__doc__ = f.__doc__
-    return szene
-
-
-SETS = dict(szenen.SETS, kueche=_ohne_gus(GB, GB.kueche10, "nachbar"), kapelle=GB.kapelle10, klasse=GB.klasse10, uhrmann=GB.uhrmann, flur=GB.flur10,
+SETS = dict(szenen.SETS, kueche=ohne_gus(GB, GB.kueche10, "nachbar"), kapelle=GB.kapelle10, klasse=GB.klasse10, uhrmann=GB.uhrmann, flur=GB.flur10,
             gusgegen=gusgegen, torte10=torte10)

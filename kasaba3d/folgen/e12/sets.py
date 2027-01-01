@@ -7,6 +7,7 @@ import anrufe
 
 from gusgegen import gusgegen
 from gusanruf import gus12
+from ohnegus import ohne_gus
 
-SETS = dict(szenen.SETS, zimmer=anrufe.zimmer12, kueche=anrufe.kueche12, papas=anrufe.papas, strasse=anrufe.strasse12,
+SETS = dict(szenen.SETS, zimmer=anrufe.zimmer12, kueche=ohne_gus(anrufe, anrufe.kueche12), papas=ohne_gus(anrufe, anrufe.papas), strasse=anrufe.strasse12,
             gusgegen=gusgegen, gus12=gus12)
