@@ -1,24 +1,22 @@
 {
+  "erzaehler": "erzaehler_lokal",
   "beats": [
     1,
     2,
-    6,
+    4,
     9,
-    17,
-    21,
-    27
+    13,
+    18,
+    22
   ],
   "pausen_nach": {
-    "4": 0.4,
-    "8": 0.5,
-    "13": 0.6,
-    "14": 0.4,
-    "16": 0.5,
-    "20": 0.6,
-    "25": 0.5,
-    "26": 0.5,
-    "27": 0.4,
-    "29": 0.5
+    "3": 0.3,
+    "5": 0.3,
+    "7": 0.4,
+    "18": 0.3,
+    "19": 0.4,
+    "23": 0.4,
+    "24": 0.3
   },
   "musik": {
     "grundton": "E",
@@ -26,40 +24,35 @@
     "thema": 1
   },
   "sprecher": {
-    "8": "dad",
-    "10": "salesman",
-    "14": "salesman",
-    "16": "kevin",
-    "24": "dad",
-    "25": "salesman",
-    "27": "gus"
+    "5": "salesman",
+    "7": "salesman",
+    "12": "gus",
+    "16": "salesman",
+    "19": "gus",
+    "24": "gus"
   },
   "musik_stopp": [
-    14
+    7
   ],
   "gefuehl": {
     "1": "ausrasten",
     "2": "laut",
-    "3": "schnell",
-    "4": "trocken",
-    "5": "normal",
-    "6": "geheim",
-    "7": "laut",
-    "9": "laut",
+    "3": "trocken",
+    "4": "normal",
+    "6": "normal",
+    "8": "ausrasten",
+    "9": "normal",
+    "10": "laut",
     "11": "ausrasten",
-    "12": "normal",
-    "13": "geheim",
+    "13": "laut",
+    "14": "schnell",
     "15": "ausrasten",
-    "17": "geheim",
-    "18": "normal",
-    "19": "laut",
-    "20": "trocken",
+    "17": "ausrasten",
+    "18": "geheim",
+    "20": "normal",
     "21": "laut",
-    "22": "schnell",
-    "23": "laut",
-    "26": "normal",
-    "28": "laut",
-    "29": "ausrasten",
-    "30": "normal"
+    "22": "laut",
+    "23": "trocken",
+    "25": "laut"
   }
 }

@@ -1,27 +1,22 @@
 {
+  "erzaehler": "erzaehler_lokal",
   "beats": [
     1,
     2,
+    4,
     7,
     11,
-    17,
-    22,
-    27
+    16,
+    21
   ],
   "pausen_nach": {
     "5": 0.4,
-    "9": 0.5,
-    "10": 0.7,
-    "14": 0.5,
-    "16": 0.5,
-    "20": 0.4,
-    "21": 0.6,
-    "23": 0.4,
-    "26": 0.5,
-    "27": 0.7,
-    "28": 0.4,
-    "29": 0.5,
-    "30": 0.5
+    "10": 0.3,
+    "11": 0.4,
+    "14": 0.3,
+    "17": 0.3,
+    "22": 0.4,
+    "23": 0.3
   },
   "musik": {
     "grundton": "D",
@@ -29,41 +24,34 @@
     "thema": 1
   },
   "sprecher": {
-    "8": "grandma",
+    "5": "grandma",
     "10": "gus",
-    "16": "kevin",
-    "20": "goose",
-    "29": "gus"
+    "17": "goose",
+    "19": "gus",
+    "23": "gus"
   },
   "musik_stopp": [
-    10
+    5
   ],
   "gefuehl": {
     "1": "ausrasten",
     "2": "laut",
-    "3": "normal",
-    "4": "schnell",
-    "5": "trocken",
-    "6": "normal",
-    "7": "laut",
-    "9": "geheim",
-    "11": "normal",
-    "12": "schnell",
+    "3": "schnell",
+    "4": "normal",
+    "6": "ausrasten",
+    "7": "normal",
+    "8": "laut",
+    "9": "ausrasten",
+    "11": "geheim",
+    "12": "ausrasten",
     "13": "laut",
     "14": "trocken",
     "15": "ausrasten",
-    "17": "geheim",
-    "18": "laut",
-    "19": "ausrasten",
-    "21": "trocken",
-    "22": "laut",
-    "23": "normal",
-    "24": "schnell",
-    "25": "ausrasten",
-    "26": "normal",
-    "27": "geheim",
-    "28": "trocken",
-    "30": "geheim",
-    "31": "laut"
+    "16": "laut",
+    "18": "ausrasten",
+    "20": "laut",
+    "21": "normal",
+    "22": "trocken",
+    "24": "laut"
   }
 }
