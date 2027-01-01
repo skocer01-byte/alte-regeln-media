@@ -122,6 +122,7 @@
     "dienst": "aufnahme",
     "datei": "erzaehler_stimme3",
     "woher": "Lokale KI auf dem PC, Qwen3-TTS VoiceDesign, Stimme 3_frech, erfunden",
+    "ersatz": {"stimme": "en-US-AndrewMultilingualNeural", "tempo": "+18%", "tonhoehe": "+24Hz"},
     "gefuehl": {
       "normal": {},
       "laut": {"laut": 1},
