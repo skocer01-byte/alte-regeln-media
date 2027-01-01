@@ -7,4 +7,8 @@ from draussen import strasse, stadttag
 from uhren import uhrenladen
 from besprechung import besprechung
 
-SETS = dict(szenen.SETS, strasse=strasse, stadttag=stadttag, uhrenladen=uhrenladen, besprechung=besprechung)
+from gusgegen import gusgegen
+from gusmonday import strasse4, monday4
+
+SETS = dict(szenen.SETS, strasse=strasse, stadttag=stadttag, uhrenladen=uhrenladen, besprechung=besprechung,
+            gusgegen=gusgegen, strasse4=strasse4, monday4=monday4)
