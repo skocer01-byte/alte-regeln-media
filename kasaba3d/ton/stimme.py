@@ -65,12 +65,13 @@ async def _holen(text, cfg):
     return audio, marken
 
 
-def _gruppen(zeilen, beat_von, sprecher):
+def _gruppen(zeilen, beat_von, sprecher, gefuehl):
     """Aufeinanderfolgende Zeilen eines Beats und einer Figur gehoeren in einen
     Atemzug, dann stimmt die Satzmelodie."""
     gruppen = []
     for i in range(len(zeilen)):
-        if gruppen and i and sprecher[i] == sprecher[i - 1] and beat_von[i] == beat_von[i - 1]:
+        if gruppen and i and sprecher[i] == sprecher[i - 1] and beat_von[i] == beat_von[i - 1] \
+                and gefuehl[i] == gefuehl[i - 1]:
             gruppen[-1].append(i)
         else:
             gruppen.append([i])
@@ -118,10 +119,18 @@ def _klang(ton, figur):
     return ton * 10 ** ((-20 + figur.get("laut", 0)) / 20) / np.sqrt(np.mean(ton[laut] ** 2))
 
 
-def vorab(zeilen, beat_von, sprecher, stimmen, ordner, ersatz=False):
+def vorab(zeilen, beat_von, sprecher, stimmen, ordner, ersatz=False, gefuehl=None):
     """Alles sprechen lassen. Eine Liste (ton, woerter) je Zeile."""
     fertig = [None] * len(zeilen)
     offen = []
+    # Gefuehl je Zeile: eine Stufe aus stimmen.json, ohne Angabe "normal"
+    gefuehl = gefuehl or [None] * len(zeilen)
+    art = []
+    for i, name in enumerate(sprecher):
+        stufen = stimmen.get(name, {}).get("gefuehl", {})
+        if gefuehl[i] and gefuehl[i] not in stufen:
+            raise SystemExit(f"Zeile {i + 1}: {name} kennt das Gefuehl \"{gefuehl[i]}\" nicht.")
+        art.append(stufen.get(gefuehl[i] or "normal", {}))
     fremd = sorted(set(sprecher) - set(stimmen))
     if fremd:
         raise SystemExit(f"Keine Stimme fuer {', '.join(fremd)}, bitte in ton/stimmen.json eintragen.")
@@ -131,14 +140,14 @@ def vorab(zeilen, beat_von, sprecher, stimmen, ordner, ersatz=False):
         import abgleich
         nummern = [i for i, s in enumerate(sprecher) if s == name]
         texte = [zeilen[i] for i in nummern]
-        pfad = os.path.join(ordner, "aufnahme", name + ".mp3")
+        pfad = os.path.join(ordner, "aufnahme", stimmen[name].get("datei", name) + ".mp3")
         if not os.path.exists(pfad):
             raise SystemExit(f"Es fehlt {pfad}. Text dafuer: vertonen.py <folge> --text {name}. "
                              "Zum Testen geht --ersatz.")
         roh = dekodieren(open(pfad, "rb").read())
         for i, t in zip(nummern, _teilen(roh, abgleich.marken(pfad, " ".join(texte)), texte)):
             fertig[i] = t
-    for g in _gruppen(zeilen, beat_von, sprecher):
+    for g in _gruppen(zeilen, beat_von, sprecher, art):
         if fertig[g[0]] is None:
             offen.append(g)
 
@@ -146,22 +155,25 @@ def vorab(zeilen, beat_von, sprecher, stimmen, ordner, ersatz=False):
         tor = asyncio.Semaphore(2)
 
         async def eine(g):
-            figur = stimmen[sprecher[g[0]]]
+            figur = {**stimmen[sprecher[g[0]]], **art[g[0]]}
+            text = " ".join(zeilen[i] for i in g)
+            if figur.get("ruf"):              # Ausrufe klingen lebhafter, die Woerter bleiben gleich
+                text = re.sub(r"(?<!\.)\.(?=\s|$)", "!", text)
             async with tor:
-                for versuch in range(4):        # der Dienst legt gelegentlich einfach auf
+                for versuch in range(8):        # der Dienst legt gelegentlich einfach auf
                     try:
                         return await asyncio.wait_for(_sprechen(
-                            " ".join(zeilen[i] for i in g),
-                            {"tempo": "+0%", "tonhoehe": "+0Hz", **figur.get("ersatz", figur)}), 45)
+                            text,
+                            {"tempo": "+0%", "tonhoehe": "+0Hz", **figur.get("ersatz", figur)}), 12)
                     except Exception:
-                        if versuch == 3:
+                        if versuch == 7:
                             raise
-                        await asyncio.sleep(5 * (versuch + 1))
+                        await asyncio.sleep(3)
         return await asyncio.gather(*(eine(g) for g in offen))
     for g, (ton, marken) in zip(offen, asyncio.run(alle())):
         for i, t in zip(g, _teilen(ton, marken, [zeilen[i] for i in g])):
             fertig[i] = t
-    return [(_klang(ton, stimmen[s]), w) for (ton, w), s in zip(fertig, sprecher)]
+    return [(_klang(ton, {**stimmen[s], **a}), w) for (ton, w), s, a in zip(fertig, sprecher, art)]
 
 
 def _glatt(s):

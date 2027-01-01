@@ -149,7 +149,8 @@ def main():
 
     stimme, saetze = S.spur(zeilen, beat_von, sprecher, cfg, 
                              [attrappe(z, cfg) for z in zeilen] if arg.probe else
-                             S.vorab(zeilen, beat_von, sprecher, stimmen, ordner, arg.ersatz))
+                             S.vorab(zeilen, beat_von, sprecher, stimmen, ordner, arg.ersatz,
+                                     [cfg.get("gefuehl", {}).get(str(i + 1)) for i in range(len(zeilen))]))
     dauer = len(stimme) / RATE
     # Ein Beat beginnt mit seiner ersten Silbe, der erste bei 0, der letzte endet mit der Spur.
     erste = [next(s["start"] for s in saetze if s["beat"] == b) for b in sorted(set(beat_von))]
