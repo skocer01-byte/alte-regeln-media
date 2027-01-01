@@ -11,9 +11,6 @@ if not exist uv.exe (
   del uv.zip
 )
 set PYTHONUTF8=1
-rem Python und Blender bleiben in diesem Ordner, nichts landet im Benutzerprofil
-set UV_PYTHON_INSTALL_DIR=%~dp0programme\python
-set UV_CACHE_DIR=%~dp0programme\cache
 "%~dp0uv.exe" run --no-project --python 3.13 --with bpy==5.3.1 --with imageio-ffmpeg python start.py %*
 if errorlevel 1 goto fehler
 if "%OHNE_PAUSE%"=="" pause
