@@ -568,6 +568,36 @@ def _hand():
     return Szene(*kam(0, -3.0, 4.2, 1.36, 36), posieren, 3.0, dict(auf=AUF, greift=HA))
 
 
+def _pizza_statt_torte(loc, eltern=None, da=range(8), s=1.0):
+    """Gleiche Griffe wie party.torte, nur als Pizza."""
+    h = F.leer("torte", loc, eltern)
+    formen.prisma("tortenplatte", formen.scheibe(0.78), 0, 0.03, (0.96, 0.96, 0.98, 1), h, 0.01)
+    st = []
+    for i in da:
+        a = (i + 0.5) * math.tau / 8
+        t = F.leer("pizzahalter", (0.02 * math.sin(a), -0.02 * math.cos(a), 0.04), h, rot=(0, 0, a))
+        klasse.pizzastueck((0, 0, 0), t, 0.72, 0.74)
+        st.append(t)
+    h.scale = (s, s, s)
+    return h, st
+
+
+def kueche6(aktion="oma"):
+    """Wie kueche_party (letztes, oma, fragt, isst, kaut, leer), mit Pizza."""
+    import feier
+    alt = party.torte
+    party.torte = _pizza_statt_torte
+    try:
+        sz = feier.kueche_party(aktion)
+        if aktion == "leer":                  # eine einzelne Pupille blieb uebrig
+            for o in bpy.data.objects:
+                if o.name.split(".")[0] in ("pupille", "auge_w", "braue"):
+                    o.hide_render = o.hide_viewport = True
+        return sz
+    finally:
+        party.torte = alt
+
+
 def schlange6(aktion="traegt"):
     """traegt    Gus rennt mit Oma wie ein Brett an allen vorbei, bei "vorn"
               stellt er sie ab (gus)
