@@ -34,7 +34,7 @@
   {"wort": "What is your", "klang": "pop"}
  ],
  "einstellungen": [
-  {"ab": "If you win", "set": "rathaus", "optionen": {"aktion": "portraets"}, "kameras": [{"fahrt": "rein", "weite": 0.84}]},
+  {"ab": "If you win", "set": "schwester9", "optionen": {"aktion": "pokal"}, "marke": {"name": "fliegt", "wort": "mayor", "versatz": 0.1}, "kameras": [{"fahrt": "rein", "weite": 1}]},
   {"ab": "So nobody wins", "set": "klub", "optionen": {"aktion": "pokal"}, "kameras": [{"fahrt": "rein", "weite": 1}]},
   {"ab": "Every soccer", "set": "feld", "optionen": {"aktion": "spiel"}, "kameras": [{"fahrt": "rein", "weite": 1}, {"fahrt": "rein", "weite": 0.84}]},
   {"ab": "Our chess", "set": "klub", "optionen": {"aktion": "schach"}, "kameras": [{"fahrt": "rein", "weite": 0.84}]},
