@@ -24,9 +24,38 @@ def neuetuer(aktion="fliegt"):
                wirft die Arme hoch
     papa       Papa haelt sie auf und strahlt (spricht als dad)
     vertreter  der Vertreter im Rahmen, hebt den Hut (salesman)
-    koffer     bei "klappt" geht der Koffer auf, eine ganze Tuer kommt heraus"""
-    a, lampe = _lila(0.0 if aktion == "fliegt" else -0.6)
+    koffer     bei "klappt" geht der Koffer auf, eine ganze Tuer kommt heraus
+    springt    erster Satz: bei "auf" fliegt die Tuer auf, der Vertreter
+               springt heraus und zeigt ab "zeigt" auf sie (salesman), der
+               Erzaehler steht von hinten davor"""
+    a, lampe = _lila(0.0 if aktion in ("fliegt", "springt") else -0.6)
     AUF, KLAPPT = 0.6, 0.6
+    if aktion == "springt":
+        AUF, ZEIGT = 0.25, 1.35
+        e = P("erzaehler", 1.45, 2.6, PI + 0.25)
+        v = X.vertreter(pos=(0.0, 9.6, 0))
+
+        def posieren(t):
+            r = t - AUF
+            auf = B.weich(r, 0, 0.10)
+            a.rotation_euler.z = -2.0 * auf + (0.3 * math.exp(-r * 4) * math.sin(r * 24) if r > 0 else 0)
+            lampe.data.energy = 520 * auf
+            ruhe([e, v], t)
+            for o in v.wurzel.children_recursive:
+                o.hide_render = o.hide_viewport = r <= 0
+            w = max(0.0, min(1.0, (r - 0.05) / 0.45))
+            v.wurzel.location.x = 0.15 * w
+            v.wurzel.location.y = B.misch(9.6, 5.2, w)
+            v.wurzel.location.z += 0.9 * math.sin(PI * w)
+            beide(v, (0.9, -0.2, 0.7), (0.3, -0.2, 1.0), an_aus(r, 0.05, 0.75, 0.15))
+            z = B.weich(t, ZEIGT, ZEIGT + 0.12)
+            B.arm(v, 0, (1.0, -0.15, 0.10 + 0.10 * B.welle(t, 2.4)), w=z)
+            B.arm(v, 1, (0.5, -0.6, -0.5), (0.2, -0.8, 0.5), z)
+            v.wurzel.rotation_euler.y -= 0.10 * z
+            B.huepfen(v, t, 2.4, 0.12, z)
+            beide(e, (0.9, -0.3, 0.4), (0.3, -0.3, 1.0), an_aus(r, 0, 0.9, 0.12))
+            e.wurzel.location.y -= 0.5 * B.weich(r, 0.0, 0.25)
+        return Szene(*kam(0, -3.4, 3.5, 1.50, 35), posieren, 3.0, dict(auf=AUF, zeigt=ZEIGT))
     if aktion == "fliegt":
         e = P("erzaehler", 0.2, 3.4, PI)
 
