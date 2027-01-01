@@ -80,7 +80,7 @@ def _anzeige(eltern, art, s=1.0):
     if art == "boot":
         F.klotz("werbung", (0, 0, 0), (0.80 * s, 0.01, 1.20 * s), (0.50, 0.86, 1.0, 1), bevel=0, eltern=eltern, glut=0.5)
         F.klotz("werbewasser", (0, -0.015, -0.35 * s), (0.80 * s, 0.005, 0.28 * s), (0.10, 0.42, 0.86, 1), bevel=0, eltern=eltern)
-        b = _boot(eltern, (0, -0.10, -0.22 * s), 0.55 * s)
+        b = _boot(eltern, (0, -0.10, -0.34 * s), 0.46 * s)
         b.scale.y = 0.08
         formen.text("FREE", (0, -0.03, 0.88 * s), 0.52 * s, (0.90, 0.14, 0.20, 1), eltern)
         formen.text("BOAT!", (0, -0.03, 0.52 * s), 0.46 * s, (0.90, 0.14, 0.20, 1), eltern)
@@ -145,8 +145,8 @@ def strasse15(aktion="fass"):
             M = dict(kommt=0.4)
             k = kam(0, -6.4, 3.9, 1.49, 34)
         if aktion == "finger":
-            bo = _boot(None, s=0.16)
-            k = kam(0.3, -2.4, 3.3, 1.52, 36)
+            bo = _boot(None, s=0.24)
+            k = kam(0.45, -2.9, 3.3, 1.52, 36)
 
         def posieren(t):
             g.zuruecksetzen()
@@ -179,9 +179,9 @@ def strasse15(aktion="fass"):
                 B.glotzen(g, 0.4 * w)
                 B.huepfen(g, t, 2.0, 0.15, w)
             if bo:
-                B.arm(g, 1, (0.15, -0.9, 0.0), (0.0, -0.75, 0.65))
+                B.arm(g, 1, (0.95, -0.75, -0.15), (0.45, -0.55, 0.9))
                 p = hand(g, 1)
-                bo.location = (p.x, p.y - 0.02, p.z + 0.12)
+                bo.location = (p.x, p.y - 0.02, p.z + 0.14)
                 bo.rotation_euler.z = 0.25
                 blick(g, p.x, p.y, 0.8, -0.10)
                 B.glotzen(g, 0.35)
@@ -277,6 +277,7 @@ def strasse15(aktion="fass"):
                 a = B.weich(r, 0.0, 0.22)
                 B.glotzen(f, B.weich(r, -0.3, -0.2))
                 f.wurzel.rotation_euler.x += 1.50 * a                 # Baeuchlings nach vorn
+                f.wurzel.location.y += 3.2 * a
                 f.wurzel.location.z += 0.55 * math.sin(PI * a) + 0.34 * a
                 beide(f, (0.35, 0.05, 1.0), (-0.9, 0.0, 0.75), a)
     return Szene(*kam(0, -7.6, 5.6, 1.38, 35), posieren, 2.4, M)
@@ -346,7 +347,10 @@ def zimmer15(aktion="misstrauen"):
             kn.location.y = -0.05 + 0.04 * d
         return Szene(*kam(0, -1.2, 4.6, 0.95, 36), posieren, 2.4, M)
     o = P("oma", -0.2, 4.6, 0, "froh")
-    h, kl = X.handy((0, 0, 0), s=0.75, anzeige="WIFI")
+    h, kl = X.handy((0, 0, 0), s=0.75, anzeige="WON!")
+    for q in list(h.children_recursive):         # kein Anruf, also keine Knoepfe
+        if q.name.startswith("handyknopf"):
+            q.scale = (0.01,) * 3
     la = R.lichtquelle((-0.2, 3.1, 2.8), 0, (0.45, 0.75, 1.0))
     rnd = random.Random(15)
     kf = [(F.klotz("konfetti", (0, 0, 0), (0.07, 0.01, 0.05), party.BUNT[i % 5], bevel=0), rnd.uniform(-1, 1), rnd.uniform(0.5, 1.3), rnd.uniform(-1, 0.4), rnd.random()) for i in range(70)]
@@ -356,15 +360,15 @@ def zimmer15(aktion="misstrauen"):
         ruhe([o], t)
         r = t - M["gewonnen"] if M else -1
         w = B.weich(r, 0.0, 0.15)
-        beide(o, (0.05, -0.8, -0.35), (-0.35, -0.85, 0.30), 1 - w)
+        beide(o, (0.10, -0.6, -0.8), (-0.35, -1.0, 0.05), 1 - w)
         B.huepfen(o, t, 2.2, 0.35, w)
         if M:
             B.arm(o, 0, (0.55, -0.1, 1.0), (0.1, 0, 1.0), w)
             B.arm(o, 1, (0.35, -0.55, 0.7), (0.1, -0.3, 1.0), w)
         B.bruellen(o, 0, 0.5 * w)
         p, q = hand(o, 0), hand(o, 1)
-        h.location = ((p + q) / 2 + B.Vector((0, -0.08, 0.28))) if w < 0.5 else q + B.Vector((0, -0.1, 0.35))
-        h.rotation_euler = (0.35, 0, PI) if w < 0.5 else (0, 0, 0)
+        h.location = ((p + q) / 2 + B.Vector((0, -0.10, 0.10))) if w < 0.5 else q + B.Vector((0, -0.1, 0.35))
+        h.rotation_euler = (0.75, 0, PI) if w < 0.5 else (0, 0, 0)
         kl(t, 1)
         blick(o, -0.2, 3.0, 0.5 * (1 - w), -0.16 * (1 - w))
         la.data.energy = 55 * (1 - 0.6 * w) * (1 + 0.12 * B.welle(t, 3))
@@ -646,11 +650,12 @@ def gusfenster15(aktion="gross"):
         F.klotz("rahmen", (dx, 2.7, 4.6 + dz), (sb, 0.14, sh), R.HOLZ_HELL, bevel=0.03)
     F.klotz("fensterbank", (0, 2.5, 2.5), (2.1, 0.34, 0.09), R.HOLZ_HELL, bevel=0.03)
     F.klotz("stubenwand", (0, 8.0, 4.6), (4, 0.1, 3.2), (0.80, 0.62, 0.40, 1), bevel=0)
+    F.klotz("stubenboden", (0, 5.6, 1.9), (4, 2.4, 0.1), (0.62, 0.42, 0.26, 1), bevel=0)
     F.klotz("stubendecke", (0, 5.6, 7.6), (4, 2.4, 0.1), (0.86, 0.76, 0.58, 1), bevel=0)
     for sx in (-1, 1):
         F.klotz("stubenseite", (sx * 4, 5.6, 4.6), (0.1, 2.4, 3.2), (0.74, 0.58, 0.38, 1), bevel=0)
     R.deckenlampe(x=1.1, y=6.0, z=5.9, an=True, kabel=1.6)
-    g = G.bauen(pos=(0 if aktion != "trick" else -0.75, 4.0, 1.75), tun="lurking", drehung=0 if aktion != "trick" else 0.45)
+    g = G.bauen(pos=(0 if aktion != "trick" else -0.72, 4.0, 1.75), tun="lurking", drehung=0 if aktion != "trick" else 0.45)
     M = None
     la = R.lichtquelle((0, 2.2, 3.6), 0, (0.50, 0.80, 1.0))
     st = []
@@ -660,11 +665,13 @@ def gusfenster15(aktion="gross"):
             for dx, dz in ((0.10, 0.12), (-0.08, -0.08)):
                 st.append(F.kugel("funkeln", (a.location.x + dx, -0.86, a.location.z + dz), 0.055 if dx > 0 else 0.035, (1, 1, 1, 1), 2, g.kopf, glut=2.5))
     if aktion == "trick":
-        h = F.leer("werbehandy", (0.85, 2.35, 4.35))
+        h = F.leer("werbehandy", (0.95, 2.5, 4.55))
+        h.scale = (0.72,) * 3
         F.klotz("handygehaeuse", (0, 0.08, 0), (0.90, 0.07, 1.34), (0.14, 0.15, 0.20, 1), bevel=0.10, eltern=h)
         _anzeige(h, "trick", 1.0)
     if aktion == "mayo":
         _mayo(g)
+        la.data.color, la.data.energy = (1.0, 0.86, 0.62), 70
 
     def posieren(t):
         g.zuruecksetzen()
@@ -690,7 +697,7 @@ def gusfenster15(aktion="gross"):
             B.glotzen(g, 0.5 * B.weich(t, 0.6, 0.8))
         else:
             B.kopf_drehen(g, 0.16 * B.welle(t, 0.3))
-    k = dict(gross=kam(0, -1.6, 4.9, 1.57, 38), mayo=kam(0, -1.6, 4.9, 1.57, 38)).get(aktion, kam(0, -3.2, 4.7, 1.57, 38))
+    k = dict(gross=kam(0, 0.15, 5.05, 1.57, 36), mayo=kam(0, -0.25, 4.95, 1.57, 36)).get(aktion, kam(0.05, -2.5, 4.75, 1.57, 36))
     return Szene(*k, posieren, 2.6, M)
 
 
