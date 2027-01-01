@@ -1,48 +1,53 @@
-# Folge 2: One Plate Too Many
+# Folge 2: The Goose Owns The Town
 
-Ton: todernst erzählter Unsinn, schnelle Schnitte, große Gesichter. Kein Grusel.
+Fassung vom 1.1.2027: höchstens 65 Sekunden, erst das Problem, in der Mitte stellt der Erzähler Gus vor, dann geht Gus es selbst an. Die Folge steht für sich.
 Wer spricht, steht in `ton.json` unter `sprecher`, Zeilen ab 1 gezählt.
 
 ## Beats
 | Beat | Zeilen |
 |---|---|
-| 1 Regel | 1 |
-| 2 Alltag | 2 bis 5 |
-| 3 jemand bricht sie | 6 bis 9 |
-| 4 Preis | 10 bis 16 |
-| 5 Geheimnis | 17 bis 21 |
-| 6 Schlupfloch | 22 bis 26 |
-| 7 Haken und Frage | 27 bis 31 |
+| 1 das verrückte Problem | 1 |
+| 2 Alltag damit | 2 bis 3 |
+| 3 jemand löst es aus | 4 bis 8 |
+| 4 Gus tritt auf | 9 bis 12 |
+| 5 Gus geht es selbst an | 13 bis 20 |
+| 6 Wendung | 21 bis 23 |
+| 7 Ergebnis und Frage | 24 bis 27 |
 
 ## Einstellungen
 Jede Einstellung gilt ab dem Satz mit diesen Worten bis zur nächsten.
 
 | Ab | Szene | Bild |
 |---|---|---|
-| "In this town" | `kueche` | Tisch, ein Teller zu viel, Zoom auf den leeren Platz |
-| "Four people" | `kueche` | Zählschnitte von Gesicht zu Gesicht |
-| "It gets the best" | `kueche` | Thron für den Teller, Papa auf dem Eimer |
-| "And the food on" | `kueche` | Teller nah, Lasagne glänzt verdächtig |
-| "Then Kevin moved" | `kueche` | Kevin am Tisch, Schwester genervt |
-| "Needs salt" | `kueche` | Kevin kaut, dann nah |
-| "The whole street" | `stadt` | alle Fenster wackeln |
-| "Then somebody" | `kueche` | Tür fliegt auf, Staub |
-| "It was a goose" | `kueche` | Gans nah, völlig still, Krawatte |
-| "She looked at Mom" | `kueche` | Gans frisst den Schlüssel, starrt in die Kamera |
-| "Then she ate the couch" | `kueche` | halbes Sofa, Gans mit Papierstapel |
-| "Here is what" | `stadt` | Gans steht winzig vor der Stadt, wie ihr Besitz |
-| "She bought it" | `laden` | Handschlag, halbes Sandwich auf der Theke |
-| "But there is" | `kueche` | Gans beugt sich über den Teller und nickt |
-| "That is why it looks" | `kueche` | Teller schräg, das Essen ist ein Blatt |
-| "So Mom printed" | `kueche` | Gans geht zur Tür |
-| "Well, goodbye" | `kueche` | Papa winkt freundlich |
-| "Everybody stopped" | `stadt` | alles eingefroren |
-| "Who said that" | `gusfenster` | Gus reißt das Fenster auf |
-| "What would you" | `streit` | Keilerei Gus gegen Gans, Federn |
+| "A goose owns" | `stadt`, mit_gans | Gans auf dem Dach, beißt in ein Auto |
+| "Every family" | `kueche`, tisch | Extrateller im Rampenlicht |
+| "It gets the best" | `kueche`, tisch | Papa auf dem Eimer |
+| "Then my dad" | `kueche`, tisch | Papas Gabel langsam zum Extrateller, alle starren |
+| "The front door" | `kueche`, tuer | Tür fliegt ins Bild |
+| "Where is my" | `kueche`, gans | Gans nah, Krawatte |
+| "She ate our" | `kueche`, gans dann sofa | Auto vor dem Fenster weg, Sofa weg, dann Papiere |
+| "Wrong. On" | `kueche`, sofa | Gans nah, Blickkontakt, Musik weg |
+| "This is Gus" | `gusfenster` | Standbild, Gus schaut genervt, Name eingeblendet |
+| "Gus does not" | `gusfenster` | Gus setzt ganz langsam einen Helm auf |
+| "He came right" | `gusgegen`, platzt | Loch in der Küchenwand |
+| "Hey! Chicken" | `gusgegen`, platzt | Gus nah, zeigt auf die Gans |
+| "He grabbed" | `gusgegen`, tauziehen | er fliegt samt Teller weg |
+| "He chased" | `gusgegen`, jagd | Richtungswechsel genau auf: turned around |
+| "Then she got" | `gusgegen`, riese | Gans wächst neben der Kirche hoch |
+| "You don't scare" | `gusgegen`, riese | Gus winzig, brüllt nach oben |
+| "He jumped" | `gusgegen`, reitet | Rodeo durch die Stadt |
+| "And then she swallowed" | `gusgegen`, verschluckt | nur die Beine schauen raus |
+| "It's nice" | `gusgegen`, verschluckt | Bauch der Gans beult aus |
+| "She spat" | `gusgegen`, verschluckt | hoher Bogen über die Stadt |
+| "But Gus came" | `strasse` | Gus humpelt ins Bild, Teller unter dem Arm |
+| "He served" | `kueche`, laminiert | glänzendes Blatt auf dem Teller |
+| "She nodded" | `kueche`, pruefen | Gans nickt, Herzaugen |
+| "And then she laminated" | `gusgegen`, laminiert | Gus geht durch das Gerät |
+| "He is on" | `kueche` | flaches Foto von Gus am Kühlschrank |
+| "I can still" | `kueche` | das Foto brüllt |
+| "What would you" | `kueche`, tisch | Gans am Tisch schaut in die Kamera |
 
 ## Neu zu bauen
-- Set `kueche`: Tisch, vier Stühle, Tür. Größter Posten, kommt in 3, 5 und 6 wieder
-- Figur Gans mit Krawatte (Klötze, Hals als eigenes Teil)
-- Teller und flache Foto-Lasagne
-- Sitzhaltung
-- Figuren Mama und Papa
+- Nur die `gusgegen` Szenen, die schon im Bau sind: platzt, tauziehen, jagd, riese, reitet, verschluckt, laminiert
+- Kühlschrank mit flachem Foto von Gus
+- Helm für Gus
