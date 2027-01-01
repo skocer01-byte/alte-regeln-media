@@ -58,7 +58,7 @@
   {"ab": "And she threw", "set": "schwester9", "optionen": {"aktion": "sumo"}, "marke": {"name": "wirft", "wort": "threw"}, "kameras": [{"fahrt": "rein", "weite": 1}]},
   {"ab": "Best of three", "set": "schwester9", "optionen": {"aktion": "flug"}, "kameras": [{"fahrt": "rein", "weite": 1}]},
   {"ab": "He landed", "set": "schwester9", "optionen": {"aktion": "tritt"}, "marke": {"name": "landet", "wort": "landed"}, "kameras": [{"fahrt": "rein", "weite": 1}]},
-  {"ab": "He was so", "set": "schwester9", "optionen": {"aktion": "tritt"}, "kameras": [{"fahrt": "rein", "weite": 1}, {"fahrt": "rein", "weite": 0.84}], "szene_ab": 0.5},
+  {"ab": "He kicked", "set": "schwester9", "optionen": {"aktion": "tritt"}, "kameras": [{"fahrt": "rein", "weite": 1}, {"fahrt": "rein", "weite": 0.84}], "szene_ab": 0.5},
   {"ab": "It fell right", "set": "schwester9", "optionen": {"aktion": "mondfall"}, "marke": {"name": "kracht", "wort": "right"}, "kameras": [{"fahrt": "rein", "weite": 1}]},
   {"ab": "Thank you", "set": "schwester9", "optionen": {"aktion": "danke"}, "kameras": [{"fahrt": "rein", "weite": 1}]},
   {"ab": "Then the door", "set": "rathaus", "optionen": {"aktion": "gans"}, "marke": {"name": "auf", "wort": "opened"}, "kameras": [{"fahrt": "rein", "weite": 1}, {"fahrt": "rein", "weite": 0.75}]},
