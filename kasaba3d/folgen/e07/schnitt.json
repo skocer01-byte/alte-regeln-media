@@ -45,7 +45,7 @@
   {"ab": "He flew", "set": "strand", "optionen": {"aktion": "wanne"}, "kameras": [{"fahrt": "rein", "weite": 0.84}, {"ziel": "gus", "groesse": "halbnah", "fahrt": "rein", "folgen": true}]},
   {"ab": "Get back", "set": "strand", "optionen": {"aktion": "ruft"}, "kameras": [{"fahrt": "rein", "weite": 0.84}]},
   {"ab": "The room was", "set": "strand", "optionen": {"aktion": "sonnt"}, "kameras": [{"fahrt": "rein", "weite": 1}, {"fahrt": "rein", "weite": 0.85}]},
-  {"ab": "sunglasses", "set": "strand", "optionen": {"aktion": "tanz"}, "kameras": [{"fahrt": "rein", "weite": 0.9}, {"fahrt": "rein", "weite": 0.7}], "nach": true, "takt": 1.5},
+  {"ab": "sunglasses", "set": "strand", "optionen": {"aktion": "singen"}, "kameras": [{"weite": 1.06, "fahrt": "still"}], "nach": true},
   {"ab": "The closet", "set": "strand", "optionen": {"aktion": "jacken"}, "marke": {"name": "spuckt", "wort": "spat"}, "kameras": [{"fahrt": "rein", "weite": 1}]},
   {"ab": "Sir, we", "set": "strand", "optionen": {"aktion": "urlaub"}, "kameras": [{"fahrt": "rein", "weite": 1.2}]},
   {"ab": "So he fought", "set": "strand", "optionen": {"aktion": "kampf"}, "kameras": [{"fahrt": "rein", "weite": 1}, {"fahrt": "rein", "weite": 1}]},
