@@ -84,6 +84,8 @@ def plan(folge):
         i = suche(woerter, e["ab"], i)
         # Bild kommt einen Hauch vor dem Wort, das liest sich als gleichzeitig
         start = 0.0 if n == 0 else max(0.0, woerter[i]["start"] - 0.07)
+        if e.get("nach"):                        # erst nach dem Wort, fuer Stellen ohne Stimme
+            start = woerter[i]["ende"] + 0.08
         liste.append(dict(e, nr=n + 1, start=start, wort=i))
     for n, e in enumerate(liste):
         e["ende"] = liste[n + 1]["start"] if n + 1 < len(liste) else dauer
