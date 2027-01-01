@@ -48,3 +48,6 @@ Jede Einstellung gilt ab dem Satz mit diesen Worten bis zur nächsten.
 - Klaviere, auch mit Walflosse
 - Mond, der näher kommt
 - Wal, Linda, Büro und roter Regen sind schon gebaut
+
+## Meme
+Zeile 21, "Gus won! The soup was not hot, not cold, it was pord!" Dazu: Einblendung oder Thermometer mit drei Feldern: HOT, COLD, PORD.

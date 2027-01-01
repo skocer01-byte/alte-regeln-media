@@ -49,3 +49,6 @@ Jede Einstellung gilt ab dem Satz mit diesen Worten bis zur nächsten.
 - Kartoffel mit Schleier, schlicht und ohne Gesicht (keine Figur aus dem Meme)
 - goldbraune Fassung von Gus, Sofa und Auto, ein Material reicht
 - Möwe
+
+## Meme
+Zeile 10, "He came through the wall, with a carrot, going huss, huss, huss!" Dazu: Gus joggt mit Stirnband und Karotte.

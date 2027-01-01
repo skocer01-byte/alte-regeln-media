@@ -46,3 +46,6 @@ Jede Einstellung gilt ab dem Satz mit diesen Worten bis zur nächsten.
 ## Neu zu bauen
 - Lava als Gegner in `gusgegen`: Riese mit Teppich als Umhang
 - Staubsauger, Ofen zum Surfen
+
+## Meme
+Zeile 11, "He poured water on it! He asked, is it deep? The lava said, mmm, not really!" Dazu: Gus steht bis zum Helm in der Lava.

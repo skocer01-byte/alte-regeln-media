@@ -48,3 +48,6 @@ Jede Einstellung gilt ab dem Satz mit diesen Worten bis zur nächsten.
 - Tornado mit Tantenhaaren
 - Regen aus Stäben ist schon da
 - Flipflops, Seil
+
+## Meme
+Zeile 5, "He was waving at the bus. Minus ten thousand aura." Dazu: Einblendung -10000 AURA über der Tante.
