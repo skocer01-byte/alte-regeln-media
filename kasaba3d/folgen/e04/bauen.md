@@ -7,12 +7,12 @@ Wer spricht, steht in `ton.json` unter `sprecher`, Zeilen ab 1 gezählt.
 | Beat | Zeilen |
 |---|---|
 | 1 das verrückte Problem | 1 |
-| 2 Alltag damit | 2 bis 4 |
-| 3 jemand löst es aus | 5 bis 9 |
-| 4 Gus tritt auf | 10 bis 13 |
-| 5 Gus geht es selbst an | 14 bis 18 |
-| 6 Wendung | 19 bis 22 |
-| 7 Ergebnis und Frage | 23 bis 26 |
+| 2 Alltag damit | 2 bis 3 |
+| 3 jemand löst es aus | 4 bis 8 |
+| 4 Gus tritt auf | 9 bis 12 |
+| 5 Gus geht es selbst an | 13 bis 17 |
+| 6 Wendung | 18 bis 21 |
+| 7 Ergebnis und Frage | 22 bis 25 |
 
 ## Einstellungen
 Jede Einstellung gilt ab dem Satz mit diesen Worten bis zur nächsten.
@@ -22,7 +22,6 @@ Jede Einstellung gilt ab dem Satz mit diesen Worten bis zur nächsten.
 | "It has been" | `stadttag` | Straße im Liegestuhl, hinten schleicht Monday vorbei |
 | "Every clock" | `uhrenladen` | alle Uhren drehen verschieden schnell |
 | "The school is" | `strasse` | Glocke hüpft und schreit |
-| "Nobody is ever" | `strasse` | zwei Leute zucken mit den Schultern |
 | "Then my grandpa" | `uhrenladen` | Opa mit Schraubenzieher |
 | "Still got" | `uhrenladen` | Opa nah, sehr zufrieden |
 | "The sky" | `stadttag` | Himmel kippt auf beige |
