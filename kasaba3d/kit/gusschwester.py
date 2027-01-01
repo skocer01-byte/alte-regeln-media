@@ -409,17 +409,17 @@ def _pokal():
             a = -PI / 2 + PI * i / 6
             F.kugel("henkel", (sx * (0.42 + 0.26 * math.cos(a)), 0, 0.22 + 0.25 * math.sin(a)), 0.075, gold, 2, k)
     formen.text("1", (0, -0.47, 0.36), 0.42, (0.90, 0.24, 0.30, 1), eltern=k)
-    orte = [(-1.55, 2.9), (1.55, 3.1), (-0.85, 5.6), (0.95, 5.4)]
+    orte = [(-2.05, 3.3), (2.05, 3.3), (-0.78, 5.0), (0.80, 5.0)]
     fs = [P(n, x, y, 0, "schreck") for n, (x, y) in zip(("nachbar", "mom", "nachbarin", "papa"), orte)]
     wege = [0, 1, 2, 3, 0, 1, 3, 2, 0]                    # wer ihn nacheinander hat
     DT, FL = 0.27, 2.15
-    m = B.Vector((0, 4.0, 0))
+    m = B.Vector((0, 1.4, 0))
 
     def fang(i):
-        p = B.Vector((*orte[i], 2.55))
+        p = B.Vector((*orte[i], 2.5 if i < 2 else 2.9))
         v = (m - p)
         v.z = 0
-        return p + v.normalized() * 0.95
+        return p + v.normalized() * 1.05
 
     def posieren(t):
         ruhe(fs, t)
@@ -428,12 +428,12 @@ def _pokal():
         a = min(1.0, q - n)
         f = B.weich(a, 0.25, 1.0)
         von, nach = wege[n], wege[n + 1]
-        p = fang(von).lerp(fang(nach), f) + B.Vector((0, 0, 0.9 * math.sin(PI * f)))
+        p = fang(von).lerp(fang(nach), f) + B.Vector((0, 0, 1.3 * math.sin(PI * f)))
         r = t - FL
         k.rotation_euler = (0.3 * B.welle(t, 1.7), math.tau * (n + f) * (1 if n % 2 else -1), 0)
         if r > 0:                                            # dem Zuschauer entgegen
             h = min(1.0, r / 0.5)
-            p = fang(wege[-1]).lerp(B.Vector((0.0, -4.5, 3.7)), h * h) + B.Vector((0, 0, 0.9 * math.sin(PI * h)))
+            p = fang(wege[-1]).lerp(B.Vector((0.0, -5.7, 3.8)), h * h) + B.Vector((0, 0, 0.9 * math.sin(PI * h)))
             k.rotation_euler = (-7 * h, 0.4 * h, 0)
         k.location = p
         GG._zeigen(k, r < 0.5)
@@ -450,7 +450,7 @@ def _pokal():
             beide(g, (0.15, -0.95, 0.15), (-0.1, -0.95, 0.35), max(hat, wurf))
             B.huepfen(g, t + 0.13 * i, 3.0, 0.22)
             g.wurzel.rotation_euler.x += 0.18 * max(hat, wurf) - 0.10 * (1 - hat) * (r < 0)
-    return Szene(*kam(0, -5.0, 3.9, 1.47, 35), posieren, 2.9, dict(fliegt=FL))
+    return Szene(*kam(0, -6.3, 4.0, 1.47, 35), posieren, 2.9, dict(fliegt=FL))
 
 
 def schwester9(aktion="arm"):

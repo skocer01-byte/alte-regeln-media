@@ -72,22 +72,36 @@ def _te(g):
     setzen(w) blendet von der jetzigen Haltung."""
     c = F.HAUT["hell"]
     o = []
-    for i, d in enumerate(((0.13, 0.10, 0.36), (0.47, 0.13, 0.11))):
+    for i, d in enumerate(((0.15, 0.13, 0.34), (0.44, 0.15, 0.12))):
         h = F.leer("tehand", (0, 0, 0), g.wurzel)
-        F.klotz("tehand", (0, 0, 0), d, c, bevel=0.05, seg=3, eltern=h)
+        F.klotz("tehand", (0, 0, 0), d, c, bevel=0.06, seg=3, eltern=h)
         o.append(h)
-    ziel = (B.Vector((0, -1.05, 1.62)), B.Vector((0, -1.08, 2.08)))
+    ziel = (B.Vector((0, -0.95, 1.86)), B.Vector((0, -0.95, 2.29)))
+    griff = (B.Vector((-0.06, -0.80, 1.66)), B.Vector((0.36, -0.84, 2.27)))
+
+    def greifen(i, w):                                # Ellbogen ausrechnen
+        s_, p, a, b = g.schultern[i].location, griff[i], 0.52, 0.75
+        v = p - s_
+        d = min(v.length, a + b - 0.01)
+        e = v.normalized()
+        q = (a * a - b * b + d * d) / (2 * d)
+        pol = B.Vector(((-1, 1)[i], 0.0, -0.5))
+        pol = (pol - e * pol.dot(e)).normalized()
+        el = e * q + pol * math.sqrt(max(0.0, a * a - q * q))
+        sx = (-1, 1)[i]
+        u = v - el
+        B.arm(g, i, (el.x * sx, el.y, el.z), (u.x * sx, u.y, u.z), w)
 
     def setzen(w):
-        B.arm(g, 0, (0.10, -0.55, -0.85), (-0.75, -0.75, -0.05), w)
-        B.arm(g, 1, (0.30, -0.75, -0.35), (-0.65, -0.70, 0.15), w)
         for i, h in enumerate(o):
+            greifen(i, w)
             p = hand(g, i)
             von = g.wurzel.matrix_world.inverted() @ p
-            GG._zeigen(h, w > 0.02)
-            h.location = von.lerp(ziel[i], w)
-            h.rotation_euler = (0, (0.9, -0.9)[i] * (1 - w), 0)
-            h.scale = (0.35 + 0.65 * w,) * 3
+            k = w ** 3
+            GG._zeigen(h, w > 0.45)
+            h.location = von.lerp(ziel[i], k)
+            h.rotation_euler = (0, (0.9, -0.9)[i] * (1 - k), 0)
+            h.scale = (0.45 + 0.55 * k,) * 3
     return setzen
 
 
@@ -305,7 +319,7 @@ def _timeout():
         ruhe([e], u)
         w = B.weich(t, ST - 0.15, ST)
         tz(w)
-                B.bruellen(g, t, 1)
+        B.bruellen(g, t, 1)
         B.arm(e, 0, (0.5, -0.5, 0.9), (0.2, -0.6, 1.0))
         B.arm(e, 1, (0.5, -0.6, 0.9 - 0.3 * u), (0.0, -0.9, 0.7))
         B.bruellen(e, u, 1)
