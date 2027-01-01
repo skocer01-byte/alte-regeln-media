@@ -32,7 +32,8 @@
     "25": "gus"
   },
   "musik_stopp": [
-    7
+    7,
+    19
   ],
   "gefuehl": {
     "1": "ausrasten",
@@ -56,5 +57,11 @@
     "23": "ausrasten",
     "24": "trocken",
     "26": "laut"
-  }
+  },
+  "metal": [
+    [
+      12,
+      18
+    ]
+  ]
 }
