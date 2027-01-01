@@ -43,10 +43,11 @@
   },
   "gus": {
     "stimme": "en-US-RogerNeural",
-    "tempo": "+12%",
-    "tonhoehe": "+12Hz",
-    "laut": 2.5,
-    "filter": "volume=16dB,asoftclip=type=tanh,highpass=f=180"
+    "tempo": "+6%",
+    "tonhoehe": "-4Hz",
+    "ruf": true,
+    "laut": 3.5,
+    "filter": "aresample=48000,asplit=3[a][b][c];[b]asetrate=36000,aresample=48000,atempo=1.3333,volume=-3dB[t];[c]tremolo=f=68:d=0.85,volume=14dB,asoftclip=type=tanh,volume=-5dB[r];[a][t][r]amix=inputs=3:normalize=0,volume=18dB,asoftclip=type=tanh:oversample=4,highpass=f=110,equalizer=f=2600:t=q:w=0.9:g=5,lowpass=f=8500"
   },
   "sister": {
     "stimme": "en-US-AnaNeural",

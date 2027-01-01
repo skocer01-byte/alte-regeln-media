@@ -30,9 +30,20 @@
     "20": "gus",
     "27": "gus"
   },
-  "musik_stopp": [
-    9
+  "metal": [
+    [
+      12,
+      18
+    ]
   ],
+  "musik_stopp": [
+    9,
+    19,
+    25
+  ],
+  "filter": {
+    "20": "lowpass=f=900:p=2,equalizer=f=450:t=q:w=1:g=5,aecho=0.9:0.7:35|60:0.4|0.25"
+  },
   "gefuehl": {
     "1": "ausrasten",
     "2": "laut",

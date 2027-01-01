@@ -59,3 +59,13 @@ Eine WAV oder MP3 je Zeile nach `folgen/<folge>/aufnahme/erzaehler_stimme3/`, be
 Zeilennummer im Skript (`001.wav` ist Zeile 1, Figurenzeilen fehlen einfach). In `ton.json` der Folge
 `"erzaehler": "erzaehler_lokal"` eintragen. Ohne diesen Eintrag spricht der Erzähler aus `stimmen.json`.
 Mit `--ziel <ordner>` landet das Ergebnis woanders, zum Anhören vor der Freigabe.
+
+Einzelne Zeilen anders klingen lassen: in `ton.json` unter `"filter"` die Zeilennummer und einen
+ffmpeg Filter eintragen, zum Beispiel `"20": "lowpass=f=900"` für dumpf.
+
+## Metal, wenn Gus sich fetzt
+
+In `ton.json` unter `"metal"` die Zeilen von und bis eintragen, zum Beispiel `"metal": [[12, 18]]`.
+Dort spielt statt der Kapelle ein eigenes Metalstück aus `metal.py`, es setzt hart ein und endet hart.
+Tempo bei Bedarf unter `"musik"` mit `"metal_tempo"` (sonst 184). Ein `musik_stopp` direkt danach
+macht die nächste Zeile trocken. An Länge und Zeitmarken ändert der Metal nichts.
