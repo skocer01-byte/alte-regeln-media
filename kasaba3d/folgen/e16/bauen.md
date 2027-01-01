@@ -53,8 +53,5 @@ Jede Einstellung gilt ab dem Satz mit diesen Worten bis zur nächsten.
 ## Meme
 Zeile 10, "He came through the wall, with a carrot, going huss, huss, huss!" Dazu: Gus joggt mit Stirnband und Karotte.
 
-## Der Song
-Selim will hier "viernes de papa frita" (laut genzdecoded.com von Tuly, @tulycocoto). Die Tonspur
-kommt nicht ins Video und nicht ins Repo. Selim legt den Song beim Hochladen in der App über die
-Musikauswahl dazu. Zeile 17 samt Pause ist dafür ohne eigene Musik. Die Folge funktioniert auch
-ohne den Song. Nennung in der Beschreibung: Song: viernes de papa frita, Tuly (@tulycocoto).
+## Stand
+Zurückgestellt: Selim hat Papas Fritas am 1.1.2027 abgesagt. Nicht bauen oder vertonen, bis er etwas anderes sagt.
