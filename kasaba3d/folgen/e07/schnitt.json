@@ -41,7 +41,7 @@
   {"ab": "Ma'am", "set": "moebel", "optionen": {"aktion": "stuhl"}, "marke": {"name": "neigt", "wort": "Ma'am"}, "kameras": [{"fahrt": "rein", "weite": 0.84}]},
   {"ab": "So my whole", "set": "strasse", "optionen": {"aktion": "staunt"}, "kameras": [{"fahrt": "rein", "weite": 1}]},
   {"ab": "There is a field", "set": "feld", "optionen": {"aktion": "leer"}, "kameras": [{"fahrt": "rein", "weite": 0.84}]},
-  {"ab": "It sends", "set": "feld", "optionen": {"aktion": "postkarte"}, "kameras": [{"fahrt": "rein", "weite": 0.84}]},
+  {"ab": "there now", "set": "feld", "optionen": {"aktion": "postkarte"}, "kameras": [{"fahrt": "rein", "weite": 1}]},
   {"ab": "This is Gus", "set": "gusgegen", "optionen": {"aktion": "vorstellung"}, "marke": {"name": "name", "wort": "Gus", "versatz": -0.05}, "kameras": [{"fahrt": "rein", "weite": 0.84}]},
   {"ab": "Gus does not", "set": "gusgegen", "optionen": {"aktion": "helm"}, "marke": {"name": "auf", "wort": "himself", "versatz": -0.3}, "kameras": [{"fahrt": "rein", "weite": 0.84}, {"ziel": "gus", "groesse": "halbnah", "fahrt": "rein", "folgen": true}, {"ziel": "gus", "groesse": "halbtotal", "fahrt": "rein", "folgen": true}]},
   {"ab": "He flew", "set": "strand", "optionen": {"aktion": "wanne"}, "kameras": [{"fahrt": "rein", "weite": 0.84}, {"ziel": "gus", "groesse": "halbnah", "fahrt": "rein", "folgen": true}]},

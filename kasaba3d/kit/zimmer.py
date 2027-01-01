@@ -539,16 +539,17 @@ def _postkarte(D):
     F.klotz("kartenhimmel", (0, 0.27, 0.9), (2.5, 0.02, 2.3), (0.36, 0.76, 0.98, 1), bevel=0, eltern=h)
     F.klotz("kartenmeer", (0, 0.22, -0.72), (2.5, 0.02, 0.45), (0.14, 0.48, 0.86, 1), bevel=0, eltern=h)
     F.klotz("kartensand", (0, 0.10, -2.15), (2.5, 0.14, 1.03), (0.99, 0.86, 0.56, 1), bevel=0, eltern=h)
-    F.kugel("kartensonne", (1.6, 0.22, 2.3), 0.5, (1.0, 0.84, 0.24, 1), 3, h).scale.y = 0.1
+    F.kugel("kartensonne", (1.95, 0.22, 0.45), 0.42, (1.0, 0.84, 0.24, 1), 3, h).scale.y = 0.1
     # Palme
     for i in range(6):
-        F.klotz("stamm", (-1.85 + 0.05 * i * i * 0.4, -0.1, -1.6 + i * 0.46), (0.12, 0.10, 0.25), (0.66, 0.46, 0.26, 1), bevel=0.03, eltern=h)
+        F.klotz("stamm", (-1.85 + 0.05 * i * i * 0.4, -0.1, -1.95 + i * 0.36), (0.12, 0.10, 0.20), (0.66, 0.46, 0.26, 1), bevel=0.03, eltern=h)
     for i in range(6):
         a = i * math.pi / 5
-        F.klotz("wedel", (-1.35 + 0.55 * math.cos(a), -0.15, 1.25 + 0.30 * math.sin(a)), (0.58, 0.05, 0.10), (0.30, 0.70, 0.32, 1), bevel=0.04, eltern=h,
+        F.klotz("wedel", (-1.35 + 0.55 * math.cos(a), -0.15, 0.22 + 0.22 * math.sin(a)), (0.46, 0.05, 0.09), (0.30, 0.70, 0.32, 1), bevel=0.04, eltern=h,
                 rot=(0, -a * 0.6 + 0.9, 0))
-    z = Wanderzimmer((0.35, -1.2, -2.45), brille=True, eltern=h, s=0.80)
-    formen.text("HOLA", (0.35, 0.0, 2.55), 0.85, (0.96, 0.24, 0.40, 1), h)
+    z = Wanderzimmer((0.25, -1.2, -2.75), brille=True, eltern=h, s=0.66)
+    for i, (w, g, c) in enumerate((("I AM ROOM.", 0.72, (1, 1, 1, 1)), ("PREAURE", 0.95, (1.0, 0.84, 0.10, 1)), ("TO MEET YOU", 0.66, (1, 1, 1, 1)))):
+        formen.text(w, (0, 0.0, 2.75 - 0.78 * i), g, c, h)          # der Tippfehler ist das Meme
     # Sangria
     F.klotz("glas", (1.75, -0.6, -2.0), (0.16, 0.16, 0.28), (0.92, 0.22, 0.28, 1), bevel=0.05, eltern=h)
     F.klotz("strohhalm", (1.82, -0.6, -1.6), (0.025, 0.025, 0.28), (1, 1, 1, 1), bevel=0, eltern=h, rot=(0, 0.3, 0))
