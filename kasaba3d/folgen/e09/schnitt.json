@@ -11,7 +11,7 @@
  "klaenge": [
   {"wort": "have to be", "klang": "boing"},
   {"wort": "zero to zero", "klang": "kratzer"},
-  {"wort": "just cries", "klang": "trauer", "db": -9},
+  {"wort": "hates chess", "klang": "trauer", "db": -9},
   {"wort": "rock, paper", "klang": "whoosh"},
   {"wort": "Ha! I win", "klang": "tusch", "db": -9},
   {"wort": "A hat fell", "klang": "bonk"},
@@ -20,6 +20,7 @@
   {"wort": "the moon!", "klang": "boing"},
   {"wort": "This is Gus", "klang": "airhorn", "db": -14},
   {"wort": "came through", "klang": "boom"},
+  {"wort": "Mog battle", "klang": "boom"},
   {"wort": "Arm wrestling", "klang": "ding"},
   {"wort": "She won", "klang": "bonk"},
   {"wort": "Sumo", "klang": "ding"},

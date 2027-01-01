@@ -53,7 +53,7 @@
   {"ab": "He sent his", "set": "netz15", "optionen": {"aktion": "hose"}, "marke": {"name": "weg", "wort": "pants", "versatz": 0.1}, "kameras": [{"fahrt": "rein", "weite": 1}]},
   {"ab": "Then his door", "set": "netz15", "optionen": {"aktion": "stopfen"}, "marke": {"name": "tuer", "wort": "door"}, "kameras": [{"fahrt": "rein", "weite": 1}]},
   {"ab": "Then it said", "set": "netz15", "optionen": {"aktion": "trick"}, "kameras": [{"fahrt": "rein", "weite": 1}]},
-  {"ab": "It was mayonnaise", "set": "netz15", "optionen": {"aktion": "mayo"}, "kameras": [{"fahrt": "rein", "weite": 1}]},
+  {"ab": "It was mayonnaise", "set": "netz15", "optionen": {"aktion": "mayo"}, "kameras": [{"fahrt": "rein", "weite": 1}, {"fahrt": "rein", "weite": 0.85}]},
   {"ab": "He stood", "set": "netz15", "optionen": {"aktion": "allein"}, "kameras": [{"fahrt": "rein", "weite": 1}, {"fahrt": "rein", "weite": 0.7}]},
   {"ab": "Then he got", "set": "netz15", "optionen": {"aktion": "tunnel"}, "kameras": [{"fahrt": "rein", "weite": 1}]},
   {"ab": "Doctors", "set": "netz15", "optionen": {"aktion": "gans"}, "kameras": [{"fahrt": "rein", "weite": 1}]},

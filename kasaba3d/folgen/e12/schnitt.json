@@ -38,7 +38,7 @@
   {"ab": "Every night", "set": "kueche", "optionen": {"aktion": "klingeln"}, "kameras": [{"fahrt": "rein", "weite": 1}]},
   {"ab": "And we just", "set": "kueche", "optionen": {"aktion": "klingeln"}, "kameras": [{"fahrt": "rein", "weite": 0.84}], "szene_ab": 1.2},
   {"ab": "My sister", "set": "kueche", "optionen": {"aktion": "bellt"}, "kameras": [{"fahrt": "rein", "weite": 0.84}]},
-  {"ab": "But my dad", "set": "kueche", "optionen": {"aktion": "finger"}, "kameras": [{"fahrt": "rein", "weite": 0.84}]},
+  {"ab": "Accept", "set": "kueche", "optionen": {"aktion": "finger"}, "kameras": [{"fahrt": "rein", "weite": 0.84}]},
   {"ab": "Hello", "set": "kueche", "optionen": {"aktion": "anruf"}, "kameras": [{"fahrt": "rein", "weite": 0.84}]},
   {"ab": "Oh", "set": "papas", "optionen": {"aktion": "zwei"}, "kameras": [{"fahrt": "rein", "weite": 1}]},
   {"ab": "Now there", "set": "papas", "optionen": {"aktion": "vier"}, "kameras": [{"fahrt": "rein", "weite": 1}]},

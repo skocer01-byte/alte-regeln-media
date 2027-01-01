@@ -6,7 +6,8 @@
  "einblendungen": [
   {"ab": "Never wave", "sofort": true, "bis": "One guy", "text": "NEVER WAVE BACK\nAT A STRANGER", "stil": "regel"},
   {"ab": "What is the", "bis": "ende", "text": "WHAT IS YOUR MOST\nEMBARRASSING THING?", "stil": "frage"},
-  {"ab": "think about?", "bis": "ende", "text": "@rulesofhush", "stil": "klein"}
+  {"ab": "think about?", "bis": "ende", "text": "@rulesofhush", "stil": "klein"},
+  {"ab": "Minus ten", "dauer": 1.7, "text": "-10000\nAURA", "stil": "meme", "farben": ["&H3030FF&", "&HFF50C8&"], "groesse": 190}
  ],
  "klaenge": [
   {"wort": "wrong person", "klang": "bonk"},
@@ -15,6 +16,7 @@
   {"wort": "since Tuesday", "klang": "kratzer"},
   {"wort": "she waved back", "klang": "ding"},
   {"wort": "at the bus", "klang": "kratzer"},
+  {"wort": "Minus ten", "klang": "bonk"},
   {"wort": "went black", "klang": "boom"},
   {"wort": "came the tornado", "klang": "whoosh"},
   {"wort": "looked like her", "klang": "boing"},

@@ -68,6 +68,36 @@ def namenskarte(e):
     return z
 
 
+def meme(e):
+    """Knallige Einblendung fuer einen Meme-Moment. farben: eine je Zeile."""
+    z, n = [], e["text"].split("\n")
+    farben = e.get("farben", ["&H30D8FF&"])
+    for i, t in enumerate(n):
+        ab = e["ab"] + i * e.get("schritt", 0.0)
+        z.append("Dialogue: 2,%s,%s,wort,,0,0,0,,{\\pos(540,%d)\\fs%d\\bord12\\frz%d\\c%s\\fscx250\\fscy250\\t(0,120,\\fscx90\\fscy90)\\t(120,190,\\fscx100\\fscy100)\\fad(0,120)}%s\n"
+                 % (_zeit(ab), _zeit(e["bis"]), e.get("hoehe", 430) + i * 170, e.get("groesse", 150), (-4, 3, -3)[i % 3],
+                    farben[i % len(farben)], t))
+    return z
+
+
+def pegel(e):
+    """Anzeige, die in den roten Bereich schlaegt: Balken mit Titel darueber."""
+    ab, bis, x, y, b, h = _zeit(e["ab"]), _zeit(e["bis"]), 140, 420, 800, 110
+    kasten = "{\\p1}m 0 0 l %d 0 %d %d 0 %d{\\p0}"
+    z = ["Dialogue: 2,%s,%s,wort,,0,0,0,,{\\an5\\pos(540,%d)\\fs130\\bord12\\c&H3030FF&\\fscx200\\fscy200\\t(0,140,\\fscx100\\fscy100)}%s\n" % (ab, bis, y - 90, e["text"]),
+         "Dialogue: 0,%s,%s,blitz,,0,0,0,,{\\pos(%d,%d)\\c&H202020&\\bord14\\3c&H101010&}%s\n" % (ab, bis, x, y, kasten % (b, b, h, h))]
+    for i, c in enumerate(("&H50C840&", "&H30D8FF&", "&H2A8CFF&", "&H3030FF&")):
+        z.append("Dialogue: 1,%s,%s,blitz,,0,0,0,,{\\pos(%d,%d)\\c%s\\fscx0\\t(0,110,\\fscx100)}%s\n"
+                 % (_zeit(e["ab"] + 0.15 + 0.13 * i), bis, x + b * i // 4, y, c, kasten % (b // 4, b // 4, h, h)))
+    # Der letzte Balken blinkt, das ist zu viel Cortisol
+    for k in range(1, 20):
+        t = e["ab"] + 0.7 + 0.16 * k
+        if t + 0.08 > e["bis"]:
+            break
+        z.append("Dialogue: 2,%s,%s,blitz,,0,0,0,,{\\pos(%d,%d)}%s\n" % (_zeit(t), _zeit(t + 0.08), x + 3 * b // 4, y, kasten % (b // 4, b // 4, h, h)))
+    return z
+
+
 def schreiben(pfad, woerter, dauer, einblendungen=()):
     z = [KOPF]
     alle = list(karten(woerter))
@@ -98,6 +128,9 @@ def schreiben(pfad, woerter, dauer, einblendungen=()):
     for e in einblendungen:
         if e.get("stil") == "name":
             z += namenskarte(e)
+            continue
+        if e.get("stil") in ("meme", "pegel"):
+            z += (meme if e["stil"] == "meme" else pegel)(e)
             continue
         z.append("Dialogue: 0,%s,%s,%s,,0,0,0,,{\\fad(%d,150)}%s\n"
                  % (_zeit(e["ab"]), _zeit(e["bis"]), e.get("stil", "regel"),

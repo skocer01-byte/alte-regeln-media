@@ -6,7 +6,8 @@
  "einblendungen": [
   {"ab": "Never say", "sofort": true, "bis": "The insurance", "text": "NEVER SAY IT\nCOULD BE WORSE", "stil": "regel"},
   {"ab": "What would", "bis": "ende", "text": "WHAT WOULD YOU\nORDER FROM LINDA?", "stil": "frage"},
-  {"ab": "from Linda?", "bis": "ende", "text": "@rulesofhush", "stil": "klein"}
+  {"ab": "from Linda?", "bis": "ende", "text": "@rulesofhush", "stil": "klein"},
+  {"ab": "not hot", "dauer": 2.6, "text": "HOT?\nCOLD?\nPORD!", "stil": "meme", "farben": ["&H3030FF&", "&HFFC850&", "&H50E050&"], "schritt": 0.7}
  ],
  "klaenge": [
   {"wort": "is listening", "klang": "boing"},
@@ -60,7 +61,7 @@
   {"ab": "Then Gus", "set": "linda14", "optionen": {"aktion": "laechelt"}, "marke": {"name": "laechelt", "wort": "smiled", "versatz": -0.3}, "kameras": [{"fahrt": "rein", "weite": 1}]},
   {"ab": "Linda", "set": "linda14", "optionen": {"aktion": "suppe"}, "kameras": [{"fahrt": "rein", "weite": 1}]},
   {"ab": "Nobody had", "set": "strasse", "optionen": {"aktion": "regen"}, "kameras": [{"fahrt": "rein", "weite": 1}]},
-  {"ab": "Gus won", "set": "linda14", "optionen": {"aktion": "regen"}, "kameras": [{"fahrt": "rein", "weite": 1}]},
+  {"ab": "Gus won", "set": "linda14", "optionen": {"aktion": "regen"}, "kameras": [{"fahrt": "rein", "weite": 1}, {"fahrt": "rein", "weite": 0.85}]},
   {"ab": "Hm", "set": "linda14", "optionen": {"aktion": "waermer"}, "kameras": [{"fahrt": "rein", "weite": 1}]},
   {"ab": "And Linda", "set": "buero", "optionen": {"aktion": "kamera"}, "kameras": [{"fahrt": "rein", "weite": 1}]},
   {"ab": "What would", "set": "buero", "optionen": {"aktion": "kamera"}, "kameras": [{"fahrt": "rein", "weite": 0.84}], "szene_ab": 1.5}
