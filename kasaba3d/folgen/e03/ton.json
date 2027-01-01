@@ -32,7 +32,8 @@
     "26": "grandma"
   },
   "musik_stopp": [
-    2
+    2,
+    20
   ],
   "gefuehl": {
     "1": "ausrasten",
@@ -55,5 +56,11 @@
     "24": "laut",
     "25": "trocken",
     "27": "laut"
-  }
+  },
+  "metal": [
+    [
+      12,
+      19
+    ]
+  ]
 }
