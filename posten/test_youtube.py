@@ -542,13 +542,21 @@ class YouTubeTest(unittest.TestCase):
         self.assertEqual(self.gemerkt("e02")["status"], "abgelehnt")
         self.assertEqual(self.fake.zaehle("sitzung"), 0)
 
-    def test_eine_folge_pro_tag(self):
+    def test_mindestabstand(self):
         self.posten()
-        self.assertIn("Eine Folge pro Tag", self.posten("e02", 1)["fehler"])
+        self.assertIn("Mindestens 10 Stunden", self.posten("e02", 1)["fehler"])
+        self.setzen("e01", zeit=int(time.time()) - 9 * 3600)
+        self.assertIn("Mindestens 10 Stunden", self.posten("e02", 1)["fehler"])
         self.assertEqual(self.fake.zaehle("sitzung"), 1)
-        self.setzen("e01", zeit=int(time.time()) - 21 * 3600)
+        self.setzen("e01", zeit=int(time.time()) - 11 * 3600)
         self.assertEqual(self.posten("e02")["status"], "gepostet")
         self.assertEqual(len(self.fake.videos), 2)
+
+    def test_unklarer_upload_haelt_laenger_auf(self):
+        self.posten()
+        self.setzen("e01", status="unklar", versucht=int(time.time()) - 12 * 3600)
+        self.assertIn("noch unklar", self.posten("e02", 1)["fehler"])
+        self.assertEqual(self.fake.zaehle("sitzung"), 1)
 
     def test_abgelehnt(self):
         self.fake.status_neu = {"uploadStatus": "rejected", "rejectionReason": "duplicate"}

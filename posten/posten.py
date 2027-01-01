@@ -37,7 +37,8 @@ FB = os.environ.get("HUSH_FB_API", "https://graph.facebook.com")
 IG_VERSION = os.environ.get("HUSH_IG_VERSION", "v26.0")
 WARTEN = float(os.environ.get("HUSH_WARTEN", "1"))  # nur Tests stellen das auf 0
 PLATTFORMEN = ("youtube", "instagram")
-ABSTAND = 20 * 3600  # eine Folge pro Tag und Kanal
+ABSTAND = 10 * 3600  # so lange Pause zwischen zwei Folgen je Kanal, geplant ist 12 und 24 Uhr
+UNKLAR_SPERRE = 20 * 3600  # so lange haelt ein unklarer Upload die naechste Folge auf
 SPERRE_ALT = 6 * 3600  # laenger dauert kein Lauf, danach ist es ein Absturz
 FRISCH = 3600        # so lange gilt ein abgebrochener Upload als unklar
 
@@ -933,9 +934,9 @@ def b_posten(a):
             raise Fehler("Wurde von der Plattform abgelehnt (%s), bitte von Hand ansehen" % e.get("fehler"))
         for f, x in ((f, x[p]) for f, x in laden("gepostet.json").items() if p in x and f != "probe"):
             if x.get("status") == "gepostet" and jetzt() - x.get("zeit", 0) < ABSTAND and not a.trotzdem:
-                raise Fehler("%s ging erst um %s raus. Eine Folge pro Tag." % (f, zeit(x["zeit"])))
+                raise Fehler("%s ging erst um %s raus. Mindestens %d Stunden Abstand." % (f, zeit(x["zeit"]), ABSTAND // 3600))
             offen = max(x.get("versucht", 0), x.get("beginn", 0) if x.get("sitzung") else 0)
-            if f != a.folge and jetzt() - offen < ABSTAND and not a.trotzdem:
+            if f != a.folge and jetzt() - offen < UNKLAR_SPERRE and not a.trotzdem:
                 raise Fehler("%s ist noch unklar, erst dafuer noch einmal posten starten." % f)
         d = DIENSTE[p]()
         d.video_url = a.video_url
@@ -1077,7 +1078,7 @@ def main():
         if name in ("probe", "posten"):
             s.add_argument("--video-url", help="Instagram holt das Video von dieser oeffentlichen Adresse")
         if name == "posten":
-            s.add_argument("--trotzdem", action="store_true", help="auch mehr als eine Folge pro Tag")
+            s.add_argument("--trotzdem", action="store_true", help="Mindestabstand und Sperre fuer unklare Uploads uebergehen")
     s = u.add_parser("merken")
     s.add_argument("folge")
     s.add_argument("plattform", choices=PLATTFORMEN + ("tiktok",))
