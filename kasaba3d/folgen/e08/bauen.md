@@ -19,7 +19,7 @@ Jede Einstellung gilt ab dem Satz mit diesen Worten bis zur nächsten.
 
 | Ab | Szene | Bild |
 |---|---|---|
-| "I opened the door" | `schlafzimmer` | neue Tür aus Folge 7 fliegt auf, Licht knallt raus, Kind dreht sich zur Kamera |
+| "A man came out" | `schlafzimmer` | neue Tür aus Folge 7 fliegt auf, Vertreter springt heraus und zeigt auf die Tür, Kind schaut in die Kamera |
 | "Here, nobody ever opens" | `zimmer` | es klopft, alle erstarren |
 | "My family can hide" | `zimmer` | ganze Familie hechtet hinter das Sofa, eine Sekunde |
 | "The dog turns off" | `zimmer` | Hund drückt auf die Fernbedienung, todernst |
