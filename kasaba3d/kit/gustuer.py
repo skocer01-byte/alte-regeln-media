@@ -80,6 +80,7 @@ def _lasagne():
         ruhe([g, v, p], t)
         r = t - ST
         w = B.weich(t, ST, ST + 0.25)
+        GG._zeigen(v.wurzel, t > ST)
         v.wurzel.location.z = -2.2 + 2.25 * w + 0.15 * math.exp(-max(0, r - 0.25) * 6) * math.sin(max(0, r - 0.25) * 18)
         for h in v.hueften:
             GG._zeigen(h, False)
