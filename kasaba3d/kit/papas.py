@@ -78,6 +78,67 @@ def tanzpommes(plaetze):
     return setzen
 
 
+def _note(x, y, z, s, c):
+    """Achtelnote, schwebt beim Singen nach oben."""
+    h = F.leer("musiknote", (x, y, z))
+    h.scale = (s,) * 3
+    k = F.kugel("notenkopf", (0, 0, 0), 0.20, c, 3, h)
+    k.scale = (1.15, 0.5, 0.85)
+    F.klotz("notenhals", (0.18, 0, 0.42), (0.035, 0.05, 0.42), c, bevel=0.01, eltern=h)
+    F.klotz("notenfahne", (0.32, 0, 0.74), (0.16, 0.05, 0.07), c, bevel=0.02, eltern=h, rot=(0, 0.5, 0))
+    return h
+
+
+def _singen():
+    """Drei Pommes gross im Bild singen und tanzen, bei "solo" springt die
+    mittlere nach vorn und singt in die Kamera."""
+    wellen = gusstrand._strand()
+    bude(0.0, 11.5, 1.10, 0.0, 1.9)
+    hinten = tanzpommes(((-3.0, 8.6, 0, 1.1), (3.0, 8.6, 0, 1.1)))
+    X = (-1.22, 0.0, 1.22)
+    vorn = [tanzpommes(((x, y, 0, g),)) for x, y, g in zip(X, (3.5, 2.9, 3.5), (1.55, 1.75, 1.55))]
+    alle = [o for o in bpy.data.objects if o.name.split(".")[0] == "tanzpommes" and o.type == 'EMPTY']
+    stars = sorted((o for o in alle if o.location.y < 5), key=lambda o: o.location.x)
+    teil = lambda h, n: [o for o in h.children_recursive if o.name.split(".")[0] == n]
+    gesicht = []
+    for h in stars:
+        m = teil(h, "pommesmund")[0]
+        m.location.z = -0.05                     # Platz fuer den offenen Mund
+        zu = F.klotz("pommeszunge", (0, -0.262, -0.10), (0.05, 0.01, 0.03), (1.0, 0.46, 0.48, 1), bevel=0.01, eltern=m.parent)
+        gesicht.append((m, m.scale.copy(), zu, [(o, o.scale.copy()) for o in teil(h, "pommesauge") + teil(h, "pommespupille")]))
+    noten = [(_note(0, 0, 0, 0.75, c), i) for i, c in enumerate(((1.0, 0.24, 0.42, 1), (0.50, 0.26, 0.90, 1), (1.0, 0.50, 0.10, 1), (0.10, 0.62, 0.40, 1)))]
+    SO = 1.62                                    # vierter Schlag
+
+    def posieren(t):
+        wellen(t)
+        hinten(t)
+        w = B.weich(t, SO - 0.25, SO)
+        for i, (f, h, (m, ms, zu, au)) in enumerate(zip(vorn, stars, gesicht)):
+            f(t)                                 # alle in dieselbe Richtung, sonst verdecken sie sich
+            # Silben: zweimal pro Schlag auf, jede Pommes etwas anders lang
+            auf = abs(math.sin(PI * TAKT * t + 0.35 * i)) ** 0.7
+            if i == 1:
+                h.location.y -= 2.3 * w
+                h.location.z += 0.9 * math.sin(PI * w) - 0.75 * w
+                auf = auf * (1 - 0.3 * w) + 0.3 * w
+            else:
+                h.location.x += (-0.22, 0, 0.22)[i] * w
+            h.rotation_euler = (0, 0, 0.25 * B.welle(t, TAKT / 4, i * 2.0))
+            m.scale = (ms.x * (1.25 - 0.35 * auf), ms.y, ms.z * (0.35 + 2.1 * auf))
+            zu.location.z = -0.05 - 0.06 * auf
+            FR._zeigen(zu, auf > 0.55)
+            lid = 0.18 if (t * TAKT + i) % 8 > 6.6 else 1.0          # Augen zu beim langen Ton
+            for o, q in au:
+                o.scale = (q.x, q.y, q.z * lid)
+        for h, i in noten:
+            k = (t * 0.55 + i * 0.25) % 1.0
+            sx = (-1, 1)[i % 2]
+            h.location = (sx * (1.45 + 0.12 * B.welle(t, 1.1, i)), 3.2, 3.1 + 2.6 * k)
+            h.scale = (0.75 * math.sin(PI * k) ** 0.5 + 0.001,) * 3
+            h.rotation_euler = (0, 0.3 * B.welle(t, 1.2, i), 0)
+    return Szene((0, -5.0, 2.7), 36, (1.56, 0, 0), posieren, 3.6, dict(solo=SO))
+
+
 # Bude (x, y, Groesse), dann die tanzenden Pommes (x, y, z, Groesse)
 ORTE = dict(
     sonnt=((-0.5, 11.0, 1.12, 1.5), ((-3.6, 9.0, 0, 1.2), (1.0, 9.6, 0, 1.25), (2.5, 9.0, 0, 1.15), (3.5, 8.4, 0, 1.1))),
@@ -96,7 +157,11 @@ ORTE = dict(
 def strand(aktion="sonnt"):
     """Wie gusstrand.strand, ab "sonnt" stehen hinten die Bude PAPAS FRITAS
     und tanzende Pommes. urlaub: Pommestuete statt Cocktail. braun: Gus ist
-    goldbraun, bei "landet" setzt sich die Moewe neben ihn und starrt (gus)."""
+    goldbraun, bei "landet" setzt sich die Moewe neben ihn und starrt (gus).
+    singen: drei Pommes gross, Mund auf und zu, bei "solo" springt die
+    mittlere nach vorn. Fuer die 3 Sekunden ohne Ton."""
+    if aktion == "singen":
+        return _singen()
     sz = gusstrand.strand(aktion)
     if aktion not in ORTE:
         return sz
