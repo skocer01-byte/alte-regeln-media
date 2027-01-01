@@ -120,7 +120,7 @@ def strand(aktion="sonnt"):
             tu.location = c.location + B.Vector((0.12, -0.10, -0.05))
             tu.rotation_euler = (0, 0.12 * B.welle(t, TAKT / 2), 0)
     if aktion == "braun":
-        m = FR.moewe(pos=(1.75, 2.6, 0), drehung=-0.75)
+        m = FR.moewe(pos=(1.35, 2.5, 0), drehung=-0.75)
         m.wurzel.scale = [q * 0.62 for q in m.wurzel.scale]
         m.grundstellung()
         LA = 0.9
@@ -164,7 +164,7 @@ def _postkarte():
     formen.text("PAPAS", (0, -0.08, 1.62), 0.66, (0.86, 0.12, 0.14, 1), h)
     formen.text("FRITAS!!", (0, -0.08, 1.06), 0.62, (0.86, 0.12, 0.14, 1), h)
     formen.text("NOT COMING HOME", (0, -0.08, -1.62), 0.34, (0.14, 0.20, 0.46, 1), h, breit=2.75)
-    tu = FR.pommes(1.95, 13, 6, h, (0, -0.36, -0.55))
+    tu = FR.pommes(1.5, 13, 6, h, (0, -0.36, -0.72))
     for sx in (-1, 1):
         F.klotz("postbrille", (sx * 0.145, -0.19, 0.08), (0.12, 0.02, 0.085), (0.06, 0.06, 0.09, 1), bevel=0.02, eltern=tu)
     F.klotz("postbrille", (0, -0.19, 0.11), (0.05, 0.02, 0.02), (0.06, 0.06, 0.09, 1), bevel=0.005, eltern=tu)
@@ -176,7 +176,7 @@ def _postkarte():
         h.location = (0.9 * (1 - k), 3.0, 3.4 + 5.0 * (1 - k) + 0.10 * math.exp(-5 * r) * math.sin(16 * r))
         h.rotation_euler = (0.06 * B.welle(t, 0.5), 0.9 * (1 - k) - 0.06 + 0.03 * B.welle(t, 0.7), 0.05 * B.welle(t, 0.4))
         tu.rotation_euler = (0, 0.10 * B.welle(t, TAKT / 2), 0)
-        tu.location.z = -0.55 + 0.06 * abs(B.welle(t, TAKT / 2, PI / 2))
+        tu.location.z = -0.72 + 0.06 * abs(B.welle(t, TAKT / 2, PI / 2))
     return Szene((0, -5.0, 3.5), 36, (1.56, 0, 0), posieren, 2.6, dict(landet=LA))
 
 
