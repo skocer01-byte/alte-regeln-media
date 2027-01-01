@@ -346,7 +346,7 @@ def _kueche(aktion):
                 o = st[i * 10 + j]
                 GG._zeigen(o, 0 < r < 0.35)
                 a = j * 0.628
-                k = max(0.0, r) / 0.35
+                k = min(1.0, max(0.0, r) / 0.35)
                 o.location = (x + math.cos(a) * (0.4 + 1.1 * k), y - 0.8, 2.3 + math.sin(a) * (0.7 + 1.2 * k))
                 o.scale = (1.3 * (1 - k ** 3),) * 3
         if not an:

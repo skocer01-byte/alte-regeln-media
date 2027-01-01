@@ -44,7 +44,7 @@
   {"ab": "This is Gus", "set": "gusgegen", "optionen": {"aktion": "vorstellung"}, "marke": {"name": "name", "wort": "Gus", "versatz": -0.05}, "kameras": [{"fahrt": "rein", "weite": 0.84}]},
   {"ab": "Gus does not", "set": "gusgegen", "optionen": {"aktion": "helm"}, "marke": {"name": "auf", "wort": "himself", "versatz": -0.3}, "kameras": [{"fahrt": "rein", "weite": 0.84}, {"ziel": "gus", "groesse": "halbnah", "fahrt": "rein", "folgen": true}, {"ziel": "gus", "groesse": "halbtotal", "fahrt": "rein", "folgen": true}]},
   {"ab": "He climbed", "set": "linda14", "optionen": {"aktion": "schiebt"}, "kameras": [{"fahrt": "rein", "weite": 1}, {"fahrt": "rein", "weite": 0.85}]},
-  {"ab": "Get off", "set": "linda14", "optionen": {"aktion": "runter"}, "kameras": [{"fahrt": "rein", "weite": 1}]},
+  {"ab": "Get off", "set": "linda14", "optionen": {"aktion": "runter"}, "kameras": [{"fahrt": "rein", "weite": 1.1}]},
   {"ab": "The whale did", "set": "linda14", "optionen": {"aktion": "blinzelt"}, "marke": {"name": "blinzelt", "wort": "notice", "versatz": -0.2}, "kameras": [{"fahrt": "rein", "weite": 1}]},
   {"ab": "So Gus ran", "set": "linda14", "optionen": {"aktion": "tuer"}, "marke": {"name": "tritt", "wort": "hall"}, "kameras": [{"fahrt": "rein", "weite": 1}]},
   {"ab": "In the basement", "set": "buero", "optionen": {"aktion": "da"}, "kameras": [{"fahrt": "rein", "weite": 1}, {"fahrt": "rein", "weite": 0.84}]},
