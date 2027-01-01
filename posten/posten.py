@@ -626,13 +626,6 @@ class Instagram:
             raise Fehler("Der Instagram-Token gilt, aber ihm ist kein Konto zugewiesen. Im Meta Business-"
                          "Portfolio @%s dem Systemnutzer zuweisen und einen neuen Token erzeugen" % soll)
         ich = next((k for k in konten if k.get("username", "").lower() == soll), konten[0])
-        try:
-            d = self.get("debug_token", input_token=self.token)["data"]
-            ende = d.get("expires_at") or 0  # 0 heisst: laeuft nie ab
-            if ende and ende - jetzt() < 14 * 86400:
-                self.hinweis = "Instagram-Token laeuft am %s ab, bitte neu erzeugen" % zeit(ende)[:10]
-        except (Fehler, KeyError, TypeError):
-            pass  # nur eine Vorwarnung
         return {"user_id": ich["id"], "username": ich.get("username", "unbekannt")}
 
     def get(self, was, **p):
@@ -793,7 +786,13 @@ class Instagram:
                 if "ig_reels_avg_watch_time" in w:
                     aus[folge]["sehdauer_s"] = round(w["ig_reels_avg_watch_time"] / 1000, 1)
             except Fehler as x:
-                aus[folge] = {"fehler": str(x)}
+                # Ohne instagram_manage_insights gibt es wenigstens Likes und Kommentare.
+                try:
+                    m = self.get(e["id"], fields="like_count,comments_count")
+                    aus[folge] = {"likes": m.get("like_count"), "kommentare": m.get("comments_count"),
+                                  "hinweis": "Aufrufe und Sehdauer nicht lesbar: %s" % x}
+                except Fehler:
+                    aus[folge] = {"fehler": str(x)}
         return aus
 
     def kommentare(self, posts):

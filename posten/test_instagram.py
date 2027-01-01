@@ -25,7 +25,7 @@ class Fake:
         self.medien = {}          # id -> caption
         self.konto = "rulesofhush"
         self.zugewiesen = None    # Konten beim Unified Login, None: nur self.konto
-        self.ende = 0             # expires_at von debug_token
+        self.ohne_insights = False
         self.verlaengern = True
         self.publish = "ok"       # ok, verloren, abgelehnt, 403_aber_raus, kaputt
         self.upload = 200
@@ -76,8 +76,6 @@ class Handler(BaseHTTPRequestHandler):
         if teile == ["me", "assigned_instagram_accounts"] and tok == UNIFIED:
             namen = [f.konto] if f.zugewiesen is None else f.zugewiesen
             return self.raus(200, {"data": [{"id": "777" if n == f.konto else "9", "username": n} for n in namen]})
-        if teile == ["debug_token"] and tok == UNIFIED:
-            return self.raus(200, {"data": {"expires_at": f.ende, "is_valid": True}})
         if teile == ["me"]:
             ich = {"user_id": "777", "username": f.konto}
             return self.raus(200, {"data": [ich]} if f.me_liste else ich)
@@ -93,8 +91,11 @@ class Handler(BaseHTTPRequestHandler):
                 return self.fehler(400, tok, "gibt es nicht")
             return self.raus(200, {"id": teile[0], "status_code": c["status"], "status": "Stand"})
         if teile[0] in f.medien and len(teile) == 1:
-            return self.raus(200, {"id": teile[0], "permalink": "https://ig/" + teile[0]})
+            return self.raus(200, {"id": teile[0], "permalink": "https://ig/" + teile[0],
+                                   "like_count": 4, "comments_count": 2})
         if teile[0] in f.medien and teile[1] == "insights":
+            if f.ohne_insights:
+                return self.fehler(400, tok, "(#10) Application does not have permission")
             werte = {"views": 1000, "reach": 800, "likes": 7, "ig_reels_avg_watch_time": 31250}
             return self.raus(200, {"data": [{"name": n, "period": "lifetime", "values": [{"value": w}]}
                                             for n, w in werte.items()]})
@@ -464,8 +465,6 @@ class InstagramTest(unittest.TestCase):
         r = self.posten("--video-url", self.server.basis + "/e01.mp4")
         self.assertEqual((r["status"], r["link"]), ("gepostet", "https://ig/m1"))
         self.assertFalse([p for _, p, _ in self.f.anfragen if "refresh" in p or p.endswith("/me")])
-        self.f.ende = int(time.time()) + 86400
-        self.assertIn("laeuft am", self.konto()["hinweis"])
 
     def test_unified_login_falsches_oder_kein_konto(self):
         self.env["IG_TOKEN"] = UNIFIED
@@ -486,6 +485,10 @@ class InstagramTest(unittest.TestCase):
         r = self.lauf("zahlen", "--nur", "instagram")["instagram"]["e01"]
         self.assertEqual((r["aufrufe"], r["erreicht"], r["likes"], r["sehdauer_s"]), (1000, 800, 7, 31.2))
         self.assertIsNone(r["geteilt"])
+        self.f.ohne_insights = True
+        r = self.lauf("zahlen", "--nur", "instagram")["instagram"]["e01"]
+        self.assertEqual((r["likes"], r["kommentare"]), (4, 2))
+        self.assertIn("nicht lesbar", r["hinweis"])
 
     def test_kommentare_und_antworten(self):
         self.posten()
