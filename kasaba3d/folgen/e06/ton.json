@@ -1,36 +1,55 @@
 {
+  "erzaehler": "erzaehler_lokal",
   "beats": [
     1,
     2,
+    3,
     7,
     11,
-    15,
-    18,
-    27
+    17,
+    21
   ],
   "pausen_nach": {
-    "4": 0.4,
-    "6": 0.4,
-    "10": 0.8,
-    "11": 0.4,
-    "14": 0.6,
-    "17": 0.5,
-    "22": 0.4,
-    "24": 0.6,
-    "26": 0.6,
-    "28": 0.6
+    "4": 0.5,
+    "11": 0.3,
+    "17": 0.4,
+    "20": 0.5,
+    "23": 0.4
   },
   "musik": {
-    "grundton": "Bb",
+    "grundton": "G",
     "tempo": 144,
     "thema": 2
   },
   "sprecher": {
-    "4": "gus",
-    "8": "grandma",
-    "25": "kevin"
+    "4": "grandma",
+    "10": "gus",
+    "15": "gus",
+    "23": "gus"
   },
   "musik_stopp": [
-    10
-  ]
+    4
+  ],
+  "gefuehl": {
+    "1": "ausrasten",
+    "2": "laut",
+    "3": "normal",
+    "5": "laut",
+    "6": "ausrasten",
+    "7": "normal",
+    "8": "laut",
+    "9": "ausrasten",
+    "11": "geheim",
+    "12": "schnell",
+    "13": "laut",
+    "14": "ausrasten",
+    "16": "ausrasten",
+    "17": "geheim",
+    "18": "normal",
+    "19": "laut",
+    "20": "geheim",
+    "21": "laut",
+    "22": "trocken",
+    "24": "laut"
+  }
 }

@@ -3,37 +3,54 @@
   "beats": [
     1,
     2,
+    4,
     7,
-    9,
-    15,
-    20,
-    27
+    11,
+    17,
+    21
   ],
   "pausen_nach": {
-    "6": 0.4,
-    "8": 0.6,
-    "10": 0.6,
-    "12": 0.5,
-    "13": 0.4,
-    "14": 0.8,
-    "17": 0.4,
-    "18": 0.4,
-    "26": 0.6,
-    "28": 0.5,
-    "29": 0.6
+    "5": 0.4,
+    "10": 0.3,
+    "11": 0.4,
+    "16": 0.3,
+    "17": 0.3,
+    "23": 0.4
   },
   "musik": {
-    "grundton": "A",
-    "tempo": 152,
+    "grundton": "E",
+    "tempo": 156,
     "thema": 1
   },
   "sprecher": {
-    "3": "teacher",
-    "8": "mom",
-    "14": "chair",
-    "26": "gus"
+    "10": "gus",
+    "15": "gus",
+    "23": "gus"
   },
   "musik_stopp": [
-    14
-  ]
+    5
+  ],
+  "gefuehl": {
+    "1": "ausrasten",
+    "2": "schnell",
+    "3": "laut",
+    "4": "normal",
+    "5": "geheim",
+    "6": "ausrasten",
+    "7": "normal",
+    "8": "laut",
+    "9": "ausrasten",
+    "11": "geheim",
+    "12": "schnell",
+    "13": "ausrasten",
+    "14": "laut",
+    "16": "ausrasten",
+    "17": "geheim",
+    "18": "normal",
+    "19": "laut",
+    "20": "ausrasten",
+    "21": "laut",
+    "22": "trocken",
+    "24": "laut"
+  }
 }
