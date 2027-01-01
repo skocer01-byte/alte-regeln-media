@@ -36,5 +36,33 @@
   "musik_stopp": [
     8,
     28
-  ]
+  ],
+  "gefuehl": {
+    "1": "laut",
+    "2": "schnell",
+    "3": "laut",
+    "4": "trocken",
+    "5": "geheim",
+    "6": "schnell",
+    "7": "ausrasten",
+    "9": "ausrasten",
+    "10": "ausrasten",
+    "11": "laut",
+    "12": "trocken",
+    "14": "ausrasten",
+    "15": "geheim",
+    "16": "ausrasten",
+    "17": "geheim",
+    "18": "laut",
+    "19": "schnell",
+    "20": "trocken",
+    "21": "laut",
+    "22": "ausrasten",
+    "23": "schnell",
+    "24": "laut",
+    "25": "ausrasten",
+    "27": "schnell",
+    "29": "geheim",
+    "31": "laut"
+  }
 }
