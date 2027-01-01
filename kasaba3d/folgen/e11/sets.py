@@ -5,4 +5,8 @@ from szenen import *          # noqa: F401,F403
 import szenen
 import lava
 
-SETS = dict(szenen.SETS, strasse=lava.strasse11, bus=lava.bus11, laden=lava.laden11, hochzeit=lava.hochzeit, stube=lava.stube11, frueher=lava.frueher)
+from gusgegen import gusgegen
+from guslava import lava11
+
+SETS = dict(szenen.SETS, strasse=lava.strasse11, bus=lava.bus11, laden=lava.laden11, hochzeit=lava.hochzeit, stube=lava.stube11, frueher=lava.frueher,
+            gusgegen=gusgegen, lava11=lava11)
