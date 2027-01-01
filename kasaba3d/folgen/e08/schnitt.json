@@ -6,7 +6,8 @@
  "einblendungen": [
   {"ab": "Never open", "sofort": true, "bis": "The dog", "text": "NEVER OPEN THE\nDOOR TO A STRANGER", "stil": "regel"},
   {"ab": "Somebody is", "bis": "ende", "text": "DO YOU OPEN\nTHE DOOR?", "stil": "frage"},
-  {"ab": "Do you open?", "bis": "ende", "text": "@rulesofhush", "stil": "klein"}
+  {"ab": "Do you open?", "bis": "ende", "text": "@rulesofhush", "stil": "klein"},
+  {"ab": "High cortisol", "dauer": 1.5, "text": "CORTISOL", "stil": "pegel"}
  ],
  "klaenge": [
   {"wort": "sell you", "klang": "boing"},
@@ -24,8 +25,8 @@
   {"wort": "out of the lasagna", "klang": "boing"},
   {"wort": "Gus tackled", "klang": "boom"},
   {"wort": "on the moon", "klang": "whoosh"},
-  {"wort": "With brochures", "klang": "boom"},
   {"wort": "started shaking", "klang": "trauer", "db": -9},
+  {"wort": "High cortisol", "klang": "ding"},
   {"wort": "Nobody had ever asked", "klang": "ding"},
   {"wort": "got so rich", "klang": "tusch", "db": -9},
   {"wort": "no doors", "klang": "kratzer"},

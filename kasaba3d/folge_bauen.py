@@ -105,7 +105,7 @@ def plan(folge):
         bis = dauer if b.get("bis") == "ende" else (
             woerter[suche(woerter, b["bis"], k)]["start"] - 0.05 if "bis" in b
             else ab + b.get("dauer", 3))
-        einbl.append(dict(text=b["text"], stil=b.get("stil", "regel"), ab=ab, bis=bis))
+        einbl.append(dict({k_: v for k_, v in b.items() if k_ in ("farben", "schritt", "hoehe", "groesse")}, text=b["text"], stil=b.get("stil", "regel"), ab=ab, bis=bis))
     return ordner, schnitt, liste, woerter, dauer, einbl
 
 
